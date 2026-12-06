@@ -119,10 +119,12 @@ Explore our sibling **zero-dependency, embeddable 3D & visual interactive atlase
 | Project | Domain | Live Interactive Studio | Repository |
 | :--- | :--- | :--- | :--- |
 | **🏺 观穴 GuanXue** | 3D Oriental Acupoint & Meridian Atlas | [Live Demo](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **⚡ 观痛 GuanTong** | 3D Myofascial Trigger Point & Referred Pain Atlas | [Live Demo](https://aicuc.github.io/trigger-point-atlas/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
+| **🍵 观草 GuanCao** | Oriental Botanical Tea & Thermal Balance Compass | [Live Demo](https://aicuc.github.io/herbal-tea-compass/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
+| **🏯 观构 GuanGou** | 3D Ancient Chinese Timber, Dougong & Joinery Exploded Atlas | [Live Demo](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
 | **🚨 破门 PoMen** | 3D EV Emergency Mechanical Release & Escape Atlas | [Live Demo](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
 | **🏠 透壁 TouBi** | 3D Home Hidden Plumbing, Odor & Inspection X-Ray Lab | [Live Demo](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
 | **💊 辨药 BianYao** | Household OTC Medication Overlap & APAP Conflict Radar | [Live Demo](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
-| **🏯 观构 GuanGou** | 3D Ancient Chinese Timber, Dougong & Joinery Exploded Atlas | [Live Demo](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
 
 ---
 
