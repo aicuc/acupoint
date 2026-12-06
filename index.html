@@ -57,7 +57,7 @@
 
         <label class="search">
           <span class="search-icon">⌕</span>
-          <input id="search" placeholder="穴名 / 拼音 / 编码 (按 / 搜索)" aria-label="搜索穴位">
+          <input id="search" placeholder="穴名 / 拼音 / 编码 / 体位" aria-label="搜索穴位">
           <kbd class="search-kbd">/</kbd>
         </label>
       </div>
@@ -200,15 +200,47 @@
         </div>
       </div>
 
+      <div class="info-card locating-card">
+        <div class="locating-head">
+          <div class="section-label" style="margin:0"><span>02</span> 取穴方法</div>
+          <span id="locSourceTag" class="loc-source-tag">人纪 · 骨度参照</span>
+        </div>
+
+        <div id="locPostureRow" class="loc-posture-row">
+          <span class="loc-posture-label">取穴体位</span>
+          <strong id="locPosture" class="loc-posture-val"></strong>
+        </div>
+
+        <div class="loc-block">
+          <div class="loc-block-title">标准体表定位</div>
+          <p id="locStandard" class="loc-text"></p>
+        </div>
+
+        <div class="loc-block renji">
+          <div class="loc-block-title">《人纪》取穴巧法与要诀</div>
+          <p id="locRenji" class="loc-text"></p>
+        </div>
+
+        <div id="locCaution" class="loc-caution" hidden>
+          <span class="caution-badge">古训提示</span>
+          <p id="locCautionText"></p>
+        </div>
+
+        <details class="cun-guide">
+          <summary>同身寸与骨度分寸速查（按本人指寸折量）</summary>
+          <div id="cunGrid" class="cun-grid"></div>
+        </details>
+      </div>
+
       <div class="info-card">
-        <div class="section-label"><span>02</span> 经脉循行与子午流注</div>
+        <div class="section-label"><span>03</span> 经脉循行与子午流注</div>
         <p id="routeInfo" class="route-info"></p>
         <div id="shichenDetail" class="shichen-detail"></div>
       </div>
 
       <div class="info-card neighbor-card">
         <div class="neighbor-head">
-          <div class="section-label" style="margin:0"><span>03</span> 同经循行穴位链</div>
+          <div class="section-label" style="margin:0"><span>04</span> 同经循行穴位链</div>
           <div class="neighbor-nav">
             <button id="previous" aria-label="上一穴" title="同经上一穴 (←)">←</button>
             <span id="neighborIndex"></span>
@@ -221,7 +253,7 @@
 
       <section class="effects-card">
         <div class="effects-header">
-          <div class="section-label"><span>04</span> 传统主治与部位关联</div>
+          <div class="section-label"><span>05</span> 传统主治与部位关联</div>
           <span id="effectKind" class="effect-kind"></span>
         </div>
         <strong id="effectTargets"></strong>
@@ -241,7 +273,7 @@
 
       <div class="note">
         <strong>关于《观穴》数字图谱</strong>
-        <p>完整目录收录十四经 361 穴，另选录印堂、太阳 2 个奇穴。三维坐标与体表连线均为教学示意，不可用于临床针刺定位或疾病诊疗。</p>
+        <p>完整目录收录十四经 361 穴与 2 奇穴，并为全部 152 个三维穴位整理取穴定位法（结合国家标准体表定位与《人纪》针灸取穴要诀）。三维坐标、连线与取穴说明均作文化与教学示意，不可用于临床针刺定位或疾病诊疗。</p>
         <a href="https://en.wikipedia.org/wiki/List_of_acupuncture_points" target="_blank" rel="noreferrer">WHO 国际标准针灸穴名参考 ↗</a>
       </div>
     </aside>

@@ -2,6 +2,13 @@
 
 All notable changes to **GuanXue (观穴) 3D Oriental Acupoint Atlas** are documented in this file.
 
+## [2.1.0] - 2026-12-07
+
+### Features
+- Added `src/data/locating.js` with complete acupoint localization guidance across all 152 modeled 3D acupoints, integrating standard anatomical positioning with practical Renji (《人纪》) bone-proportion and posture locating techniques, classical safety notes, and a collapsible 同身寸 (proportional cun) reference chart.
+- Added a dedicated **02 取穴方法与《人纪》定位** dossier card in `index.html` and `src/styles/main.css`, meridian-level locating fallback hints for catalog-only points, posture-aware search matching, and locating hints in 3D marker hover tooltips.
+- Expanded `tests/atlas.test.mjs` to validate full 152-point locating coverage and proportional measurement standards.
+
 ## [2.0.0] - 2026-11-13
 
 ### Architecture & Engineering Standards

@@ -37,6 +37,7 @@ npm test        # 运行 node:test 数据集与三维投影单元测试
 | `src/scene/effects.js` | 149 组循经主治流光弧线、自定义流光着色器与靶区脉冲光环 |
 | `src/scene/human-model.js` | CC0 人体三维网格数据解码与体表最近点投射 (`nearestSurface`) |
 | `src/data/catalog.js` | 十四经脉元信息与 361 正经穴完整标准编号目录 |
+| `src/data/locating.js` | 152 穴体表取穴方法、《人纪》取穴要诀与骨度分寸基准 |
 | `src/data/points.js` | 152 个三维空间穴位坐标、体表标志描述与特写视角 |
 | `src/styles/main.css` | 东方墨青鎏金主题样式、SVG 引线与多端响应式适配 |
 | `tests/atlas.test.mjs` | 基于 `node:test` 的经穴目录、坐标边界与网格投射单元测试 |

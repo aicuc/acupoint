@@ -2,6 +2,7 @@ import {createHuman, nearestSurface} from './scene/human-model.js';
 import {associations, createEffects} from './scene/effects.js';
 import {channels, catalog} from './data/catalog.js';
 import {initialPoints, extraPoints} from './data/points.js';
+import {locatingMethods, cunReference, channelLocatingNotes} from './data/locating.js';
 import * as T from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 
@@ -153,11 +154,17 @@ const normalize = s =>
     .replace(/^du/, 'gv')
     .replace(/^ren/, 'cv');
 
-const visible = p =>
-  (scope === 'catalog' || p.modeled) &&
-  (scope === 'catalog' || region === '全部' || p.region === region) &&
-  (channelFilter === '全部' || p.meridian === channelFilter) &&
-  (!query || normalize(p.name + p.code + p.pinyin + p.meridian + (p.code === 'GV26' ? '人中' : '')).includes(normalize(query)));
+const visible = p => {
+  const loc = locatingMethods[p.code];
+  const aliases = (p.code === 'GV26' ? '人中' : '') + (p.code === 'GB39' ? '绝骨' : '');
+  const haystack = p.name + p.code + p.pinyin + p.meridian + aliases + (loc ? loc.posture : '');
+  return (
+    (scope === 'catalog' || p.modeled) &&
+    (scope === 'catalog' || region === '全部' || p.region === region) &&
+    (channelFilter === '全部' || p.meridian === channelFilter) &&
+    (!query || normalize(haystack).includes(normalize(query)))
+  );
+};
 
 const siblings = () =>
   data
@@ -293,6 +300,23 @@ function select(id, turn = false) {
       : '位于躯干或头面正中线（任督二脉）。结合正面或背面视角，可清晰追踪经脉上下贯通关系。'
     : '当前收录标准国际编码与所属经脉顺序。点击带「3D」标记的穴位可在三维人体上查看。';
 
+  const loc = locatingMethods[p.code];
+  if (loc) {
+    $('#locSourceTag').textContent = '人纪 · 骨度参照';
+    $('#locPostureRow').hidden = false;
+    $('#locPosture').textContent = loc.posture;
+    $('#locStandard').textContent = loc.locate;
+    $('#locRenji').textContent = loc.renji;
+    $('#locCaution').hidden = !loc.caution;
+    if (loc.caution) $('#locCautionText').textContent = loc.caution;
+  } else {
+    $('#locSourceTag').textContent = '经脉寻穴基准';
+    $('#locPostureRow').hidden = true;
+    $('#locStandard').textContent = '该穴位当前在目录索引中展示（尚未配置三维锚点），可参照本经体表循行及相邻 3D 穴位进行比例推寻。';
+    $('#locRenji').textContent = channelLocatingNotes[p.meridian] || '请结合患者本人同身寸及本经体表骨度标志寻取。';
+    $('#locCaution').hidden = true;
+  }
+
   const c = channels.find(c => c.name === p.meridian);
   $('#routeInfo').textContent = c ? `循行方向：${c.route}` : '不归属于十四经脉的经验选录奇穴。';
   if ($('#shichenDetail')) {
@@ -393,7 +417,18 @@ $('#next').onclick = () => {
   if (i >= 0 && i < a.length - 1) select(a[i + 1].id, true);
 };
 
-$('#summaryCounts').textContent = `${mapped.length} 个三维空间穴位 · ${mapped.filter(p => associations[p.code]).length} 个动态关联流光`;
+if ($('#cunGrid')) {
+  $('#cunGrid').innerHTML = cunReference
+    .map(
+      item => `<div class="cun-item">
+        <div class="cun-item-head"><span>${item.label}</span><b>${item.value}</b></div>
+        <small>${item.note}</small>
+      </div>`
+    )
+    .join('');
+}
+
+$('#summaryCounts').textContent = `${mapped.length} 个三维定位与取穴法 · ${mapped.filter(p => associations[p.code]).length} 个流光`;
 $('#footerCount').textContent = `收录 361 正经穴 + 2 奇穴 · ${mapped.length} 个 3D 空间点位`;
 
 $('#sideChoice').onchange = () => {
@@ -1167,8 +1202,11 @@ try {
       renderer.domElement.style.cursor = 'pointer';
       const pt = data[id];
       if (tip) {
+        const loc = locatingMethods[pt.code];
         tip.hidden = false;
-        tip.innerHTML = `<b>${pt.name}</b><small>${pt.code}</small> · ${pt.meridian}`;
+        tip.innerHTML =
+          `<b>${pt.name}</b><small>${pt.code}</small> · ${pt.meridian}` +
+          (loc ? `<div class="hover-loc">取穴：${loc.posture}</div>` : '');
         tip.style.left = `${e.clientX - r.left}px`;
         tip.style.top = `${e.clientY - r.top}px`;
       }

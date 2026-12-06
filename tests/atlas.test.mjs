@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { channels, catalog } from '../src/data/catalog.js';
 import { initialPoints, extraPoints } from '../src/data/points.js';
+import { locatingMethods, cunReference, channelLocatingNotes } from '../src/data/locating.js';
 import { associations } from '../src/scene/effects.js';
 import { createHuman, nearestSurface } from '../src/scene/human-model.js';
 import * as THREE from '../src/vendor/three.module.js';
@@ -119,4 +120,29 @@ test('human base mesh builds cleanly and surface projection returns valid hit', 
   assert.ok(hit && hit.point && hit.normal, 'nearestSurface() must return point and normal');
   assert.equal(Number.isFinite(hit.point.x) && Number.isFinite(hit.point.y) && Number.isFinite(hit.point.z), true);
   assert.ok(Math.abs(hit.normal.length() - 1) < 0.05, 'Surface normal should be normalized');
+});
+
+test('all 152 3D acupoints provide complete locating methods and Renji tips', () => {
+  const allPoints = normalizePoints();
+  const codes = new Set(allPoints.map((pt) => pt.code));
+
+  assert.equal(Object.keys(locatingMethods).length, allPoints.length);
+
+  for (const pt of allPoints) {
+    const entry = locatingMethods[pt.code];
+    assert.ok(entry, `Missing locating method for ${pt.code}`);
+    assert.ok(typeof entry.posture === 'string' && entry.posture.length > 0, `${pt.code}.posture required`);
+    assert.ok(typeof entry.locate === 'string' && entry.locate.length > 0, `${pt.code}.locate required`);
+    assert.ok(typeof entry.renji === 'string' && entry.renji.length > 0, `${pt.code}.renji required`);
+  }
+
+  for (const code of Object.keys(locatingMethods)) {
+    assert.ok(codes.has(code), `Orphan locating method entry ${code}`);
+  }
+
+  assert.ok(Array.isArray(cunReference) && cunReference.length >= 6, 'cunReference should provide measurement standards');
+  for (const ch of channels) {
+    assert.ok(channelLocatingNotes[ch.name], `Missing channelLocatingNotes for ${ch.name}`);
+  }
+  assert.ok(channelLocatingNotes['经外奇穴'], 'Missing channelLocatingNotes for 经外奇穴');
 });
