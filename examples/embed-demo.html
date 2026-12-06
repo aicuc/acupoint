@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>观穴 · Web Component 嵌入示例 (&lt;acupoint-3d-atlas&gt;)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #04090f;
+      color: #e6f0f5;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 20px;
+      align-items: stretch;
+    }
+    acupoint-3d-atlas {
+      height: 680px;
+      border: 1px solid rgba(110, 242, 222, 0.25);
+    }
+    .panel {
+      background: rgba(10, 22, 32, 0.9);
+      border: 1px solid rgba(110, 242, 222, 0.22);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 1px solid rgba(245, 204, 126, 0.4);
+      background: rgba(245, 204, 126, 0.1);
+      color: #ffe8b0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #061018;
+      color: #9cece0;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; }
+      acupoint-3d-atlas { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <acupoint-3d-atlas id="atlas" point="ST36" material="jade" guide="true" controls="true"></acupoint-3d-atlas>
+
+    <aside class="panel">
+      <h2 style="margin:0;font-size:18px">&lt;acupoint-3d-atlas&gt; 嵌入演示</h2>
+      <p style="margin:0;font-size:13px;line-height:1.6;color:#9bb2bf">
+        只需引入模块或 <code>npm install guanxue-3d-acupoint-atlas</code>，即可将完整 3D 经穴舞台、3D《人纪》骨度导引与四维材质直接嵌入任意网站。
+      </p>
+      <div class="btns">
+        <button data-pick="LI4">合谷 LI4</button>
+        <button data-pick="ST36">足三里 ST36</button>
+        <button data-pick="CV12">中脘 CV12</button>
+        <button data-pick="BL13">肺俞 BL13</button>
+        <button data-pick="LU7">列缺 LU7</button>
+      </div>
+      <div id="info" style="font-size:13px;line-height:1.6;color:#dcebf2">等待加载穴位信息...</div>
+      <pre>&lt;script type="module"&gt;
+  import 'guanxue-3d-acupoint-atlas/viewer';
+&lt;/script&gt;
+&lt;acupoint-3d-atlas
+  point="ST36"
+  material="jade"
+  guide="true"&gt;
+&lt;/acupoint-3d-atlas&gt;</pre>
+    </aside>
+  </div>
+
+  <script type="module">
+    import { getAcupoint, getLocatingMethod } from '../src/lib/index.js';
+    const atlasEl = document.getElementById('atlas');
+    const infoEl = document.getElementById('info');
+
+    const showInfo = (pt) => {
+      if (!pt) return;
+      const loc = getLocatingMethod(pt.code);
+      infoEl.innerHTML = `<strong>${pt.name} (${pt.code}) · ${pt.meridian}</strong><br>${loc?.renji || pt.location}`;
+    };
+
+    showInfo(getAcupoint(atlasEl.getAttribute('point') || 'ST36'));
+    atlasEl.addEventListener('pointselect', (e) => showInfo(e.detail));
+    document.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.onclick = () => atlasEl.selectPoint(btn.dataset.pick, true);
+    });
+  </script>
+</body>
+</html>

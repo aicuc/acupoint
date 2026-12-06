@@ -18,8 +18,16 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Verify JSON export stays in sync
+        run: |
+          npm run build:data
+          git diff --exit-code data/acupoint-atlas.json
+
       - name: Verify entry links, module imports, and syntax
         run: npm run check
 
-      - name: Run atlas dataset and geometry tests
+      - name: Run atlas dataset, library SDK, and geometry tests
         run: npm test
+
+      - name: Verify npm package tarball contents
+        run: npm pack --dry-run

@@ -1,52 +1,65 @@
 # Contributing to GuanXue (观穴)
 
-欢迎参与 **观穴 (GuanXue)** 开源项目的贡献！无论是完善三维穴位空间坐标、扩充传统主治关联文献、优化 GLSL 着色器表现，还是改进跨端 UI/UX，都非常感谢你的参与。
+欢迎参与 **观穴 (GuanXue)** 开源项目的贡献！无论是完善剩余穴位三维坐标与《人纪》取穴法、参与英语/日语/韩语多语言翻译、还是优化 `<acupoint-3d-atlas>` 组件与 GLSL 着色器，我们都非常欢迎你的 Pull Request！
 
 ---
 
-## 🛠️ 本地开发环境 · Local Setup
+## 🎯 欢迎认领的开源任务 · Open Contributor Tracks
 
-本项目坚持 **零构建、零外部运行依赖**（Pure Vanilla ES Modules + Three.js r170）：
+### 1. 补充剩余 211 个未建模正经穴 3D 坐标与取穴法（Good First Issue）
+目前图谱已建模 **152 个 3D 穴位**，完整十四经 361 穴尚余 **209 个正经穴** 等待三维定位补充。**即便只补充 1 个经脉片段或几个穴位，也非常欢迎直接提 PR！**
+- 在 `src/data/points.js` 的 `extraPoints` 中添加空间坐标与体表部位。
+- 在 `src/data/locating.js` 的 `locatingMethods` 中添加 `posture`、`locate`、`renji`（如有需要附加 `caution`）。
+- 运行 `npm run build:data && npm run check && npm test`，测试会自动校对你的新增穴位坐标边界与取穴法完整性！
+
+### 2. 多语言国际化翻译（`en` / `ja` / `ko` / `zh-TW`）
+- 为 `README.md`、UI 词汇、WHO 国际标准英文穴名或日语/韩语经穴译名提交本地化词典与双语支持。
+
+### 3. 组件与 3D 视觉体验增强
+- 完善 `<acupoint-3d-atlas>` Web Component（`src/lib/acupoint-viewer.js`）及 React / Vue 使用示例（`examples/`）。
+- 新增随堂“点穴练习测验”、互动“同身寸手测标尺”或改进着装/骨骼透明层次与无障碍（A11y）支持。
+
+---
+
+## 🛠️ 本地开发、打包验证与测试
+
+本项目坚持 **零外部运行依赖**（Pure Vanilla ES Modules + Three.js r170）：
 
 ```bash
 git clone https://github.com/aicuc/3d-acupoint-atlas.git
 cd 3d-acupoint-atlas
 
-# 方式一：使用项目自带 Node 开发服务器（默认 http://127.0.0.1:4173）
+# 启动内置开发服务器（默认 http://127.0.0.1:4173，可同时预览 /examples/embed-demo.html）
 npm start
 
-# 方式二：任意静态 HTTP 服务器（例如 Python 3）
-python3 -m http.server 4173 --bind 127.0.0.1
-```
+# 重新导出结构化 JSON 数据包 (data/acupoint-atlas.json)
+npm run build:data
 
-提交代码前，请运行完整性与数据测试：
+# 运行资源引用、ESM 导入与语法校验
+npm run check
 
-```bash
-npm run check   # 校验 index.html 资源引用、相对 ESM 导入与 JS 语法
-npm test        # 运行 node:test 数据集与三维投影单元测试
+# 运行全部数据集、SDK 与几何投影单元测试
+npm test
+
+# 预检即将发布到 npm 的压缩包结构
+npm pack --dry-run
 ```
 
 ---
 
-## 📁 模块分工 · Codebase Guide
+## 📁 模块目录速查 · Architecture Overview
 
 | 目录 / 文件 | 职责说明 |
 | --- | --- |
-| `index.html` | 根入口页面、importmap 映射与整体语义化 DOM 布局 |
-| `src/main.js` | Three.js 舞台、GLSL 着色器材质、子午流注罗盘、经络光路与交互主控 |
-| `src/scene/effects.js` | 149 组循经主治流光弧线、自定义流光着色器与靶区脉冲光环 |
-| `src/scene/human-model.js` | CC0 人体三维网格数据解码与体表最近点投射 (`nearestSurface`) |
+| `index.html` & `src/main.js` | 观穴独立官网界面入口与交互控制器 |
+| `src/lib/acupoint-viewer.js` | `<acupoint-3d-atlas>` 零依赖 Web Component（Shadow DOM 封装） |
+| `src/lib/index.js` & `index.d.ts` | npm 包统一导出入口与 TypeScript 类型声明 |
+| `src/scene/atlas-scene.js` | 共享 Three.js 3D 人体经穴舞台引擎 (`mountAcupointAtlas`) |
 | `src/scene/locating-guide.js` | 152 穴 3D 体表骨度比例标尺、解剖基准锚点与寻穴动画引擎 |
-| `src/data/catalog.js` | 十四经脉元信息与 361 正经穴完整标准编号目录 |
-| `src/data/locating.js` | 152 穴体表取穴方法、《人纪》取穴要诀与骨度分寸基准 |
-| `src/data/points.js` | 152 个三维空间穴位坐标、体表标志描述与特写视角 |
-| `src/styles/main.css` | 东方墨青鎏金主题样式、SVG 引线与多端响应式适配 |
-| `tests/atlas.test.mjs` | 基于 `node:test` 的经穴目录、坐标边界与网格投射单元测试 |
-
----
-
-## 📌 提交规范 · Pull Request Guidelines
-
-1. 遵循 `.editorconfig`（2 空格缩进、UTF-8、LF）。
-2. 新增或修改穴位坐标 / 主治关联时，请注明参考来源，并保证 `npm run check` 与 `npm test` 全部通过。
-3. 本项目仅用于传统文化科普与可视化研究，不用于临床医疗指导，请在描述中避免绝对化临床疗效表述。
+| `src/scene/effects.js` | 149 组循经主治流光弧线与自定义 GLSL 脉冲着色器 |
+| `src/scene/human-model.js` | CC0 人体三维网格数据解码与体表最近点投射 (`nearestSurface`) |
+| `src/data/index.js` | 纯 JS 数据查询 SDK（`getAcupoint`、`searchAcupoints`、`getLocatingMethod`） |
+| `src/data/catalog.js` / `points.js` / `locating.js` | 十四经 361 穴目录、152 穴 3D 坐标与《人纪》取穴法数据源 |
+| `data/acupoint-atlas.json` | 一键生成的完整结构化 JSON 数据集 |
+| `examples/embed-demo.html` | `<acupoint-3d-atlas>` 10 行代码嵌入示例 |
+| `tests/atlas.test.mjs` | 基于 `node:test` 的全面单元测试套件 |

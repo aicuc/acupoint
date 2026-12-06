@@ -1,12 +1,47 @@
 {
   "name": "guanxue-3d-acupoint-atlas",
-  "version": "2.0.0",
-  "description": "GuanXue (观穴) — Interactive 3D Oriental Human Acupoint & Meridian Atlas powered by Vanilla ES Modules and Three.js r170.",
+  "version": "2.3.0",
+  "description": "GuanXue (观穴) — Installable Three.js 3D Oriental Acupoint & Meridian Web Component + structured 361-point & Renji locating JSON dataset. Zero external runtime dependencies.",
   "type": "module",
-  "main": "src/main.js",
+  "main": "./src/lib/index.js",
+  "module": "./src/lib/index.js",
+  "types": "./src/lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/index.js"
+    },
+    "./viewer": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/acupoint-viewer.js"
+    },
+    "./scene": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/scene/atlas-scene.js"
+    },
+    "./data": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/data/index.js"
+    },
+    "./data.json": "./data/acupoint-atlas.json"
+  },
+  "files": [
+    "src/data/",
+    "src/lib/",
+    "src/scene/",
+    "src/vendor/",
+    "data/acupoint-atlas.json",
+    "licenses/",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "./src/lib/acupoint-viewer.js"
+  ],
   "scripts": {
     "start": "node scripts/dev-server.mjs",
     "dev": "node scripts/dev-server.mjs",
+    "build:data": "node scripts/build-data.mjs",
     "check": "node scripts/check-integrity.mjs",
     "test": "node --test tests/*.test.mjs"
   },
@@ -21,8 +56,10 @@
     "tcm",
     "threejs",
     "webgl",
+    "web-component",
     "3d-atlas",
     "anatomy",
+    "dataset",
     "visualization",
     "es-modules"
   ],

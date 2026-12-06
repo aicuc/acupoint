@@ -7,6 +7,18 @@ import { fileURLToPath } from 'node:url';
 import { channels, catalog } from '../src/data/catalog.js';
 import { initialPoints, extraPoints } from '../src/data/points.js';
 import { locatingMethods, cunReference, channelLocatingNotes } from '../src/data/locating.js';
+import {
+  acupoints,
+  modeledAcupoints,
+  getAcupoint,
+  searchAcupoints,
+  getLocatingMethod,
+} from '../src/data/index.js';
+import {
+  mountAcupointAtlas,
+  Acupoint3DAtlasElement,
+  registerAcupointViewer,
+} from '../src/lib/index.js';
 import { ANATOMICAL_LANDMARKS, resolveGuideSpec } from '../src/scene/locating-guide.js';
 import { associations } from '../src/scene/effects.js';
 import { createHuman, nearestSurface } from '../src/scene/human-model.js';
@@ -45,6 +57,13 @@ test('repository layout contains standard project files at root', () => {
     'licenses/THREE-LICENSE.txt',
     'src/main.js',
     'src/styles/main.css',
+    'src/lib/index.js',
+    'src/lib/index.d.ts',
+    'src/lib/acupoint-viewer.js',
+    'src/scene/atlas-scene.js',
+    'src/data/index.js',
+    'data/acupoint-atlas.json',
+    'examples/embed-demo.html',
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT_DIR, relPath)), true, `Expected ${relPath} to exist`);
   }
@@ -174,4 +193,36 @@ test('all 152 3D acupoints resolve valid 3D surface locating ruler specs', () =>
       assert.ok(resolvedPos.every(Number.isFinite), `${pt.code} anchor coordinates must be finite`);
     }
   }
+});
+
+test('library public SDK, Web Component export, and generated JSON stay synced', () => {
+  assert.equal(acupoints.length, 363);
+  assert.equal(modeledAcupoints.length, 152);
+  assert.equal(typeof mountAcupointAtlas, 'function');
+  assert.equal(typeof Acupoint3DAtlasElement, 'function');
+  assert.equal(typeof registerAcupointViewer, 'function');
+
+  assert.equal(getAcupoint('合谷')?.code, 'LI4');
+  assert.equal(getAcupoint('st36')?.name, '足三里');
+  assert.equal(getAcupoint('人中')?.code, 'GV26');
+
+  const hookResults = searchAcupoints('虎口');
+  assert.ok(hookResults.some((p) => p.code === 'LI4') && hookResults.some((p) => p.code === 'LU7'));
+
+  const li4Loc = getLocatingMethod('LI4');
+  assert.equal(li4Loc?.modeled, true);
+  assert.ok(li4Loc?.renji.includes('虎口'));
+
+  const catalogOnlyLoc = getLocatingMethod('LU4');
+  assert.equal(catalogOnlyLoc?.modeled, false);
+  assert.ok(catalogOnlyLoc?.renji.length > 0);
+
+  const jsonRaw = fs.readFileSync(path.join(ROOT_DIR, 'data', 'acupoint-atlas.json'), 'utf8');
+  const parsed = JSON.parse(jsonRaw);
+  assert.equal(parsed.counts.channels, 14);
+  assert.equal(parsed.counts.catalogTotal, 363);
+  assert.equal(parsed.counts.modeled3D, 152);
+  assert.equal(parsed.counts.locatingMethods, 152);
+  assert.equal(parsed.counts.associations, 149);
+  assert.equal(parsed.acupoints.length, 363);
 });
