@@ -1,5 +1,6 @@
 import {createHuman, nearestSurface} from './scene/human-model.js';
 import {associations, createEffects} from './scene/effects.js';
+import {createLocatingGuide} from './scene/locating-guide.js';
 import {channels, catalog} from './data/catalog.js';
 import {initialPoints, extraPoints} from './data/points.js';
 import {locatingMethods, cunReference, channelLocatingNotes} from './data/locating.js';
@@ -92,10 +93,27 @@ const data = [
   order: parseInt(p.code.match(/\d+$/)?.[0] || 0)
 }));
 
-let effectLayer = null, effectPaused = false;
-let selected = 12, region = '全部', query = '', channelFilter = '全部', scope = 'model'; // Default 合谷 (LI4) or 百会
-// Keep default 百会/迎香 or 合谷? Let's check index 12 -> 合谷, index 3 -> 迎香. Let's default to 合谷 (id of LI4) so user immediately sees glowing curves + light needle!
-selected = data.find(p => p.code === 'LI4')?.id ?? 3;
+const pointsByCode = Object.fromEntries(data.filter(p => p.modeled).map(p => [p.code, p]));
+const urlParams = new URLSearchParams(location.search);
+const requestedCode = (urlParams.get('point') || location.hash.replace(/^#/, '')).toUpperCase();
+const initialMaterial = ['jade', 'bronze', 'xray', 'ivory'].includes(urlParams.get('mat'))
+  ? urlParams.get('mat')
+  : 'jade';
+let currentMaterial = initialMaterial;
+
+let effectLayer = null, guideLayer = null, effectPaused = false;
+let region = '全部', query = '', channelFilter = '全部', scope = 'model';
+let selected = (requestedCode && pointsByCode[requestedCode] ? pointsByCode[requestedCode].id : undefined) ?? data.find(p => p.code === 'LI4')?.id ?? 3;
+let landmarkPills = [];
+
+function syncUrlParams() {
+  if (!history?.replaceState || !data[selected]) return;
+  const params = new URLSearchParams(location.search);
+  params.set('point', data[selected].code);
+  params.set('mat', currentMaterial);
+  const nextUrl = `${location.pathname}?${params.toString()}`;
+  history.replaceState(null, '', nextUrl);
+}
 
 let scene, camera, renderer, controls, humanMesh, wireMesh, compassMesh, haloRingMesh, ambientParticles;
 let markers = [], meridianSegments = [], activeQiParticles = [], body = [], auto = false;
@@ -350,6 +368,8 @@ function select(id, turn = false) {
   rebuildActiveQiParticles();
   if (turn && camera && p.modeled) focusPoint();
   updateEffects(turn && !p.modeled);
+  updateGuide();
+  syncUrlParams();
 }
 
 // 初始化解剖区域矩阵
@@ -435,6 +455,7 @@ $('#sideChoice').onchange = () => {
   rebuildActiveQiParticles();
   if (data[selected].modeled) focusPoint();
   updateEffects(true);
+  updateGuide();
 };
 
 // 经典关联穴位快捷按钮
@@ -467,6 +488,75 @@ function updateEffects(fit = false) {
   effectLayer.show(p, mark?.mesh.position.clone(), side);
   effectLayer.setEnabled($('#showEffects').checked);
   if (info && fit && $('#showEffects').checked) frameEffects();
+}
+
+function getMarkerPos(code, side = 1) {
+  const mark = markers.find(m => m.p.code === code && (m.side === side || !m.p.bilateral));
+  return mark ? mark.mesh.position.clone() : null;
+}
+
+function updateGuide() {
+  const p = data[selected];
+  const side = Number($('#sideChoice').value);
+  const targetPos = getMarkerPos(p.code, side);
+  const spec = guideLayer ? guideLayer.show(p, targetPos, side) : null;
+  const enabled = $('#showGuide')?.checked ?? true;
+  if (guideLayer) guideLayer.setEnabled(enabled);
+  if ($('#replayGuide')) $('#replayGuide').disabled = !spec;
+
+  if (spec && $('#pinLocCard')) {
+    const loc = locatingMethods[p.code];
+    $('#pinLocPoint').textContent = `${p.name} ${p.code}`;
+    $('#pinLocPosture').textContent = loc ? loc.posture.split(' · ')[0] : p.region;
+    $('#pinLocFormula').textContent = spec.formula;
+    $('#pinLocTip').textContent = spec.shortTip;
+  }
+
+  const guideEl = $('#guideLabels');
+  if (guideEl) {
+    guideEl.innerHTML = '';
+    landmarkPills = (guideLayer ? guideLayer.getLandmarks() : []).map(item => {
+      const el = document.createElement('span');
+      el.className = 'landmark-pill';
+      el.textContent = `基准 · ${item.label}`;
+      el.hidden = true;
+      guideEl.appendChild(el);
+      return {pos: item.pos, el};
+    });
+  }
+}
+
+if ($('#showGuide')) {
+  $('#showGuide').onchange = () => {
+    guideLayer?.setEnabled($('#showGuide').checked);
+  };
+}
+
+const triggerGuideReplay = () => {
+  if ($('#showGuide') && !$('#showGuide').checked) {
+    $('#showGuide').checked = true;
+    guideLayer?.setEnabled(true);
+  }
+  guideLayer?.replay();
+};
+if ($('#replayGuide')) $('#replayGuide').onclick = triggerGuideReplay;
+if ($('#cardReplayGuide')) $('#cardReplayGuide').onclick = triggerGuideReplay;
+
+if ($('#sharePoint')) {
+  $('#sharePoint').onclick = async () => {
+    syncUrlParams();
+    try {
+      await navigator.clipboard.writeText(location.href);
+      $('#sharePoint').textContent = '✓ 已复制';
+      $('#sharePoint').classList.add('copied');
+      setTimeout(() => {
+        $('#sharePoint').textContent = '🔗';
+        $('#sharePoint').classList.remove('copied');
+      }, 1600);
+    } catch {
+      prompt('复制下方链接即可直达当前穴位：', location.href);
+    }
+  };
 }
 
 function flyTo(targetPos, camPos, duration = 680) {
@@ -737,6 +827,8 @@ function attachSculpturalShader(mat) {
 // 切换四种东方博物级材质
 function setBodyMaterial(mode) {
   if (!humanMesh) return;
+  currentMaterial = mode;
+  syncUrlParams();
   const [skin, eye] = humanMesh.material;
   if (mode === 'jade') {
     skin.color.setHex(0x143840);
@@ -909,7 +1001,7 @@ try {
   );
   scene.add(wireMesh);
 
-  setBodyMaterial('jade');
+  setBodyMaterial(initialMaterial);
 
   // 脚下接地投影柔光盘
   const shadowCanvas = document.createElement('canvas');
@@ -1235,7 +1327,8 @@ try {
   }).observe($('#canvas'));
 
   effectLayer = createEffects(scene, $('#effectLabels'));
-  select(selected);
+  guideLayer = createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, pointsByCode);
+  select(selected, Boolean(requestedCode && pointsByCode[requestedCode]));
 
   const screen = new T.Vector3(), world = new T.Vector3(), zAxis = new T.Vector3(0, 0, 1);
   const bodyCenterProj = new T.Vector3(), bodyEdgeProj = new T.Vector3();
@@ -1252,22 +1345,25 @@ try {
     return {centerX, halfWidth: Math.max(40, Math.abs(edgeX - centerX))};
   }
 
-  // 防重叠布局同侧标签
-  function resolveVerticalStack(items, minGap, minY, maxY) {
+  // 防重叠布局同侧标签（支持普通胶囊与选穴导引浮卡的不同高度预留）
+  function resolveVerticalStack(items, minY, maxY) {
     items.sort((a, b) => a.ay - b.ay);
     for (let i = 0; i < items.length; i++) {
-      let y = Math.max(minY, Math.min(maxY, items[i].ay));
-      if (i > 0 && y - items[i - 1].ly < minGap) {
-        y = items[i - 1].ly + minGap;
+      const lo = minY + items[i].halfH;
+      const hi = maxY - items[i].halfH;
+      let y = Math.max(lo, Math.min(hi, items[i].ay));
+      if (i > 0) {
+        const prevBottom = items[i - 1].ly + items[i - 1].halfH + 6;
+        if (y - items[i].halfH < prevBottom) y = prevBottom + items[i].halfH;
       }
       items[i].ly = y;
     }
     for (let i = items.length - 1; i >= 0; i--) {
-      if (items[i].ly > maxY) {
-        items[i].ly = maxY;
-      }
-      if (i < items.length - 1 && items[i + 1].ly - items[i].ly < minGap) {
-        items[i].ly = items[i + 1].ly - minGap;
+      const hi = maxY - items[i].halfH;
+      if (items[i].ly > hi) items[i].ly = hi;
+      if (i < items.length - 1) {
+        const nextTop = items[i + 1].ly - items[i + 1].halfH - 6;
+        if (items[i].ly + items[i].halfH > nextTop) items[i].ly = nextTop - items[i].halfH;
       }
     }
   }
@@ -1346,11 +1442,16 @@ try {
 
     const layout = getBodyScreenLayout(w);
     const effectLeaders = effectLayer ? effectLayer.update(time, camera, w, h, layout) : [];
+    if (guideLayer) guideLayer.update(time);
 
-    // 更新洁净侧翼引线标签与 SVG 矢量牵引线
+    // 更新洁净侧翼引线标签、3D 基准微标、选中穴位取穴浮卡与 SVG 矢量牵引线
     if (time - lastLabels > 70) {
       lastLabels = time;
       const showLabels = $('#showLabels').checked;
+      const showGuideCard = Boolean($('#showGuide')?.checked && showLabels);
+      const pinCardEl = $('#pinLocCard');
+      if (pinCardEl) pinCardEl.hidden = true;
+
       const candidates = [];
       const ordered = [...markers].sort((a, b) => {
         const selDiff = (b.p.id === selected) - (a.p.id === selected);
@@ -1360,6 +1461,7 @@ try {
         return Number(b.p.important) - Number(a.p.important);
       });
 
+      let selScreen = null;
       for (const m of ordered) {
         m.label.hidden = true;
         if (!m.mesh.visible || !showLabels) continue;
@@ -1373,19 +1475,30 @@ try {
         world.copy(camera.position).sub(m.mesh.position);
         if (world.dot(m.normal) < 0) continue;
 
-        if (m.p.id !== selected && candidates.length >= 11) continue;
-        if (m.p.id !== selected && candidates.some(c => Math.hypot(c.ax - ax, c.ay - ay) < 42)) continue;
+        if (m.p.id === selected) {
+          selScreen = {ax, ay};
+        } else {
+          if (candidates.length >= 10) continue;
+          if (candidates.some(c => Math.hypot(c.ax - ax, c.ay - ay) < 42)) continue;
+        }
 
         ray.set(camera.position, world.clone().negate().normalize());
         const hit = ray.intersectObjects(body)[0];
         if (hit && hit.distance < world.length() - 0.04) continue;
 
-        candidates.push({m, ax, ay});
+        const isSel = m.p.id === selected;
+        candidates.push({
+          m,
+          ax,
+          ay,
+          isSel,
+          isCard: isSel && showGuideCard,
+          halfH: isSel && showGuideCard ? 54 : 13
+        });
       }
 
       const leftItems = [], rightItems = [];
       const zoomedOut = layout.halfWidth < w * 0.24;
-      // 如果主治关联标签放在了左侧，尽量把常规标签偏向右侧（或按人体自然左右分配）
       candidates.forEach((c, idx) => {
         let sideDir = c.ax < layout.centerX - 6 ? 'left' : c.ax > layout.centerX + 6 ? 'right' : (idx % 2 === 0 ? 'right' : 'left');
         if (zoomedOut && effectLeaders.length > 0) {
@@ -1393,40 +1506,83 @@ try {
           if (effectOnLeft && Math.abs(c.ax - layout.centerX) < 30) sideDir = 'right';
           if (!effectOnLeft && Math.abs(c.ax - layout.centerX) < 30) sideDir = 'left';
         }
+        // 选中穴位扩展成取穴浮卡时，若在左侧下方会碰到图例框，自动移至右侧以完全避让
+        if (c.isCard && sideDir === 'left' && c.ay > h - 320) sideDir = 'right';
         if (sideDir === 'left') leftItems.push(c);
         else rightItems.push(c);
       });
 
-      resolveVerticalStack(leftItems, 28, 92, h - 78);
-      resolveVerticalStack(rightItems, 28, 92, h - 78);
+      resolveVerticalStack(leftItems, 76, h - 78);
+      resolveVerticalStack(rightItems, 76, h - 78);
 
       const svgParts = [];
+      let activeCardRect = null;
       for (const item of [...leftItems, ...rightItems]) {
         const align = leftItems.includes(item) ? 'left' : 'right';
         let lx;
         if (zoomedOut) {
           lx = align === 'right'
-            ? Math.min(w - 115, Math.max(item.ax + 26, layout.centerX + layout.halfWidth + 28))
-            : Math.max(115, Math.min(item.ax - 26, layout.centerX - layout.halfWidth - 28));
+            ? Math.min(w - (item.isCard ? 236 : 115), Math.max(item.ax + 26, layout.centerX + layout.halfWidth + 28))
+            : Math.max(item.isCard ? 236 : 115, Math.min(item.ax - 26, layout.centerX - layout.halfWidth - 28));
         } else {
-          lx = align === 'right' ? Math.min(w - 115, item.ax + 34) : Math.max(115, item.ax - 34);
+          const offset = item.isCard ? 52 : 34;
+          lx = align === 'right'
+            ? Math.min(w - (item.isCard ? 236 : 115), item.ax + offset)
+            : Math.max(item.isCard ? 236 : 115, item.ax - offset);
         }
 
-        const isSel = item.m.p.id === selected;
-        item.m.label.hidden = false;
-        item.m.label.dataset.align = align;
-        item.m.label.classList.toggle('selected', isSel);
-        item.m.label.style.left = lx + 'px';
-        item.m.label.style.top = item.ly + 'px';
+        if (item.isCard && pinCardEl) {
+          pinCardEl.hidden = false;
+          pinCardEl.dataset.align = align;
+          pinCardEl.style.left = lx + 'px';
+          pinCardEl.style.top = item.ly + 'px';
+          activeCardRect = align === 'right'
+            ? {left: lx, right: lx + 218, top: item.ly - 52, bottom: item.ly + 52}
+            : {left: lx - 218, right: lx, top: item.ly - 52, bottom: item.ly + 52};
+        } else {
+          item.m.label.hidden = false;
+          item.m.label.dataset.align = align;
+          item.m.label.classList.toggle('selected', item.isSel);
+          item.m.label.style.left = lx + 'px';
+          item.m.label.style.top = item.ly + 'px';
+        }
 
         const elbowX = align === 'right'
           ? item.ax + Math.min(18, Math.max(8, (lx - item.ax) * 0.4))
           : item.ax - Math.min(18, Math.max(8, (item.ax - lx) * 0.4));
-        const cls = isSel ? 'selected' : item.m.p.important ? 'key' : '';
+        const cls = item.isCard ? 'guide' : item.isSel ? 'selected' : item.m.p.important ? 'key' : '';
         svgParts.push(
           `<path class="leader-path ${cls}" d="M${item.ax.toFixed(1)},${item.ay.toFixed(1)} L${elbowX.toFixed(1)},${item.ly.toFixed(1)} L${lx.toFixed(1)},${item.ly.toFixed(1)}"/>` +
-          `<circle class="leader-dot ${cls}" cx="${item.ax.toFixed(1)}" cy="${item.ay.toFixed(1)}" r="${isSel ? 2.8 : 1.9}"/>`
+          `<circle class="leader-dot ${cls}" cx="${item.ax.toFixed(1)}" cy="${item.ay.toFixed(1)}" r="${item.isSel ? 3.2 : 1.9}"/>`
         );
+      }
+
+      // 更新体表取穴基准锚点浮签（避免与选中浮卡重叠）
+      const placedPills = [];
+      for (const lp of landmarkPills) {
+        lp.el.hidden = true;
+        if (!showGuideCard || !selectedPoint.modeled) continue;
+        screen.copy(lp.pos).project(camera);
+        const lx = (screen.x * 0.5 + 0.5) * w;
+        const ly = (-screen.y * 0.5 + 0.5) * h;
+        if (screen.z > 1 || screen.z < -1 || lx < 28 || lx > w - 28 || ly < 72 || ly > h - 72) continue;
+        if (selScreen && Math.hypot(lx - selScreen.ax, ly - selScreen.ay) < 18) continue;
+        if (placedPills.some(p => Math.hypot(p.lx - lx, p.ly - ly) < 22)) continue;
+        const pillY = ly - 14;
+        const pillHalfW = Math.min(42, (lp.el.offsetWidth || 80) * 0.45);
+        if (
+          activeCardRect &&
+          lx + pillHalfW > activeCardRect.left &&
+          lx - pillHalfW < activeCardRect.right &&
+          pillY > activeCardRect.top &&
+          pillY - 16 < activeCardRect.bottom
+        ) {
+          continue;
+        }
+        placedPills.push({lx, ly});
+        lp.el.hidden = false;
+        lp.el.style.left = `${lx.toFixed(1)}px`;
+        lp.el.style.top = `${pillY.toFixed(1)}px`;
       }
 
       for (const ef of effectLeaders) {

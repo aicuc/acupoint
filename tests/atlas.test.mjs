@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { channels, catalog } from '../src/data/catalog.js';
 import { initialPoints, extraPoints } from '../src/data/points.js';
 import { locatingMethods, cunReference, channelLocatingNotes } from '../src/data/locating.js';
+import { ANATOMICAL_LANDMARKS, resolveGuideSpec } from '../src/scene/locating-guide.js';
 import { associations } from '../src/scene/effects.js';
 import { createHuman, nearestSurface } from '../src/scene/human-model.js';
 import * as THREE from '../src/vendor/three.module.js';
@@ -145,4 +146,32 @@ test('all 152 3D acupoints provide complete locating methods and Renji tips', ()
     assert.ok(channelLocatingNotes[ch.name], `Missing channelLocatingNotes for ${ch.name}`);
   }
   assert.ok(channelLocatingNotes['经外奇穴'], 'Missing channelLocatingNotes for 经外奇穴');
+});
+
+test('all 152 3D acupoints resolve valid 3D surface locating ruler specs', () => {
+  const allPoints = normalizePoints();
+  const byCode = Object.fromEntries(
+    allPoints.map((pt) => [
+      pt.code,
+      {
+        ...pt,
+        bilateral: !pt.code.startsWith('GV') && !pt.code.startsWith('CV') && pt.code !== 'EX-HN3',
+      },
+    ])
+  );
+
+  for (const pt of Object.values(byCode)) {
+    const spec = resolveGuideSpec(pt, byCode);
+    assert.ok(spec && typeof spec.formula === 'string' && spec.formula.length > 0, `${pt.code} missing formula`);
+    assert.ok(Array.isArray(spec.anchors) && spec.anchors.length > 0, `${pt.code} missing 3D anchors`);
+    for (const anchor of spec.anchors) {
+      const resolvedPos = anchor.code
+        ? byCode[anchor.code]?.pos
+        : anchor.landmark
+          ? ANATOMICAL_LANDMARKS[anchor.landmark]?.pos
+          : anchor.pos;
+      assert.ok(Array.isArray(resolvedPos) && resolvedPos.length === 3, `${pt.code} invalid anchor coordinates`);
+      assert.ok(resolvedPos.every(Number.isFinite), `${pt.code} anchor coordinates must be finite`);
+    }
+  }
 });

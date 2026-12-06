@@ -36,6 +36,7 @@ npm test        # 运行 node:test 数据集与三维投影单元测试
 | `src/main.js` | Three.js 舞台、GLSL 着色器材质、子午流注罗盘、经络光路与交互主控 |
 | `src/scene/effects.js` | 149 组循经主治流光弧线、自定义流光着色器与靶区脉冲光环 |
 | `src/scene/human-model.js` | CC0 人体三维网格数据解码与体表最近点投射 (`nearestSurface`) |
+| `src/scene/locating-guide.js` | 152 穴 3D 体表骨度比例标尺、解剖基准锚点与寻穴动画引擎 |
 | `src/data/catalog.js` | 十四经脉元信息与 361 正经穴完整标准编号目录 |
 | `src/data/locating.js` | 152 穴体表取穴方法、《人纪》取穴要诀与骨度分寸基准 |
 | `src/data/points.js` | 152 个三维空间穴位坐标、体表标志描述与特写视角 |

@@ -107,6 +107,16 @@
       <svg id="leaderLines" class="leader-lines" aria-hidden="true"></svg>
       <div id="labels"></div>
       <div id="effectLabels"></div>
+      <div id="guideLabels" class="guide-labels" aria-hidden="true"></div>
+      <div id="pinLocCard" class="pin-loc-card" hidden>
+        <div class="pin-loc-head">
+          <span id="pinLocPoint" class="pin-loc-point"></span>
+          <span id="pinLocPosture" class="pin-loc-posture"></span>
+          <button id="cardReplayGuide" class="pin-loc-replay" title="重演 3D 寻穴动线">↺ 重演</button>
+        </div>
+        <div id="pinLocFormula" class="pin-loc-formula"></div>
+        <p id="pinLocTip" class="pin-loc-tip"></p>
+      </div>
       <div id="hoverTip" class="hover-tip" hidden></div>
 
       <div class="stage-hud-top">
@@ -133,6 +143,7 @@
         <span><i class="legend-normal"></i>经脉三维穴位</span>
         <span><i class="legend-needle"></i>选中穴位光针</span>
         <span><i class="legend-flow"></i>经气与主治流光</span>
+        <span><i class="legend-guide"></i>3D 取穴尺与基准</span>
         <small>学习示意坐标，不可用于临床诊疗</small>
       </div>
 
@@ -150,6 +161,7 @@
       <div class="bottom-tools">
         <label><input type="checkbox" id="showLabels" checked><span>穴位引线</span></label>
         <label><input type="checkbox" id="showLines" checked><span>经脉光路</span></label>
+        <label><input type="checkbox" id="showGuide" checked><span>取穴导引</span></label>
         <label><input type="checkbox" id="showWire" checked><span>肌理经纬</span></label>
         <div class="tool-sep"></div>
         <button id="rotate">⟳ 自动巡礼</button>
@@ -185,10 +197,13 @@
           <span id="channelTotal" class="channel-total"></span>
         </div>
 
-        <button id="focus" class="focus">
-          <span>聚焦此穴位 · 光针特写</span>
-          <span class="focus-arrow">↗</span>
-        </button>
+        <div class="detail-actions-row">
+          <button id="focus" class="focus">
+            <span>聚焦此穴位 · 光针特写</span>
+            <span class="focus-arrow">↗</span>
+          </button>
+          <button id="sharePoint" class="share-btn" title="复制直达此穴位的 3D 分享链接" aria-label="复制直达链接">🔗</button>
+        </div>
       </div>
 
       <div class="info-card">
@@ -203,7 +218,10 @@
       <div class="info-card locating-card">
         <div class="locating-head">
           <div class="section-label" style="margin:0"><span>02</span> 取穴方法</div>
-          <span id="locSourceTag" class="loc-source-tag">人纪 · 骨度参照</span>
+          <div class="loc-head-actions">
+            <span id="locSourceTag" class="loc-source-tag">人纪 · 骨度参照</span>
+            <button id="replayGuide" class="replay-guide-btn" title="重演 3D 体表取穴标尺与寻穴路径">↺ 重演</button>
+          </div>
         </div>
 
         <div id="locPostureRow" class="loc-posture-row">

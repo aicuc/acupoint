@@ -2,6 +2,14 @@
 
 All notable changes to **GuanXue (观穴) 3D Oriental Acupoint Atlas** are documented in this file.
 
+## [2.2.0] - 2026-12-07
+
+### Features
+- Added `src/scene/locating-guide.js` to render 3D surface-hugging proportional bone rulers (`骨度比例尺`), anatomical landmark diamonds (`歧骨`、`外膝眼`、`内踝尖`、`耳尖`、`肩胛内缘`等), division ticks, and animated finder pulses directly on the 3D human body for all 152 modeled acupoints.
+- Upgraded the active acupoint callout into a tethered `#pinLocCard` directly beside the 3D acupoint with posture badge, formula line, Renji tip, and `↺ 重演` button, plus non-overlapping vertical layout and bottom-left legend avoidance.
+- Added `[✓ 取穴导引]` bottom toggle (`#showGuide`), `🔗` one-click acupoint share link button (`#sharePoint`), and `?point=CODE&mat=MODE` deep-link URL state sync.
+- Expanded `tests/atlas.test.mjs` to validate all 152 3D guide specifications and anchor coordinates.
+
 ## [2.1.0] - 2026-12-07
 
 ### Features
