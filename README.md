@@ -3,10 +3,13 @@
 # 观穴 · 3D 东方人体经络穴位图谱
 ### GuanXue — Installable 3D Oriental Acupoint Web Component, Dataset & Interactive Atlas
 
+[**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md)
+
 [![Live Demo](https://img.shields.io/badge/🌐_在线交互预览-Live_Demo-2dd4bf?style=for-the-badge)](https://aicuc.github.io/3d-acupoint-atlas/)
-[![Web Component](https://img.shields.io/badge/Web_Component-%3Cacupoint--3d--atlas%3E-f5cc7e?style=for-the-badge&logo=threedotjs&logoColor=white)](examples/embed-demo.html)
+[![GitHub Stars](https://img.shields.io/github/stars/aicuc/3d-acupoint-atlas?style=for-the-badge&logo=github&color=f5cc7e)](https://github.com/aicuc/3d-acupoint-atlas/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/aicuc/3d-acupoint-atlas?style=for-the-badge&logo=github&color=38bdf8)](https://github.com/aicuc/3d-acupoint-atlas/network/members)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/3d-acupoint-atlas/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/3d-acupoint-atlas/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](LICENSE)
 
 **融合传统中医《内景图》《天圣针灸铜人》美学与现代 WebGL 三维数字解剖的可视化开源图谱与可嵌入组件库**  
 *A modular, zero-runtime-dependency 3D Three.js `<acupoint-3d-atlas>` Web Component, structured 361-point + Renji locating JSON dataset, and interactive TCM atlas.*
@@ -140,6 +143,20 @@ npm pack --dry-run   # 预检 npm 发布包结构
 
 - **GitHub Pages**：Fork 后在 **Settings → Pages** 选择 `Deploy from a branch` → `main` → `/ (root)` 即可直接上线！
 - **发布至 npm**：本仓库已配置 `.github/workflows/npm-publish.yml`；你只需在本地执行 `npm login && npm publish --access public`，或在仓库 Secrets 添加 `NPM_TOKEN` 后发布 GitHub Release 即可全自动发版。
+
+## 🌌 开源交互图谱矩阵 · Open Interactive Atlas Suite
+
+欢迎体验并 Star / Fork 同系列**零外部运行时依赖、可嵌入 Web Component** 的三维与可视化开源工具集：
+
+| 项目 | 垂直领域 | 在线交互预览 | GitHub 仓库 |
+| :--- | :--- | :--- | :--- |
+| **🏺 观穴 GuanXue** | 3D 东方人体经络穴位与骨度取穴图谱 | [在线体验](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **🚨 破门 PoMen** | 3D 新能源车断电机械开门与破窗逃生图谱 | [在线体验](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **🏠 透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房排查沙盘 | [在线体验](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **💊 辨药 BianYao** | 家庭药箱混吃冲突与中成药隐形西药雷达 | [在线体验](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **🏯 观构 GuanGou** | 3D 东方古建斗拱榫卯与屋顶规制爆炸拆解图谱 | [在线体验](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+
+---
 
 ## ⚠️ 免责声明 · Disclaimer
 

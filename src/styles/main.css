@@ -316,6 +316,29 @@ header::after {
   font-weight: 600;
 }
 
+.gh-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6f3f6;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.gh-star-btn:hover {
+  border-color: var(--gold);
+  background: rgba(245, 204, 126, 0.14);
+  color: var(--gold);
+  box-shadow: 0 0 14px rgba(245, 204, 126, 0.2);
+}
+
 /* ==================== MAIN LAYOUT ==================== */
 @media (min-width: 901px) {
   body {
