@@ -29,6 +29,7 @@ jobs:
           npm test
 
       - name: Publish to npm registry
+        if: ${{ env.NODE_AUTH_TOKEN != '' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public
