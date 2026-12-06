@@ -15,6 +15,8 @@ import {
   cunReference,
   channelLocatingNotes,
   associations,
+  classicCombos,
+  symptomKeywords,
 } from '../src/data/index.js';
 import { resolveGuideSpec } from '../src/scene/locating-guide.js';
 
@@ -36,8 +38,10 @@ const payload = {
     modeled3D: modeledAcupoints.length,
     locatingMethods: modeledAcupoints.filter((p) => Boolean(p.locating)).length,
     associations: Object.keys(associations).length,
+    classicCombos: classicCombos.length,
   },
   cunReference,
+  classicCombos,
   channels: channels.map((c) => ({
     code: c.code,
     name: c.name,
@@ -63,6 +67,7 @@ const payload = {
       specialTag: p.specialTag,
       pos: p.pos || null,
       location: p.location,
+      symptoms: symptomKeywords[p.code] || null,
       locating: p.locating
         ? {
             posture: p.locating.posture,

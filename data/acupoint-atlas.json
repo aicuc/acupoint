@@ -1,14 +1,15 @@
 {
   "schema": "https://aicuc.github.io/3d-acupoint-atlas/schema/v1",
   "name": "guanxue-3d-acupoint-atlas",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "disclaimer": "Educational visualization reference only. Coordinates, lines, and locating notes do not constitute medical advice or clinical acupuncture guidance.",
   "counts": {
     "channels": 14,
     "catalogTotal": 363,
     "modeled3D": 152,
     "locatingMethods": 152,
-    "associations": 149
+    "associations": 149,
+    "classicCombos": 6
   },
   "cunReference": [
     {
@@ -50,6 +51,78 @@
       "label": "两乳头之间",
       "value": "8 寸",
       "note": "平第四肋间中点为膻中，胸腹横距常取 2/4/6 寸"
+    }
+  ],
+  "classicCombos": [
+    {
+      "id": "siguan",
+      "name": "四关穴",
+      "subtitle": "疏肝理气 · 开达气机",
+      "codes": [
+        "LI4",
+        "LR3"
+      ],
+      "note": "合谷属阳主气，太冲属阴主血，一升一降，为传统针灸调畅全身气机最著名之对穴。"
+    },
+    {
+      "id": "sizong",
+      "name": "四总穴",
+      "subtitle": "肚腹三里 · 腰背委中 · 头项列缺 · 面口合谷",
+      "codes": [
+        "ST36",
+        "BL40",
+        "LU7",
+        "LI4"
+      ],
+      "note": "明代《四总穴歌》传世纲领，四穴统摄全身四大部位常见传统不适区域。"
+    },
+    {
+      "id": "piwei",
+      "name": "调理中焦组",
+      "subtitle": "中脘 + 内关 + 足三里 + 公孙",
+      "codes": [
+        "CV12",
+        "PC6",
+        "ST36",
+        "SP4"
+      ],
+      "note": "结合胃之募穴中脘、胃下合穴足三里及“公孙内关胃心胸”八脉交会对穴。"
+    },
+    {
+      "id": "anshen",
+      "name": "宁心安神组",
+      "subtitle": "神门 + 内关 + 三阴交 + 印堂",
+      "codes": [
+        "HT7",
+        "PC6",
+        "SP6",
+        "EX-HN3"
+      ],
+      "note": "传统养心安神、交通心肾与舒缓眉心紧绷的经典研习配伍。"
+    },
+    {
+      "id": "jingjian",
+      "name": "颈肩舒通组",
+      "subtitle": "风池 + 肩井 + 后溪 + 列缺",
+      "codes": [
+        "GB20",
+        "GB21",
+        "SI3",
+        "LU7"
+      ],
+      "note": "头项寻列缺，后溪通督脉，配合枕下风池与肩上肩井展示头颈肩背循行联动。"
+    },
+    {
+      "id": "yaobei",
+      "name": "强腰固本组",
+      "subtitle": "命门 + 肾俞 + 委中 + 昆仑",
+      "codes": [
+        "GV4",
+        "BL23",
+        "BL40",
+        "BL60"
+      ],
+      "note": "腰背委中求，配合腰部督脉命门、肾俞及远端足太阳经昆仑穴前后呼应。"
     }
   ],
   "channels": [
@@ -574,6 +647,7 @@
         0
       ],
       "location": "头顶部，头正中线附近。",
+      "symptoms": "头痛 眩晕 失眠 健忘 脱肛 低血压 升阳 提神",
       "locating": {
         "posture": "正坐 · 两耳尖直上连线交中线",
         "locate": "在头部，当前发际正中直上 5 寸，或两耳尖连线的中点处。",
@@ -623,6 +697,7 @@
         0.365
       ],
       "location": "额部，两眉之间。",
+      "symptoms": "失眠 头痛 眩晕 鼻塞 鼻渊 安神 焦虑",
       "locating": {
         "posture": "正坐平视 · 放松眉心",
         "locate": "在额部，当两眉头之中间。",
@@ -650,6 +725,7 @@
         0.345
       ],
       "location": "面部，鼻翼外缘旁的鼻唇沟区域。",
+      "symptoms": "鼻塞 流涕 鼻炎 鼻鼽 嗅觉 面痒",
       "locating": {
         "posture": "正坐面朝前 · 可微抿嘴微笑",
         "locate": "在鼻翼外缘中点旁，当鼻唇沟（法令纹）中。",
@@ -691,6 +767,7 @@
         0.42
       ],
       "location": "前胸部，胸骨前正中线区域。",
+      "symptoms": "胸闷 气短 咳嗽 气喘 心悸 产后缺乳 宽胸理气",
       "locating": {
         "posture": "仰卧或正坐 · 平第四肋间",
         "locate": "在胸部，当前正中线上，平第 4 肋间，两乳头连线的中点。",
@@ -748,6 +825,7 @@
         0.37
       ],
       "location": "上腹部，前正中线上，脐上区域。",
+      "symptoms": "胃痛 胃胀 反酸 呕吐 腹胀 消化不良 食欲不振 化痰",
       "locating": {
         "posture": "仰卧微屈膝 · 摸准剑突与脐中",
         "locate": "在上腹部，前正中线上，当脐中上 4 寸。",
@@ -805,6 +883,7 @@
         0.36
       ],
       "location": "腹部，脐的中央。",
+      "symptoms": "腹痛 久泻 脱肛 虚寒 温阳 隔盐灸",
       "locating": {
         "posture": "仰卧位平展腹部",
         "locate": "在腹中部，脐中央。",
@@ -846,6 +925,7 @@
         0.365
       ],
       "location": "下腹部，前正中线上，脐下区域。",
+      "symptoms": "乏力 气短 腹胀 痛经 虚寒 元气",
       "locating": {
         "posture": "仰卧放松腹壁",
         "locate": "在下腹部，前正中线上，当脐中下 1.5 寸。",
@@ -895,6 +975,7 @@
         0.385
       ],
       "location": "下腹部，前正中线上，气海下方。",
+      "symptoms": "腰膝酸软 痛经 遗尿 小便频数 腹泻 培元补气",
       "locating": {
         "posture": "仰卧屈膝松腹",
         "locate": "在下腹部，前正中线上，当脐中下 3 寸。",
@@ -944,6 +1025,7 @@
         0.18
       ],
       "location": "肩部，肩峰前下方区域。",
+      "symptoms": "肩痛 肩周 举臂受限 上肢不遂",
       "locating": {
         "posture": "上臂外展平举至水平（90°）",
         "locate": "在肩部，三角肌上，臂外展或向前平伸时，肩峰前下方凹陷处。",
@@ -993,6 +1075,7 @@
         0.17
       ],
       "location": "肘部，肘横纹外侧端区域。",
+      "symptoms": "发热 咽痛 肘臂痛 高热 湿疹 曲池",
       "locating": {
         "posture": "屈肘成直角（90°） · 掌心向胸",
         "locate": "在肘横纹外侧端，屈肘，当尺泽与肱骨外上髁连线中点。",
@@ -1050,6 +1133,7 @@
         0.22
       ],
       "location": "前臂，肘部下方的桡侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "屈肘侧腕 · 先定曲池",
         "locate": "在前臂背面桡侧，阳溪与曲池连线上，肘横纹下 2 寸处。",
@@ -1099,6 +1183,7 @@
         0.12
       ],
       "location": "手背，第一、第二掌骨之间的区域。",
+      "symptoms": "牙痛 齿痛 头痛 面口 面瘫 咽痛 感冒 鼻塞 止痛 四关 四总穴",
       "locating": {
         "posture": "五指并拢合虎口 · 或两手虎口交叉横纹",
         "locate": "在手背，第 1、2 掌骨间，当第 2 掌骨桡侧的中点处。",
@@ -1156,6 +1241,7 @@
         0.3
       ],
       "location": "小腿前外侧，膝下、胫骨外侧区域。",
+      "symptoms": "胃痛 胃胀 腹痛 消化不良 腹泻 便秘 虚劳 膝痛 肚腹 四总穴 保健",
       "locating": {
         "posture": "正坐屈膝 · 顺小腿迎面骨往上摸",
         "locate": "在小腿前外侧，当犊鼻下 3 寸，距胫骨前缘一横指（中指）。",
@@ -1213,6 +1299,7 @@
         0.23
       ],
       "location": "小腿前外侧，足三里下方偏外侧区域。",
+      "symptoms": "痰多 咳嗽 哮喘 头晕 眩晕 化痰 祛痰",
       "locating": {
         "posture": "正坐或仰卧 · 折半取中再外移",
         "locate": "在小腿前外侧，当外踝尖上 8 寸，条口外，距胫骨前缘二横指（中指）。",
@@ -1270,6 +1357,7 @@
         0.27
       ],
       "location": "踝部前面，踝关节前侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐垂足或仰卧 · 勾脚背显双筋",
         "locate": "在足背与小腿交界处的横纹中央凹陷中，当拇长伸肌腱与趾长伸肌腱之间。",
@@ -1327,6 +1415,7 @@
         0.62
       ],
       "location": "足背，第一、第二跖骨之间的区域。",
+      "symptoms": "头痛 眩晕 失眠 目赤 胁痛 郁闷 痛经 疏肝 四关",
       "locating": {
         "posture": "正坐或仰卧 · 由 1、2 趾缝向上推至顶",
         "locate": "在足背侧，当第 1 跖骨间隙的后方凹陷处。",
@@ -1384,6 +1473,7 @@
         -0.06
       ],
       "location": "踝部内侧，内踝与跟腱之间的区域。",
+      "symptoms": "咽干 咽痛 耳鸣 腰痛 失眠 足跟痛 牙痛 补肾",
       "locating": {
         "posture": "正坐或仰卧露脚腕内侧",
         "locate": "在足内侧，内踝后方，当内踝尖与跟腱之间的凹陷处。",
@@ -1441,6 +1531,7 @@
         -0.29
       ],
       "location": "后颈下方，颈胸交界正中区域。",
+      "symptoms": "发热 感冒 咳嗽 气喘 颈项强痛 疟疾 退热",
       "locating": {
         "posture": "正坐低头显露颈根高骨",
         "locate": "在后正中线上，第 7 颈椎棘突下凹陷中。",
@@ -1498,6 +1589,7 @@
         -0.32
       ],
       "location": "腰部，后正中线上的区域。",
+      "symptoms": "腰痛 腰膝冷痛 遗尿 腹泻 虚寒 温肾阳",
       "locating": {
         "posture": "俯卧或站立 · 前肚脐水平透背后",
         "locate": "在腰部，当后正中线上，第 2 腰椎棘突下凹陷中。",
@@ -1555,6 +1647,7 @@
         -0.32
       ],
       "location": "腰部，后正中线两旁区域。",
+      "symptoms": "腰痛 腰酸 耳鸣 遗尿 水肿 虚劳 补肾",
       "locating": {
         "posture": "俯卧或正坐 · 与前脐正对",
         "locate": "在腰部，当第 2 腰椎棘突下，旁开 1.5 寸。",
@@ -1612,6 +1705,7 @@
         -0.24
       ],
       "location": "膝后部，腘横纹中点区域。",
+      "symptoms": "腰痛 腰背 坐骨神经 下肢痿痹 膝痛 腹痛吐泻 四总穴",
       "locating": {
         "posture": "俯卧或立姿伸膝 · 显露腘窝纹",
         "locate": "在膝后区，腘横纹中点，当股二头肌腱与半腱肌腱的中间。",
@@ -1669,6 +1763,7 @@
         -0.29
       ],
       "location": "小腿后侧，腓肠肌下方区域。",
+      "symptoms": "小腿抽筋 腰痛 痔疮 便秘 腓肠肌",
       "locating": {
         "posture": "俯卧或踮脚伸小腿",
         "locate": "在小腿后面正中，委中与昆仑之间，当伸直小腿或足跟上提时腓肠肌肌腹下出现尖角凹陷处。",
@@ -1726,6 +1821,7 @@
         0.28
       ],
       "location": "前胸外上方，锁骨下区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐或仰卧 · 叉腰/沉肩",
         "locate": "在胸前壁外上方，云门下 1 寸，平第 1 肋间隙，距前正中线 6 寸。",
@@ -1783,6 +1879,7 @@
         0.23
       ],
       "location": "前胸上方，锁骨外端下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐 · 双手叉腰挺胸",
         "locate": "在胸前壁外上方，肩胛骨喙突上方，锁骨下窝凹陷中，距前正中线 6 寸。",
@@ -1840,6 +1937,7 @@
         0.19
       ],
       "location": "上臂前内侧，腋部下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正立或坐位 · 垂臂低头",
         "locate": "在臂内侧面，肱二头肌桡侧缘，腋前纹头下 3 寸处。",
@@ -1897,6 +1995,7 @@
         0.17
       ],
       "location": "肘前区，肘横纹桡侧区域。",
+      "symptoms": "咳嗽 气喘 咯血 咽喉肿痛 肘痛",
       "locating": {
         "posture": "掌心向上 · 微屈肘约 30°",
         "locate": "在肘横纹中，肱二头肌腱桡侧（外侧）凹陷处。",
@@ -1954,6 +2053,7 @@
         0.18
       ],
       "location": "前臂掌侧偏桡侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰掌伸臂 · 腕肘连线折半微上",
         "locate": "在前臂掌面桡侧，尺泽与太渊连线上，腕横纹上 7 寸处。",
@@ -2011,6 +2111,7 @@
         0.13
       ],
       "location": "前臂桡侧下段，腕部上方区域。",
+      "symptoms": "头项 咳嗽 咽痛 落枕 颈痛 感冒 四总穴",
       "locating": {
         "posture": "两手虎口自然平直交叉",
         "locate": "在前臂桡侧缘，桡骨茎突上方，腕横纹上 1.5 寸，当肱桡肌腱与拇长展肌腱之间。",
@@ -2068,6 +2169,7 @@
         0.12
       ],
       "location": "前臂桡侧，腕横纹上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰掌伸腕 · 轻按脉搏侧",
         "locate": "在前臂掌面桡侧，桡骨茎突与桡动脉之间凹陷处，腕横纹上 1 寸。",
@@ -2125,6 +2227,7 @@
         0.12
       ],
       "location": "腕前区桡侧，拇指一侧。",
+      "symptoms": "咳嗽 气喘 无脉 腕痛 脉会",
       "locating": {
         "posture": "仰掌微伸腕 · 寻掌后横纹外端",
         "locate": "在腕掌侧横纹桡侧，桡动脉搏动处（拇长展肌腱内侧）。",
@@ -2174,6 +2277,7 @@
         0.12
       ],
       "location": "手掌拇指根部的鱼际区域。",
+      "symptoms": "咽干 咽喉肿痛 失音 发热 掌中热",
       "locating": {
         "posture": "半握拳或自然展掌",
         "locate": "在手拇指本节（第 1 掌指关节）后凹陷处，第 1 掌骨中点桡侧，赤白肉际处。",
@@ -2223,6 +2327,7 @@
         0.1
       ],
       "location": "拇指末节桡侧，指甲角旁区域。",
+      "symptoms": "咽喉肿痛 急救 高热 昏迷 扁桃体",
       "locating": {
         "posture": "自然垂手或平置桌面 · 露拇指外侧",
         "locate": "在手拇指末节桡侧，距指甲根角（外角）约 0.1 寸（指寸）处。",
@@ -2280,6 +2385,7 @@
         0.04
       ],
       "location": "食指末节桡侧，指甲角旁区域。",
+      "symptoms": null,
       "locating": {
         "posture": "平掌微屈指 · 露食指大拇指侧",
         "locate": "在手食指末节桡侧，距指甲根角约 0.1 寸处。",
@@ -2337,6 +2443,7 @@
         -0.02
       ],
       "location": "食指桡侧，掌指关节远端区域。",
+      "symptoms": null,
       "locating": {
         "posture": "自然微握拳",
         "locate": "微握拳，在手食指本节（第 2 掌指关节）前，桡侧凹陷处，赤白肉际。",
@@ -2394,6 +2501,7 @@
         -0.07
       ],
       "location": "手背桡侧，第二掌骨头近端区域。",
+      "symptoms": null,
       "locating": {
         "posture": "自然微握拳",
         "locate": "微握拳，在手食指本节（第 2 掌指关节）后，桡侧凹陷处。",
@@ -2451,6 +2559,7 @@
         -0.09
       ],
       "location": "腕背桡侧，拇指伸肌腱之间的区域。",
+      "symptoms": null,
       "locating": {
         "posture": "翘起并外展大拇指",
         "locate": "在腕背横纹桡侧，手腕向拇指侧倾斜时，拇短伸肌腱与拇长伸肌腱之间的凹陷中。",
@@ -2508,6 +2617,7 @@
         -0.1
       ],
       "location": "前臂背面桡侧，腕部上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "屈肘侧腕 · 拇指向上立掌",
         "locate": "在前臂背面桡侧，阳溪与曲池连线上，腕背横纹上 3 寸处。",
@@ -2565,6 +2675,7 @@
         0.06
       ],
       "location": "上臂外侧，三角肌下缘区域。",
+      "symptoms": null,
       "locating": {
         "posture": "自然垂臂或微抬肘 · 显露三角肌",
         "locate": "在臂外侧，三角肌止点处，当曲池与肩髃连线上，曲池上 7 寸。",
@@ -2622,6 +2733,7 @@
         -0.02
       ],
       "location": "肩上方，锁骨外侧与肩胛冈之间的区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐自然垂肩",
         "locate": "在肩上部，当锁骨肩峰端与肩胛冈之间凹陷处。",
@@ -2679,6 +2791,7 @@
         0.3
       ],
       "location": "面部，瞳孔下方的眶下区域。",
+      "symptoms": "目赤 目翳 眼睑瞤动 近视 面痛",
       "locating": {
         "posture": "正坐直视前方",
         "locate": "在面部，瞳孔直下，当眶下孔凹陷处。",
@@ -2728,6 +2841,7 @@
         0.3
       ],
       "location": "面部，口角外侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐闭口平视",
         "locate": "在面部，口角外侧，上直对瞳孔，口角旁约 0.4 寸。",
@@ -2777,6 +2891,7 @@
         0.14
       ],
       "location": "面颊下部，下颌角前上方区域。",
+      "symptoms": "牙痛 颊肿 口眼歪斜 咬肌痉挛",
       "locating": {
         "posture": "正坐 · 先咬紧牙关再放松",
         "locate": "在面颊部，下颌角前上方约 1 横指（中指），当咀嚼时咬肌隆起、按之凹陷处。",
@@ -2826,6 +2941,7 @@
         0.13
       ],
       "location": "面部，耳前、颧弓下方区域。",
+      "symptoms": "耳鸣 耳聋 聤耳 牙关紧闭 面痛",
       "locating": {
         "posture": "正坐 · 闭口摸坑，张口闭合",
         "locate": "在面部耳前方，当颧弓与下颌切迹所形成的凹陷中。",
@@ -2883,6 +2999,7 @@
         0.19
       ],
       "location": "头部，额角发际附近。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐 · 咬牙感受颞部牵动",
         "locate": "在头侧部，当额角发际上 0.5 寸，头正中线旁开 4.5 寸。",
@@ -2932,6 +3049,7 @@
         0.35
       ],
       "location": "上腹部，前正中线两旁。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧平躺放松腹部",
         "locate": "在上腹部，当脐中上 4 寸，距前正中线 2 寸。",
@@ -2981,6 +3099,7 @@
         0.35
       ],
       "location": "腹部，与脐同高的两旁区域。",
+      "symptoms": "腹胀 腹泻 便秘 肠鸣 绕脐痛 痛经",
       "locating": {
         "posture": "仰卧屈膝微放松腹壁",
         "locate": "在腹中部，距脐中 2 寸。",
@@ -3030,6 +3149,7 @@
         0.29
       ],
       "location": "大腿前面，膝上区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧或端坐伸腿 · 大腿放松",
         "locate": "在大腿前面，髂前上棘与髌底外侧端的连线上，髌底上 6 寸。",
@@ -3087,6 +3207,7 @@
         0.22
       ],
       "location": "大腿前外侧，膝盖上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐屈膝或仰卧 · 用力伸膝可见肌沟",
         "locate": "在大腿前外侧，髂前上棘与髌底外侧端的连线上，髌底上 2 寸。",
@@ -3144,6 +3265,7 @@
         0.24
       ],
       "location": "膝前外侧，髌韧带外侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐屈膝成 90°",
         "locate": "屈膝，在膝部，髌骨与髌韧带外侧凹陷中（又称外膝眼）。",
@@ -3185,6 +3307,7 @@
         0.23
       ],
       "location": "小腿前外侧，足三里下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐屈膝或仰卧",
         "locate": "在小腿前外侧，当犊鼻下 6 寸，距胫骨前缘一横指（中指）。",
@@ -3234,6 +3357,7 @@
         0.2
       ],
       "location": "小腿前外侧，上巨虚下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐屈膝或仰卧",
         "locate": "在小腿前外侧，当犊鼻下 9 寸，距胫骨前缘一横指（中指）。",
@@ -3291,6 +3415,7 @@
         0.64
       ],
       "location": "足背，第二、第三趾之间近端区域。",
+      "symptoms": "牙痛 胃火 咽痛 鼻衄 足背肿痛",
       "locating": {
         "posture": "正坐垂足或仰卧露足背",
         "locate": "在足背，当第 2、3 趾间，趾蹼缘后方赤白肉际处。",
@@ -3348,6 +3473,7 @@
         0.4
       ],
       "location": "足内侧，第一跖骨头后下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐或仰卧 · 显露足内侧缘",
         "locate": "在足内侧缘，当足大趾本节（第 1 跖趾关节）后下方赤白肉际凹陷处。",
@@ -3397,6 +3523,7 @@
         0.27
       ],
       "location": "足内侧，第一跖骨基底前下方区域。",
+      "symptoms": "胃痛 呕吐 腹痛 心胸 泄泻 冲脉",
       "locating": {
         "posture": "正坐或仰卧 · 顺足弓高骨向后推",
         "locate": "在足内侧缘，当第 1 跖骨基底的前下方。",
@@ -3454,6 +3581,7 @@
         0.13
       ],
       "location": "踝内侧，内踝前下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐垂足或侧卧",
         "locate": "在足内踝前下方凹陷中，当舟骨结节与内踝尖连线的中点处。",
@@ -3503,6 +3631,7 @@
         0.01
       ],
       "location": "小腿内侧，内踝上方、胫骨后缘区域。",
+      "symptoms": "失眠 痛经 月经不调 带下 妇科 腹胀 水肿 下肢酸痛",
       "locating": {
         "posture": "正坐屈膝 · 四横指紧贴骨缘",
         "locate": "在小腿内侧，当足内踝尖上 3 寸，胫骨内侧缘后方。",
@@ -3560,6 +3689,7 @@
         0.02
       ],
       "location": "小腿内侧，阴陵泉下方区域。",
+      "symptoms": "痛经 急症 崩漏 腹胀",
       "locating": {
         "posture": "正坐或仰卧屈膝",
         "locate": "在小腿内侧，当内踝尖与阴陵泉的连线上，阴陵泉下 3 寸。",
@@ -3617,6 +3747,7 @@
         0.05
       ],
       "location": "小腿内侧，胫骨内侧髁下方区域。",
+      "symptoms": "水肿 腹胀 小便不利 膝痛 祛湿",
       "locating": {
         "posture": "正坐或仰卧屈膝 · 顺骨向上推寻",
         "locate": "在小腿内侧，当胫骨内侧髁后下方凹陷处。",
@@ -3674,6 +3805,7 @@
         0.19
       ],
       "location": "大腿前内侧，髌骨内上方区域。",
+      "symptoms": "月经不调 痛经 湿疹 荨麻疹 风疹 膝痛 活血",
       "locating": {
         "posture": "正坐屈膝成 90°",
         "locate": "屈膝，在大腿内侧，髌底内侧端上 2 寸，当股四头肌内侧头的隆起处。",
@@ -3715,6 +3847,7 @@
         0.19
       ],
       "location": "腹部，脐水平的外侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧位腹部放松",
         "locate": "在腹中部，距脐中 4 寸。",
@@ -3756,6 +3889,7 @@
         0.07
       ],
       "location": "胸部外侧，腋中线附近。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐抬臂或侧卧举臂",
         "locate": "在侧胸部，腋中线上，当第 6 肋间隙处。",
@@ -3805,6 +3939,7 @@
         0.02
       ],
       "location": "腋部，腋窝中央区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧或正坐 · 外展并上举手臂",
         "locate": "在腋窝顶点，腋动脉搏动处。",
@@ -3862,6 +3997,7 @@
         0.04
       ],
       "location": "肘前内侧，肘横纹内侧端区域。",
+      "symptoms": null,
       "locating": {
         "posture": "屈肘成 90° · 掌心向自己",
         "locate": "当肘横纹内侧端与肱骨内上髁连线的中点处。",
@@ -3919,6 +4055,7 @@
         0.08
       ],
       "location": "前臂掌侧偏尺侧，腕部上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰掌平放",
         "locate": "在前臂掌侧，当尺侧腕屈肌腱的桡侧缘，腕横纹上 1 寸。",
@@ -3976,6 +4113,7 @@
         0.08
       ],
       "location": "腕前区尺侧，小指一侧的腕横纹区域。",
+      "symptoms": "失眠 健忘 心悸 多梦 心烦 焦虑 怔忡 安神",
       "locating": {
         "posture": "仰掌微屈腕",
         "locate": "在腕部，腕掌侧横纹尺侧端，尺侧腕屈肌腱的桡侧凹陷处。",
@@ -4017,6 +4155,7 @@
         0.09
       ],
       "location": "手掌，第四、第五掌骨之间区域。",
+      "symptoms": null,
       "locating": {
         "posture": "自然轻握拳（不紧攥）",
         "locate": "在手掌面，第 4、5 掌骨之间，握拳时，当小指尖与无名指尖之间。",
@@ -4074,6 +4213,7 @@
         0.03
       ],
       "location": "小指末节桡侧，指甲角旁区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰掌或垂手 · 显露小指大拇指侧",
         "locate": "在小指末节桡侧，距指甲角 0.1 寸。",
@@ -4123,6 +4263,7 @@
         -0.01
       ],
       "location": "小指末节尺侧，指甲角旁区域。",
+      "symptoms": null,
       "locating": {
         "posture": "平掌微露小指外缘",
         "locate": "在小指末节尺侧，距指甲角 0.1 寸。",
@@ -4180,6 +4321,7 @@
         -0.03
       ],
       "location": "手尺侧，第五掌指关节近端区域。",
+      "symptoms": "落枕 颈椎 项强 腰扭伤 腰痛 头痛 耳鸣 督脉",
       "locating": {
         "posture": "微握拳 · 掌缘横纹显露",
         "locate": "在手掌尺侧，微握拳，当小指本节（第 5 掌指关节）后的远侧掌横纹头赤白肉际。",
@@ -4237,6 +4379,7 @@
         -0.04
       ],
       "location": "手尺侧，第五掌骨基底附近。",
+      "symptoms": null,
       "locating": {
         "posture": "微握拳或平放侧腕 · 顺手侧向腕摸",
         "locate": "在手掌尺侧，当第 5 掌骨基底与钩骨之间的凹陷处，赤白肉际。",
@@ -4294,6 +4437,7 @@
         -0.08
       ],
       "location": "前臂后区尺侧，尺骨头附近。",
+      "symptoms": null,
       "locating": {
         "posture": "《人纪》标准动作：掌心向胸摸骨裂",
         "locate": "在前臂背面尺侧，当尺骨小头近端桡侧凹陷中。",
@@ -4351,6 +4495,7 @@
         -0.08
       ],
       "location": "肘后内侧，尺骨鹰嘴与肱骨内上髁之间区域。",
+      "symptoms": null,
       "locating": {
         "posture": "屈肘摸尺骨沟",
         "locate": "在肘内侧，当尺骨鹰嘴与肱骨内上髁之间凹陷处。",
@@ -4392,6 +4537,7 @@
         -0.24
       ],
       "location": "肩后部，腋后纹上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐两臂自然下垂合腋",
         "locate": "在肩关节后下方，臂内收时，腋后纹头上 1 寸。",
@@ -4449,6 +4595,7 @@
         -0.3
       ],
       "location": "肩胛部，肩胛冈下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐微挺胸 · 触及肩胛骨",
         "locate": "在肩胛部，当冈下窝中央凹陷处，与第 4 胸椎相平。",
@@ -4506,6 +4653,7 @@
         0.11
       ],
       "location": "面部，耳屏前方区域。",
+      "symptoms": "耳鸣 耳聋 聤耳 齿痛",
       "locating": {
         "posture": "正坐 · 张开嘴巴摸凹陷",
         "locate": "在面部，耳屏前，下颌骨髁状突的后方，张口时呈凹陷处。",
@@ -4555,6 +4703,7 @@
         0.31
       ],
       "location": "面部，眉头内侧区域。",
+      "symptoms": "头痛 目视不明 迎风流泪 眼疲劳 眉棱骨痛",
       "locating": {
         "posture": "正坐闭目放松额眉",
         "locate": "在面部，当眉头陷中，眶上切迹处。",
@@ -4596,6 +4745,7 @@
         -0.2
       ],
       "location": "后颈部，后发际附近、正中线两旁。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐低头微前倾",
         "locate": "在项部，当后发际正中直上 0.5 寸（哑门），旁开 1.3 寸，斜方肌外缘凹陷中。",
@@ -4653,6 +4803,7 @@
         -0.26
       ],
       "location": "上背部，第一胸椎附近两旁区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯卧或正坐微低头 · 先定大椎",
         "locate": "在背部，当第 1 胸椎棘突下，旁开 1.5 寸。",
@@ -4710,6 +4861,7 @@
         -0.3
       ],
       "location": "上背部，大杼下方两旁区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯卧或正坐微低头",
         "locate": "在背部，当第 2 胸椎棘突下，旁开 1.5 寸。",
@@ -4767,6 +4919,7 @@
         -0.34
       ],
       "location": "上背部，后正中线两旁区域。",
+      "symptoms": "咳嗽 气喘 感冒 盗汗 鼻塞",
       "locating": {
         "posture": "俯卧或正坐 · 两臂自然垂放",
         "locate": "在背部，当第 3 胸椎棘突下，旁开 1.5 寸。",
@@ -4816,6 +4969,7 @@
         -0.35
       ],
       "location": "背部，肺俞下方的两旁区域。",
+      "symptoms": "心悸 失眠 健忘 胸闷 梦遗",
       "locating": {
         "posture": "俯卧或正坐垂臂",
         "locate": "在背部，当第 5 胸椎棘突下，旁开 1.5 寸。",
@@ -4857,6 +5011,7 @@
         -0.33
       ],
       "location": "背部，肩胛骨下角水平附近的两旁区域。",
+      "symptoms": "呕逆 呃逆 贫血 荨麻疹 血虚 咳血",
       "locating": {
         "posture": "正坐垂臂或俯卧 · 摸肩胛下角",
         "locate": "在背部，当第 7 胸椎棘突下，旁开 1.5 寸。",
@@ -4914,6 +5069,7 @@
         -0.31
       ],
       "location": "背部，后正中线两旁，膈俞下方区域。",
+      "symptoms": "胁痛 目赤 目眩 头晕 易怒",
       "locating": {
         "posture": "俯卧或正坐垂臂",
         "locate": "在背部，当第 9 胸椎棘突下，旁开 1.5 寸。",
@@ -4971,6 +5127,7 @@
         -0.29
       ],
       "location": "背部，后正中线两旁，下胸段区域。",
+      "symptoms": "腹胀 便溏 消化不良 水肿 乏力",
       "locating": {
         "posture": "俯卧放松背部",
         "locate": "在背部，当第 11 胸椎棘突下，旁开 1.5 寸。",
@@ -5020,6 +5177,7 @@
         -0.29
       ],
       "location": "背部，脾俞下方的两旁区域。",
+      "symptoms": "胃脘痛 腹胀 呕吐 消化不良 肠鸣",
       "locating": {
         "posture": "俯卧放松背部",
         "locate": "在背部，当第 12 胸椎棘突下，旁开 1.5 寸。",
@@ -5069,6 +5227,7 @@
         -0.3
       ],
       "location": "腰部，后正中线两旁，肾俞下方区域。",
+      "symptoms": "腰痛 腹胀 腹泻 便秘 坐骨痛",
       "locating": {
         "posture": "俯卧或站立双手叉腰寻髂嵴",
         "locate": "在腰部，当第 4 腰椎棘突下，旁开 1.5 寸。",
@@ -5118,6 +5277,7 @@
         -0.32
       ],
       "location": "骶部，后正中线两旁区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯卧放松臀骶部",
         "locate": "在骶部，当骶正中嵴旁 1.5 寸，平第 2 骶后孔。",
@@ -5175,6 +5335,7 @@
         -0.35
       ],
       "location": "骶部，第二骶后孔对应区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯卧位 · 寻“腰眼/腰窝”内下",
         "locate": "在骶部，当髂后上棘内下方，适对第 2 骶后孔处。",
@@ -5232,6 +5393,7 @@
         -0.29
       ],
       "location": "大腿后部，臀下横纹中央区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯卧伸直下肢",
         "locate": "在大腿后面，臀下横纹的中点。",
@@ -5281,6 +5443,7 @@
         -0.25
       ],
       "location": "大腿后面，承扶与委中之间区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯卧伸腿 · 折半再上量",
         "locate": "在大腿后面，当承扶与委中的连线上，承扶下 6 寸。",
@@ -5330,6 +5493,7 @@
         -0.1
       ],
       "location": "踝外侧，外踝与跟腱之间区域。",
+      "symptoms": "头痛 项强 腰骶痛 足跟痛 难产",
       "locating": {
         "posture": "正坐垂足或侧卧",
         "locate": "在足部外踝后方，当外踝尖与跟腱之间的凹陷处。",
@@ -5357,6 +5521,7 @@
         0.02
       ],
       "location": "踝外侧，外踝下方区域。",
+      "symptoms": "失眠 嗜睡 眩晕 头痛 腰腿酸痛 踝痛",
       "locating": {
         "posture": "正坐垂足显外踝下缘",
         "locate": "在足外侧部，外踝直下方凹陷中。",
@@ -5414,6 +5579,7 @@
         0.53
       ],
       "location": "小趾末节外侧，趾甲角旁区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧或坐姿露小脚趾",
         "locate": "在足小趾末节外侧，距趾甲角 0.1 寸。",
@@ -5471,6 +5637,7 @@
         0.42
       ],
       "location": "足底前部，屈趾时出现的凹陷区域。",
+      "symptoms": "失眠 头顶痛 眩晕 昏迷 急救 足心热 咽痛 引火归元",
       "locating": {
         "posture": "蜷足屈趾 · 露脚底板",
         "locate": "在足底部，蜷足时足前部凹陷处，约当足底第 2、3 跖趾缝纹头端与足跟连线的前 1/3 与后 2/3 交点上。",
@@ -5528,6 +5695,7 @@
         0.16
       ],
       "location": "足内侧，舟骨粗隆下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐或仰卧露足弓内侧",
         "locate": "在足内侧缘，足舟骨粗隆下方，赤白肉际处。",
@@ -5577,6 +5745,7 @@
         0.01
       ],
       "location": "踝内侧，内踝下方区域。",
+      "symptoms": "咽干 咽痛 失眠 梅核气 月经不调 小便频数",
       "locating": {
         "posture": "正坐垂足或侧卧 · 两脚心相对亦易寻",
         "locate": "在足内侧，内踝尖下方凹陷处。",
@@ -5634,6 +5803,7 @@
         -0.07
       ],
       "location": "小腿内侧，跟腱前缘附近。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐或仰卧",
         "locate": "在小腿内侧，太溪直上 2 寸，跟腱的前缘。",
@@ -5683,6 +5853,7 @@
         -0.13
       ],
       "location": "膝后内侧，腘横纹内侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐屈膝或俯卧屈膝 · 显膝后内筋",
         "locate": "在腘窝内侧，当屈膝时，腘窝内侧纹头，半腱肌腱与半膜肌腱之间。",
@@ -5732,6 +5903,7 @@
         0.33
       ],
       "location": "腹部，脐旁、近前正中线区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧放松腹部",
         "locate": "在腹中部，当脐中旁开 0.5 寸。",
@@ -5781,6 +5953,7 @@
         0.25
       ],
       "location": "前胸上方，锁骨下缘附近。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧或正坐平肩",
         "locate": "在胸部，当锁骨下缘，前正中线旁开 2 寸。",
@@ -5830,6 +6003,7 @@
         0.26
       ],
       "location": "前胸外侧，乳房外侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧微展臂",
         "locate": "在胸部，当第 4 肋间隙，乳头外 1 寸，前正中线旁开 5 寸。",
@@ -5887,6 +6061,7 @@
         0.2
       ],
       "location": "肘前区，肘横纹中部偏内区域。",
+      "symptoms": null,
       "locating": {
         "posture": "掌心向上微屈肘",
         "locate": "在肘横纹中，当肱二头肌腱的尺侧缘。",
@@ -5936,6 +6111,7 @@
         0.17
       ],
       "location": "前臂掌侧中部区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰掌伸臂 · 腕肘连线量 5 寸",
         "locate": "在前臂掌侧，当曲泽与大陵的连线上，腕横纹上 5 寸。",
@@ -5977,6 +6153,7 @@
         0.14
       ],
       "location": "前臂掌侧，内关上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰掌微握拳绷紧前臂筋",
         "locate": "在前臂掌侧，当曲泽与大陵的连线上，腕横纹上 3 寸，掌长肌腱与桡侧腕屈肌腱之间。",
@@ -6026,6 +6203,7 @@
         0.13
       ],
       "location": "前臂掌侧，腕横纹上方的两肌腱之间区域。",
+      "symptoms": "恶心 呕吐 晕车 心悸 胸闷 胃痛 失眠 心痛",
       "locating": {
         "posture": "仰掌微握拳 · 腕上三横指正中",
         "locate": "在前臂掌侧，当曲泽与大陵的连线上，腕横纹上 2 寸，掌长肌腱与桡侧腕屈肌腱之间。",
@@ -6067,6 +6245,7 @@
         0.12
       ],
       "location": "腕掌侧，腕横纹中部区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰掌微屈腕",
         "locate": "在腕掌侧横纹的中点处，当掌长肌腱与桡侧腕屈肌腱之间。",
@@ -6124,6 +6303,7 @@
         0.13
       ],
       "location": "手掌，第二、第三掌骨之间区域。",
+      "symptoms": "心烦 口舌生疮 中暑 掌中热 呕吐",
       "locating": {
         "posture": "自然轻握拳（中指指掌）",
         "locate": "在手掌心，当第 2、3 掌骨之间偏于第 3 掌骨，握拳屈指时中指尖处。",
@@ -6181,6 +6361,7 @@
         0.05
       ],
       "location": "中指末端区域。",
+      "symptoms": null,
       "locating": {
         "posture": "伸平中指",
         "locate": "在手中指末节尖端中央。",
@@ -6230,6 +6411,7 @@
         -0.1
       ],
       "location": "手背，第四、第五掌骨之间区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯掌微握拳 · 显露手背掌指凹陷",
         "locate": "在手背部，当无名指本节（第 4 掌指关节）的后方，第 4、5 掌骨间凹陷处。",
@@ -6287,6 +6469,7 @@
         -0.11
       ],
       "location": "腕背面，腕背横纹中部区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯掌平放腕背 · 稍抬头手背显纹",
         "locate": "在腕背横纹中，当指伸肌腱的尺侧缘凹陷处。",
@@ -6336,6 +6519,7 @@
         -0.14
       ],
       "location": "前臂后侧，腕背横纹上方区域。",
+      "symptoms": "感冒 发热 偏头痛 耳鸣 落枕 胁肋痛 上肢痛",
       "locating": {
         "posture": "俯掌伸臂 · 正对内关",
         "locate": "在前臂背侧，当阳池与肘尖的连线上，腕背横纹上 2 寸，尺骨与桡骨之间。",
@@ -6393,6 +6577,7 @@
         -0.15
       ],
       "location": "前臂后侧，外关上方区域。",
+      "symptoms": "便秘 胁肋痛 耳鸣 暴喑 习惯性便秘",
       "locating": {
         "posture": "俯掌伸臂 · 腕背横纹上四横指",
         "locate": "在前臂背侧，当阳池与肘尖的连线上，腕背横纹上 3 寸，尺骨与桡骨之间。",
@@ -6450,6 +6635,7 @@
         -0.17
       ],
       "location": "肘后部，鹰嘴上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "屈肘成 90°",
         "locate": "在臂外侧，屈肘时，当肘尖直上 1 寸凹陷处。",
@@ -6499,6 +6685,7 @@
         -0.17
       ],
       "location": "肩部，肩峰后下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "上臂外展平举至水平（90°）",
         "locate": "在肩部，肩髃后方，当臂外展时，于肩峰后下方呈现凹陷处。",
@@ -6548,6 +6735,7 @@
         -0.05
       ],
       "location": "耳垂后方，下颌骨与乳突之间区域。",
+      "symptoms": "耳鸣 耳聋 口眼歪斜 牙痛 颊肿 呃逆",
       "locating": {
         "posture": "正坐微偏头",
         "locate": "在耳垂后方，当乳突与下颌角之间的凹陷处。",
@@ -6605,6 +6793,7 @@
         0.1
       ],
       "location": "面部，耳屏上方的耳前区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐 · 张口取凹陷",
         "locate": "在面部，当耳屏上切迹的前方，下颌骨髁状突的后缘，张口有凹陷处。",
@@ -6654,6 +6843,7 @@
         0.19
       ],
       "location": "面部，眉梢外侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐平视",
         "locate": "在面部，当眉梢凹陷处。",
@@ -6695,6 +6885,7 @@
         0.2
       ],
       "location": "面部，眼外角外侧区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐平视",
         "locate": "在面部，目外眦旁，当眶外侧缘处。",
@@ -6744,6 +6935,7 @@
         0.12
       ],
       "location": "面部，耳屏前下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐 · 张口取凹陷",
         "locate": "在面部，当耳屏间切迹的前方，下颌骨髁状突的后缘，张口有凹陷处。",
@@ -6793,6 +6985,7 @@
         0.01
       ],
       "location": "头侧部，耳尖上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐 · 先轻折耳廓寻耳尖",
         "locate": "在头部，当耳尖直上入发际 1.5 寸，角孙直上方。",
@@ -6842,6 +7035,7 @@
         0.26
       ],
       "location": "额部，眉毛中点上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐直视前方",
         "locate": "在前额部，当瞳孔直上，眉上 1 寸。",
@@ -6899,6 +7093,7 @@
         -0.2
       ],
       "location": "后颈上方，枕骨下、正中线两旁区域。",
+      "symptoms": "头痛 眩晕 感冒 颈椎 落枕 鼻塞 目赤 耳鸣 高血压 失眠",
       "locating": {
         "posture": "正坐低头 · 摸枕骨下大窝",
         "locate": "在项部，当枕骨之下，与风府相平，胸锁乳突肌与斜方肌上端之间的凹陷处。",
@@ -6956,6 +7151,7 @@
         -0.1
       ],
       "location": "肩上部，颈根与肩峰之间区域。",
+      "symptoms": "肩背痛 颈肩僵硬 落枕 头痛 乳痈",
       "locating": {
         "posture": "正坐垂肩放松",
         "locate": "在肩上，前直对乳中，当大椎与肩峰端连线的中点上。",
@@ -7013,6 +7209,7 @@
         0.22
       ],
       "location": "胸胁部，肋弓上方附近。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧或正坐挺胸",
         "locate": "在上腹部，当乳头直下，第 7 肋间隙，前正中线旁开 4 寸。",
@@ -7062,6 +7259,7 @@
         0.02
       ],
       "location": "侧腹部，与脐同高区域。",
+      "symptoms": null,
       "locating": {
         "posture": "侧卧或站立叉腰",
         "locate": "在侧腹部，第 11 肋端（章门）直下平脐处。",
@@ -7119,6 +7317,7 @@
         -0.14
       ],
       "location": "臀外侧，髋关节后外侧区域。",
+      "symptoms": "坐骨神经 腰腿痛 下肢痿痹 臀痛 半身不遂",
       "locating": {
         "posture": "《人纪》典型体位：侧卧伸下腿、屈上腿",
         "locate": "在股外侧部，侧卧屈股，当股骨大转子最凸点与骶管裂孔连线的外 1/3 与中 1/3 交点处。",
@@ -7168,6 +7367,7 @@
         0
       ],
       "location": "大腿外侧中段区域。",
+      "symptoms": "下肢痿痹 遍身瘙痒 风疹 腿外侧麻木",
       "locating": {
         "posture": "直立双臂自然垂贴腿外侧",
         "locate": "在大腿外侧部的中线上，当腘横纹上 7 寸；或简便定位：直立垂手时，中指尖处。",
@@ -7217,6 +7417,7 @@
         0.04
       ],
       "location": "小腿外侧，腓骨头前下方区域。",
+      "symptoms": "胁痛 口苦 抽筋 筋病 膝关节痛 下肢麻木 胆囊",
       "locating": {
         "posture": "正坐屈膝成 90° · 摸外膝下圆骨突",
         "locate": "在小腿外侧，当腓骨小头前下方凹陷处。",
@@ -7274,6 +7475,7 @@
         0.02
       ],
       "location": "小腿外侧，外踝上方区域。",
+      "symptoms": "目痛 夜盲 近视 视物不清 眼疲劳",
       "locating": {
         "posture": "正坐或仰卧露小腿外侧",
         "locate": "在小腿外侧，当外踝尖上 5 寸，腓骨前缘。",
@@ -7331,6 +7533,7 @@
         0.01
       ],
       "location": "小腿外侧下段，外踝上方区域。",
+      "symptoms": "颈项强痛 偏头痛 髓会 下肢痿痹 落枕",
       "locating": {
         "posture": "正坐或侧卧 · 顺腓骨下摸断端",
         "locate": "在小腿外侧，当外踝尖上 3 寸，腓骨前缘（或传统亦取腓骨后缘骨凹陷，别名绝骨）。",
@@ -7388,6 +7591,7 @@
         0.14
       ],
       "location": "踝外侧，外踝前下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐垂足显脚踝外侧",
         "locate": "在足外踝的前下方，当趾长伸肌腱的外侧凹陷处。",
@@ -7445,6 +7649,7 @@
         0.37
       ],
       "location": "足背外侧，第四、第五跖骨之间区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐垂足或仰卧露足背",
         "locate": "在足背外侧，当足第 4 趾本节（第 4 跖趾关节）的后方，小趾伸肌腱的外侧凹陷处。",
@@ -7502,6 +7707,7 @@
         0.64
       ],
       "location": "足背，第一、第二趾之间近端区域。",
+      "symptoms": "目赤肿痛 失眠 胁痛 易怒 头痛 月经过多",
       "locating": {
         "posture": "仰卧或正坐露足背大趾缝",
         "locate": "在足背，当第 1、2 趾间，趾蹼缘的后方赤白肉际处。",
@@ -7551,6 +7757,7 @@
         0.04
       ],
       "location": "小腿内侧，胫骨内侧面附近。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐或仰卧露小腿内侧",
         "locate": "在小腿内侧，当足内踝尖上 5 寸，胫骨内侧面的中央。",
@@ -7600,6 +7807,7 @@
         -0.04
       ],
       "location": "膝内侧，膝后横纹内侧端区域。",
+      "symptoms": null,
       "locating": {
         "posture": "屈膝成 90° · 显膝内侧横纹头",
         "locate": "在膝内侧，屈膝，当膝关节内侧端，股骨内侧髁的后缘，半腱肌、半膜肌止端的前缘凹陷处。",
@@ -7649,6 +7857,7 @@
         0.1
       ],
       "location": "侧腹部，第十一肋游离端附近。",
+      "symptoms": null,
       "locating": {
         "posture": "《人纪》动作：侧卧举臂或屈肘肘尖贴胁",
         "locate": "在侧腹部，当第 11 肋游离端的下方。",
@@ -7698,6 +7907,7 @@
         0.27
       ],
       "location": "前胸下部，肋间区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧平躺挺胸",
         "locate": "在胸部，当乳头直下，第 6 肋间隙，前正中线旁开 4 寸。",
@@ -7755,6 +7965,7 @@
         -0.36
       ],
       "location": "腰部后正中线，命门下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "俯卧或正坐前俯 · 叉腰定第 4 腰椎",
         "locate": "在腰部，当后正中线上，第 4 腰椎棘突下凹陷中。",
@@ -7812,6 +8023,7 @@
         -0.37
       ],
       "location": "背部后正中线，下胸段区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐垂肩 · 两肩胛下角连线交点",
         "locate": "在背部，当后正中线上，第 7 胸椎棘突下凹陷中。",
@@ -7869,6 +8081,7 @@
         -0.36
       ],
       "location": "上背部后正中线区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐微低头",
         "locate": "在背部，当后正中线上，第 3 胸椎棘突下凹陷中。",
@@ -7918,6 +8131,7 @@
         -0.24
       ],
       "location": "后颈上方，枕骨下正中区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐头微前俯",
         "locate": "在项部，当后发际正中直上 1 寸，枕外隆凸直下，两侧斜方肌之间凹陷中。",
@@ -7967,6 +8181,7 @@
         0.18
       ],
       "location": "头部前正中线，前发际上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐正视",
         "locate": "在头部，当前发际正中直上 1 寸。",
@@ -8024,6 +8239,7 @@
         0.24
       ],
       "location": "头部前正中线，前发际附近。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐正视",
         "locate": "在头部，当前发际正中直上 0.5 寸。",
@@ -8081,6 +8297,7 @@
         0.35
       ],
       "location": "面部，上唇人中沟区域。",
+      "symptoms": "昏迷 晕厥 中暑 急救 闪腰 急性腰扭伤 醒脑",
       "locating": {
         "posture": "仰卧或正坐",
         "locate": "在面部，当人中沟的上 1/3 与中 1/3 交点处。",
@@ -8138,6 +8355,7 @@
         0.39
       ],
       "location": "下腹部前正中线，关元下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧放松下腹 · 排空膀胱后再定位",
         "locate": "在下腹部，前正中线上，当脐中下 4 寸。",
@@ -8179,6 +8397,7 @@
         0.35
       ],
       "location": "腹部前正中线，脐上区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧位",
         "locate": "在上腹部，前正中线上，当脐中上 1 寸。",
@@ -8228,6 +8447,7 @@
         0.35
       ],
       "location": "上腹部前正中线，中脘下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧位",
         "locate": "在上腹部，前正中线上，当脐中上 2 寸。",
@@ -8277,6 +8497,7 @@
         0.37
       ],
       "location": "上腹部前正中线，中脘上方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧位",
         "locate": "在上腹部，前正中线上，当脐中上 5 寸。",
@@ -8326,6 +8547,7 @@
         0.38
       ],
       "location": "上腹部前正中线，胸骨下端下方区域。",
+      "symptoms": null,
       "locating": {
         "posture": "仰卧位",
         "locate": "在上腹部，前正中线上，当脐中上 6 寸。",
@@ -8375,6 +8597,7 @@
         0.22
       ],
       "location": "颈前下方，胸骨上窝区域。",
+      "symptoms": "咳嗽 哮喘 咽喉肿痛 暴喑 梅核气 呃逆",
       "locating": {
         "posture": "正坐微仰头",
         "locate": "在颈部，当前正中线上，胸骨上窝中央。",
@@ -8424,6 +8647,7 @@
         0.33
       ],
       "location": "面部，下唇下方的颏唇沟区域。",
+      "symptoms": null,
       "locating": {
         "posture": "正坐 · 稍鼓唇显下颏沟",
         "locate": "在面部，当颏唇沟的正中凹陷处。",
@@ -8481,6 +8705,7 @@
         0.13
       ],
       "location": "头侧部，眉梢与眼外角外侧的颞部区域。",
+      "symptoms": "偏头痛 头痛 目赤 眼疲劳 牙痛 三叉神经",
       "locating": {
         "posture": "正坐 · 可微咬牙触颞窝",
         "locate": "在颞部，当眉梢与目外眦之间，向后约一横指的凹陷处。",
@@ -8504,6 +8729,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8521,6 +8747,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8538,6 +8765,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8555,6 +8783,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8572,6 +8801,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8589,6 +8819,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8606,6 +8837,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8623,6 +8855,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8640,6 +8873,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8657,6 +8891,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8674,6 +8909,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8691,6 +8927,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8708,6 +8945,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8725,6 +8963,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8742,6 +8981,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8759,6 +8999,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8776,6 +9017,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8793,6 +9035,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8810,6 +9053,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8827,6 +9071,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8844,6 +9089,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8861,6 +9107,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8878,6 +9125,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8895,6 +9143,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8912,6 +9161,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8929,6 +9179,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8946,6 +9197,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8963,6 +9215,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8980,6 +9233,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -8997,6 +9251,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9014,6 +9269,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9031,6 +9287,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9048,6 +9305,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9065,6 +9323,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9082,6 +9341,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9099,6 +9359,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9116,6 +9377,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9133,6 +9395,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9150,6 +9413,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9167,6 +9431,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9184,6 +9449,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9201,6 +9467,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9218,6 +9485,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9235,6 +9503,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9252,6 +9521,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9269,6 +9539,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9286,6 +9557,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9303,6 +9575,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9320,6 +9593,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9337,6 +9611,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9354,6 +9629,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9371,6 +9647,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9388,6 +9665,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9405,6 +9683,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9422,6 +9701,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9439,6 +9719,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9456,6 +9737,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9473,6 +9755,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9490,6 +9773,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9507,6 +9791,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9524,6 +9809,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9541,6 +9827,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9558,6 +9845,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9575,6 +9863,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9592,6 +9881,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9609,6 +9899,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9626,6 +9917,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9643,6 +9935,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9660,6 +9953,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9677,6 +9971,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9694,6 +9989,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9711,6 +10007,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9728,6 +10025,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9745,6 +10043,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9762,6 +10061,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9779,6 +10079,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9796,6 +10097,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9813,6 +10115,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9830,6 +10133,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9847,6 +10151,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9864,6 +10169,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9881,6 +10187,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9898,6 +10205,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9915,6 +10223,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9932,6 +10241,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9949,6 +10259,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9966,6 +10277,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -9983,6 +10295,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10000,6 +10313,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10017,6 +10331,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10034,6 +10349,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10051,6 +10367,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10068,6 +10385,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10085,6 +10403,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10102,6 +10421,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10119,6 +10439,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10136,6 +10457,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10153,6 +10475,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10170,6 +10493,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10187,6 +10511,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10204,6 +10529,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10221,6 +10547,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10238,6 +10565,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10255,6 +10583,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10272,6 +10601,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10289,6 +10619,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10306,6 +10637,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10323,6 +10655,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10340,6 +10673,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10357,6 +10691,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10374,6 +10709,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10391,6 +10727,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10408,6 +10745,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10425,6 +10763,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10442,6 +10781,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10459,6 +10799,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10476,6 +10817,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10493,6 +10835,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10510,6 +10853,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10527,6 +10871,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10544,6 +10889,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10561,6 +10907,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10578,6 +10925,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10595,6 +10943,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10612,6 +10961,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10629,6 +10979,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10646,6 +10997,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10663,6 +11015,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10680,6 +11033,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10697,6 +11051,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10714,6 +11069,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10731,6 +11087,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10748,6 +11105,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10765,6 +11123,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10782,6 +11141,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10799,6 +11159,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10816,6 +11177,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10833,6 +11195,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10850,6 +11213,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10867,6 +11231,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10884,6 +11249,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10901,6 +11267,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10918,6 +11285,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10935,6 +11303,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10952,6 +11321,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10969,6 +11339,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -10986,6 +11357,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11003,6 +11375,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11020,6 +11393,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11037,6 +11411,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11054,6 +11429,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11071,6 +11447,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11088,6 +11465,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11105,6 +11483,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11122,6 +11501,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11139,6 +11519,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11156,6 +11537,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11173,6 +11555,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11190,6 +11573,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11207,6 +11591,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11224,6 +11609,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11241,6 +11627,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11258,6 +11645,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11275,6 +11663,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11292,6 +11681,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11309,6 +11699,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11326,6 +11717,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11343,6 +11735,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11360,6 +11753,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11377,6 +11771,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11394,6 +11789,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11411,6 +11807,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11428,6 +11825,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11445,6 +11843,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11462,6 +11861,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11479,6 +11879,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11496,6 +11897,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11513,6 +11915,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11530,6 +11933,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11547,6 +11951,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11564,6 +11969,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11581,6 +11987,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11598,6 +12005,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11615,6 +12023,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11632,6 +12041,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11649,6 +12059,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11666,6 +12077,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11683,6 +12095,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11700,6 +12113,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11717,6 +12131,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11734,6 +12149,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11751,6 +12167,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11768,6 +12185,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11785,6 +12203,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11802,6 +12221,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11819,6 +12239,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11836,6 +12257,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11853,6 +12275,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11870,6 +12293,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11887,6 +12311,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11904,6 +12329,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11921,6 +12347,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11938,6 +12365,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11955,6 +12383,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11972,6 +12401,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -11989,6 +12419,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -12006,6 +12437,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -12023,6 +12455,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -12040,6 +12473,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -12057,6 +12491,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     },
@@ -12074,6 +12509,7 @@
       "specialTag": null,
       "pos": null,
       "location": "已收录穴名、国际标准编码与所属经脉；此穴位暂未配置简化三维坐标。",
+      "symptoms": null,
       "locating": null,
       "association": null
     }

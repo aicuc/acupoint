@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#050a0f">
   <title>观穴 · 3D 东方人体经络穴位图谱</title>
-  <link rel="stylesheet" href="./src/styles/main.css?v=20261113">
+  <link rel="stylesheet" href="./src/styles/main.css?v=20261207">
   <script type="importmap">{"imports":{"three":"./src/vendor/three.module.js"}}</script>
 </head>
 <body>
@@ -38,6 +38,7 @@
         <button data-mat="xray" title="暗黑玄影全息经脉透视">玄冥透影</button>
         <button data-mat="ivory" title="现代医学汉白玉雕质感">汉白素雕</button>
       </div>
+      <button id="quizToggleBtn" class="quiz-btn" aria-pressed="false" title="隐去标签，在 3D 人体上实战盲测取穴准度">🎯 寻穴测验</button>
       <button id="immersive" class="immersive-btn" aria-pressed="false">⛶ 沉浸探索</button>
     </div>
   </header>
@@ -53,11 +54,12 @@
         <div id="scope" class="scope" role="tablist" aria-label="数据范围">
           <button class="active" data-scope="model" role="tab">三维穴位</button>
           <button data-scope="catalog" role="tab">完整目录</button>
+          <button data-scope="favorites" role="tab">★ 收藏 <small id="favCount">0</small></button>
         </div>
 
         <label class="search">
           <span class="search-icon">⌕</span>
-          <input id="search" placeholder="穴名 / 拼音 / 编码 / 体位" aria-label="搜索穴位">
+          <input id="search" placeholder="穴名 / 编码 / 症状 (如牙痛、失眠)" aria-label="搜索穴位或症状">
           <kbd class="search-kbd">/</kbd>
         </label>
       </div>
@@ -87,6 +89,41 @@
 
     <!-- 中央：3D 人体经络交互舞台 -->
     <section class="stage" aria-label="可交互三维人体">
+      <div id="immersiveDock" class="immersive-dock" hidden>
+        <div class="imm-brand">
+          <span class="imm-seal">穴</span>
+          <strong>观穴 · 沉浸内景</strong>
+        </div>
+        <label class="imm-select-wrap">
+          <span>经脉</span>
+          <select id="immMeridian" aria-label="沉浸模式经脉切换"></select>
+        </label>
+        <div class="imm-mats" role="group" aria-label="沉浸材质切换">
+          <button data-imm-mat="jade" class="active" type="button">青玉</button>
+          <button data-imm-mat="bronze" type="button">铜人</button>
+          <button data-imm-mat="xray" type="button">透影</button>
+          <button data-imm-mat="ivory" type="button">素雕</button>
+        </div>
+        <button id="immTourBtn" class="imm-action-btn" type="button">▶ 循经漫游</button>
+        <span id="immTourStatus" class="imm-tour-status" hidden></span>
+        <button id="immExitBtn" class="imm-exit-btn" type="button">↙ 退出沉浸</button>
+      </div>
+
+      <div id="quizPanel" class="quiz-panel" hidden>
+        <div class="quiz-head">
+          <span class="quiz-tag">🎯 3D 寻穴实测</span>
+          <span id="quizStats" class="quiz-stats">得分 0 · 连胜 0</span>
+          <div class="quiz-actions">
+            <button id="quizHintBtn" class="quiz-mini-btn" type="button">💡 提示</button>
+            <button id="quizNextBtn" class="quiz-mini-btn primary" type="button">跳过 →</button>
+            <button id="quizCloseBtn" class="quiz-mini-btn" type="button" aria-label="退出测验">✕</button>
+          </div>
+        </div>
+        <div id="quizPrompt" class="quiz-prompt"></div>
+        <div id="quizHintText" class="quiz-hint-text" hidden></div>
+        <div id="quizResult" class="quiz-result" hidden></div>
+      </div>
+
       <div class="stage-top">
         <div class="stage-badge">
           <span class="live-dot"></span>
@@ -164,6 +201,7 @@
         <label><input type="checkbox" id="showGuide" checked><span>取穴导引</span></label>
         <label><input type="checkbox" id="showWire" checked><span>肌理经纬</span></label>
         <div class="tool-sep"></div>
+        <button id="tourBtn" title="沿当前经脉顺序自动运镜并演示 3D 骨度取穴">▶ 循经漫游</button>
         <button id="rotate">⟳ 自动巡礼</button>
       </div>
 
@@ -202,92 +240,112 @@
             <span>聚焦此穴位 · 光针特写</span>
             <span class="focus-arrow">↗</span>
           </button>
+          <button id="favPointBtn" class="fav-btn" title="收藏此穴位至研习夹" aria-label="收藏此穴位" aria-pressed="false">☆</button>
           <button id="sharePoint" class="share-btn" title="复制直达此穴位的 3D 分享链接" aria-label="复制直达链接">🔗</button>
         </div>
       </div>
 
-      <div class="info-card">
-        <div class="section-label"><span>01</span> 所在部位与体表标志</div>
-        <p id="location" class="location"></p>
-        <div class="tip-box">
-          <span class="tip-icon">✦</span>
-          <p id="tip" class="muted"></p>
-        </div>
+      <div class="dossier-tabs" role="tablist" aria-label="穴位档案分页">
+        <button class="active" data-dtab="locate" role="tab" aria-selected="true">📐 定位与取穴</button>
+        <button data-dtab="flow" role="tab" aria-selected="false">🌊 循行与配穴</button>
       </div>
 
-      <div class="info-card locating-card">
-        <div class="locating-head">
-          <div class="section-label" style="margin:0"><span>02</span> 取穴方法</div>
-          <div class="loc-head-actions">
-            <span id="locSourceTag" class="loc-source-tag">人纪 · 骨度参照</span>
-            <button id="replayGuide" class="replay-guide-btn" title="重演 3D 体表取穴标尺与寻穴路径">↺ 重演</button>
+      <div id="dtabLocate" class="dtab-pane">
+        <div class="info-card">
+          <div class="section-label"><span>01</span> 所在部位与体表标志</div>
+          <p id="location" class="location"></p>
+          <div class="tip-box">
+            <span class="tip-icon">✦</span>
+            <p id="tip" class="muted"></p>
           </div>
         </div>
 
-        <div id="locPostureRow" class="loc-posture-row">
-          <span class="loc-posture-label">取穴体位</span>
-          <strong id="locPosture" class="loc-posture-val"></strong>
-        </div>
-
-        <div class="loc-block">
-          <div class="loc-block-title">标准体表定位</div>
-          <p id="locStandard" class="loc-text"></p>
-        </div>
-
-        <div class="loc-block renji">
-          <div class="loc-block-title">《人纪》取穴巧法与要诀</div>
-          <p id="locRenji" class="loc-text"></p>
-        </div>
-
-        <div id="locCaution" class="loc-caution" hidden>
-          <span class="caution-badge">古训提示</span>
-          <p id="locCautionText"></p>
-        </div>
-
-        <details class="cun-guide">
-          <summary>同身寸与骨度分寸速查（按本人指寸折量）</summary>
-          <div id="cunGrid" class="cun-grid"></div>
-        </details>
-      </div>
-
-      <div class="info-card">
-        <div class="section-label"><span>03</span> 经脉循行与子午流注</div>
-        <p id="routeInfo" class="route-info"></p>
-        <div id="shichenDetail" class="shichen-detail"></div>
-      </div>
-
-      <div class="info-card neighbor-card">
-        <div class="neighbor-head">
-          <div class="section-label" style="margin:0"><span>04</span> 同经循行穴位链</div>
-          <div class="neighbor-nav">
-            <button id="previous" aria-label="上一穴" title="同经上一穴 (←)">←</button>
-            <span id="neighborIndex"></span>
-            <button id="next" aria-label="下一穴" title="同经下一穴 (→)">→</button>
+        <div class="info-card locating-card">
+          <div class="locating-head">
+            <div class="section-label" style="margin:0"><span>02</span> 取穴方法</div>
+            <div class="loc-head-actions">
+              <span id="locSourceTag" class="loc-source-tag">人纪 · 骨度参照</span>
+              <button id="replayGuide" class="replay-guide-btn" title="重演 3D 体表取穴标尺与寻穴路径">↺ 重演</button>
+            </div>
           </div>
+
+          <div id="locPostureRow" class="loc-posture-row">
+            <span class="loc-posture-label">取穴体位</span>
+            <strong id="locPosture" class="loc-posture-val"></strong>
+          </div>
+
+          <div class="loc-block">
+            <div class="loc-block-title">标准体表定位</div>
+            <p id="locStandard" class="loc-text"></p>
+          </div>
+
+          <div class="loc-block renji">
+            <div class="loc-block-title">《人纪》取穴巧法与要诀</div>
+            <p id="locRenji" class="loc-text"></p>
+          </div>
+
+          <div id="locCaution" class="loc-caution" hidden>
+            <span class="caution-badge">古训提示</span>
+            <p id="locCautionText"></p>
+          </div>
+
+          <details class="cun-guide">
+            <summary>同身寸与骨度分寸速查（按本人指寸折量）</summary>
+            <div id="cunGrid" class="cun-grid"></div>
+          </details>
         </div>
-        <div id="meridianProgress" class="meridian-progress" aria-hidden="true"><i></i></div>
-        <div id="nearby" class="nearby"></div>
+
+        <div class="info-card neighbor-card">
+          <div class="neighbor-head">
+            <div class="section-label" style="margin:0"><span>03</span> 同经循行穴位链</div>
+            <div class="neighbor-nav">
+              <button id="previous" aria-label="上一穴" title="同经上一穴 (←)">←</button>
+              <span id="neighborIndex"></span>
+              <button id="next" aria-label="下一穴" title="同经下一穴 (→)">→</button>
+            </div>
+          </div>
+          <div id="meridianProgress" class="meridian-progress" aria-hidden="true"><i></i></div>
+          <div id="nearby" class="nearby"></div>
+        </div>
       </div>
 
-      <section class="effects-card">
-        <div class="effects-header">
-          <div class="section-label"><span>05</span> 传统主治与部位关联</div>
-          <span id="effectKind" class="effect-kind"></span>
-        </div>
-        <strong id="effectTargets"></strong>
-        <p id="effectSummary"></p>
-        <a id="effectSource" class="source-link" target="_blank" rel="noreferrer">查阅资料来源文献 ↗</a>
-
-        <div class="effect-controls">
-          <label class="toggle-pill"><input id="showEffects" type="checkbox" checked><span>三维关联流光</span></label>
-          <button id="pauseEffects">暂停流动</button>
-          <button id="fitEffects">全路径视角</button>
+      <div id="dtabFlow" class="dtab-pane" hidden>
+        <div class="info-card">
+          <div class="section-label"><span>04</span> 经脉循行与子午流注</div>
+          <p id="routeInfo" class="route-info"></p>
+          <div id="shichenDetail" class="shichen-detail"></div>
         </div>
 
-        <div class="examples-label">经典关联穴位速览：</div>
-        <div id="effectExamples"></div>
-        <small class="effect-disclaimer">注：流动弧线仅为传统主治部位的可视化表达，并非神经、血管或经脉真实解剖走向。</small>
-      </section>
+        <div class="info-card combo-card">
+          <div class="combo-head">
+            <div class="section-label" style="margin:0"><span>05</span> 经典配穴组合</div>
+            <button id="clearComboBtn" class="combo-clear-btn" hidden type="button">清除配穴</button>
+          </div>
+          <p class="muted combo-intro">点击组合可在三维人体上同步点亮多穴金色共振环：</p>
+          <div id="comboPills" class="combo-pills"></div>
+          <div id="comboNote" class="combo-note" hidden></div>
+        </div>
+
+        <section class="effects-card">
+          <div class="effects-header">
+            <div class="section-label"><span>06</span> 传统主治与部位关联</div>
+            <span id="effectKind" class="effect-kind"></span>
+          </div>
+          <strong id="effectTargets"></strong>
+          <p id="effectSummary"></p>
+          <a id="effectSource" class="source-link" target="_blank" rel="noreferrer">查阅资料来源文献 ↗</a>
+
+          <div class="effect-controls">
+            <label class="toggle-pill"><input id="showEffects" type="checkbox" checked><span>三维关联流光</span></label>
+            <button id="pauseEffects">暂停流动</button>
+            <button id="fitEffects">全路径视角</button>
+          </div>
+
+          <div class="examples-label">经典关联穴位速览：</div>
+          <div id="effectExamples"></div>
+          <small class="effect-disclaimer">注：流动弧线仅为传统主治部位的可视化表达，并非神经、血管或经脉真实解剖走向。</small>
+        </section>
+      </div>
 
       <div class="note">
         <strong>关于《观穴》数字图谱</strong>

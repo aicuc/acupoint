@@ -89,7 +89,7 @@ const VIEWER_STYLES = `
 .pin-label[data-align="left"], .effect-label[data-align="left"] {
   transform: translate(-100%, -50%);
 }
-.pin-label[hidden], .effect-label[hidden], .landmark-pill[hidden], .pin-loc-card[hidden], .hover-tip[hidden] {
+.pin-label[hidden], .effect-label[hidden], .landmark-pill[hidden], .ruler-badge-pill[hidden], .pin-loc-card[hidden], .hover-tip[hidden] {
   display: none;
 }
 .pin-label small {
@@ -112,6 +112,31 @@ const VIEWER_STYLES = `
   color: #a9fff2;
   background: rgba(6, 18, 26, 0.86);
   border: 1px solid rgba(110, 242, 222, 0.52);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.landmark-pill.clickable {
+  pointer-events: auto;
+  cursor: pointer;
+  color: #ffe8b0;
+  border-color: rgba(245, 204, 126, 0.65);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.landmark-pill.clickable:hover {
+  background: rgba(245, 204, 126, 0.2);
+  transform: translate(-50%, -100%) scale(1.05);
+}
+.ruler-badge-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #ffe8b0;
+  background: rgba(20, 16, 8, 0.9);
+  border: 1px solid rgba(245, 204, 126, 0.58);
+  pointer-events: none;
   white-space: nowrap;
 }
 .pin-loc-card {

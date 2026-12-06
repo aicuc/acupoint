@@ -10,6 +10,9 @@ import { locatingMethods, cunReference, channelLocatingNotes } from '../src/data
 import {
   acupoints,
   modeledAcupoints,
+  modeledByCode,
+  classicCombos,
+  symptomKeywords,
   getAcupoint,
   searchAcupoints,
   getLocatingMethod,
@@ -209,6 +212,28 @@ test('library public SDK, Web Component export, and generated JSON stay synced',
   const hookResults = searchAcupoints('虎口');
   assert.ok(hookResults.some((p) => p.code === 'LI4') && hookResults.some((p) => p.code === 'LU7'));
 
+  const toothacheResults = searchAcupoints('牙痛');
+  assert.ok(toothacheResults.some((p) => p.code === 'LI4'), 'Symptom search 牙痛 should match LI4');
+  const nauseaResults = searchAcupoints('恶心');
+  assert.ok(nauseaResults.some((p) => p.code === 'PC6'), 'Symptom search 恶心 should match PC6');
+  const insomniaResults = searchAcupoints('失眠');
+  assert.ok(insomniaResults.some((p) => p.code === 'HT7'), 'Symptom search 失眠 should match HT7');
+
+  const favFiltered = searchAcupoints('', { favoritesSet: new Set(['LI4', 'ST36']) });
+  assert.deepEqual(
+    favFiltered.map((p) => p.code).sort(),
+    ['LI4', 'ST36']
+  );
+
+  assert.ok(classicCombos.length >= 6, 'Should include at least 6 classic acupoint combos');
+  for (const combo of classicCombos) {
+    assert.ok(combo.id && combo.name && Array.isArray(combo.codes) && combo.codes.length >= 2);
+    for (const code of combo.codes) {
+      assert.ok(modeledByCode[code], `Combo ${combo.id} references unmodeled point ${code}`);
+    }
+  }
+  assert.ok(Object.keys(symptomKeywords).length >= 50, 'symptomKeywords should cover 50+ classic points');
+
   const li4Loc = getLocatingMethod('LI4');
   assert.equal(li4Loc?.modeled, true);
   assert.ok(li4Loc?.renji.includes('虎口'));
@@ -219,10 +244,13 @@ test('library public SDK, Web Component export, and generated JSON stay synced',
 
   const jsonRaw = fs.readFileSync(path.join(ROOT_DIR, 'data', 'acupoint-atlas.json'), 'utf8');
   const parsed = JSON.parse(jsonRaw);
+  assert.equal(parsed.version, '2.4.0');
   assert.equal(parsed.counts.channels, 14);
   assert.equal(parsed.counts.catalogTotal, 363);
   assert.equal(parsed.counts.modeled3D, 152);
   assert.equal(parsed.counts.locatingMethods, 152);
   assert.equal(parsed.counts.associations, 149);
+  assert.equal(parsed.counts.classicCombos, classicCombos.length);
+  assert.equal(parsed.classicCombos.length, classicCombos.length);
   assert.equal(parsed.acupoints.length, 363);
 });

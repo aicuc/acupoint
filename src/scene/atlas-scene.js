@@ -15,6 +15,7 @@ import {
   channelColors,
   locatingMethods,
   normalizeSearchText,
+  matchAcupointRank,
   getCurrentShichenMeridian,
 } from '../data/index.js';
 
@@ -253,7 +254,12 @@ export function mountAcupointAtlas(container, options = {}) {
       region: options.filter?.region || '全部',
       channel: options.filter?.channel || '全部',
       query: options.filter?.query || '',
+      favoritesSet: options.filter?.favoritesSet || null,
     },
+    comboCodes: new Set(),
+    quizTargetCode: null,
+    quizAnswered: false,
+    tourTimer: null,
   };
 
   const overlays = options.overlays || {};
@@ -273,7 +279,7 @@ export function mountAcupointAtlas(container, options = {}) {
   };
 
   let scene, camera, renderer, controls, envTex, humanMesh, wireMesh, compassMesh, haloRingMesh, ambientParticles, dotTex;
-  let reticleGroup, innerReticle, outerReticle, needleGroup;
+  let reticleGroup, innerReticle, outerReticle, needleGroup, comboGroup;
   let effectLayer = null;
   let guideLayer = null;
   let resizeObserver = null;
@@ -288,15 +294,21 @@ export function mountAcupointAtlas(container, options = {}) {
   const body = [];
   let activeQiParticles = [];
   let landmarkPills = [];
+  let rulerBadgeItem = null;
+
+  const isQuizPending = () => Boolean(state.quizTargetCode && !state.quizAnswered);
 
   const isVisiblePoint = (p) => {
-    if (state.filter.scope !== 'catalog' && !p.modeled) return false;
-    if (state.filter.scope !== 'catalog' && state.filter.region !== '全部' && p.region !== state.filter.region) return false;
+    if (isQuizPending()) return p.modeled;
+    if (state.filter.scope === 'favorites') {
+      if (!p.modeled || !state.filter.favoritesSet?.has(p.code)) return false;
+    } else {
+      if (state.filter.scope !== 'catalog' && !p.modeled) return false;
+      if (state.filter.scope !== 'catalog' && state.filter.region !== '全部' && p.region !== state.filter.region) return false;
+    }
     if (state.filter.channel !== '全部' && p.meridian !== state.filter.channel && p.channel !== state.filter.channel) return false;
     if (!state.filter.query) return true;
-    const aliases = (p.code === 'GV26' ? '人中' : '') + (p.code === 'GB39' ? '绝骨' : '');
-    const haystack = p.name + p.code + p.pinyin + p.meridian + aliases + (p.locating ? p.locating.posture : '');
-    return normalizeSearchText(haystack).includes(normalizeSearchText(state.filter.query));
+    return matchAcupointRank(p, normalizeSearchText(state.filter.query)) > 0;
   };
 
   const getMarkerPos = (code, side = state.side) => {
@@ -517,11 +529,40 @@ export function mountAcupointAtlas(container, options = {}) {
     if (associations[p.code] && fit && state.showEffects) frameEffects();
   }
 
+  function rebuildComboRings() {
+    if (!comboGroup) return;
+    while (comboGroup.children.length) {
+      const c = comboGroup.children.pop();
+      c.geometry?.dispose();
+      c.material?.dispose();
+    }
+    if (state.comboCodes.size === 0 || isQuizPending()) return;
+    const zVec = new T.Vector3(0, 0, 1);
+    for (const code of state.comboCodes) {
+      const mark = markers.find((m) => m.p.code === code && (m.side === state.side || !m.p.bilateral));
+      if (!mark) continue;
+      const ring = new T.Mesh(
+        new T.RingGeometry(0.088, 0.108, 36),
+        new T.MeshBasicMaterial({
+          color: 0xf5cc7e,
+          side: T.DoubleSide,
+          transparent: true,
+          opacity: 0.88,
+          depthTest: false,
+          blending: T.AdditiveBlending,
+        })
+      );
+      ring.position.copy(mark.mesh.position);
+      ring.quaternion.setFromUnitVectors(zVec, mark.normal);
+      comboGroup.add(ring);
+    }
+  }
+
   function updateGuide() {
     const p = acupoints[state.selectedId];
     const targetPos = p ? getMarkerPos(p.code, state.side) : null;
-    const spec = guideLayer ? guideLayer.show(p, targetPos, state.side) : null;
-    if (guideLayer) guideLayer.setEnabled(state.showGuide);
+    const spec = guideLayer && !isQuizPending() ? guideLayer.show(p, targetPos, state.side) : null;
+    if (guideLayer) guideLayer.setEnabled(state.showGuide && !isQuizPending());
 
     if (spec && overlays.pinLocPointEl) {
       const loc = locatingMethods[p.code];
@@ -531,18 +572,115 @@ export function mountAcupointAtlas(container, options = {}) {
       if (overlays.pinLocTipEl) overlays.pinLocTipEl.textContent = spec.shortTip;
     }
 
+    rulerBadgeItem = null;
     if (overlays.guideLabelsEl) {
       overlays.guideLabelsEl.innerHTML = '';
       landmarkPills = (guideLayer ? guideLayer.getLandmarks() : []).map((item) => {
-        const el = document.createElement('span');
-        el.className = 'landmark-pill';
-        el.textContent = `基准 · ${item.label}`;
+        const el = document.createElement(item.code ? 'button' : 'span');
+        if (item.code) {
+          el.type = 'button';
+          el.className = 'landmark-pill clickable';
+          el.textContent = `基准 · ${item.label} ↗`;
+          el.title = `点击跳转至基准穴位 ${item.code}`;
+          el.onclick = (ev) => {
+            ev.stopPropagation();
+            selectPoint(item.code, { focus: true });
+          };
+        } else {
+          el.className = 'landmark-pill';
+          el.textContent = `基准 · ${item.label}`;
+        }
         el.hidden = true;
         overlays.guideLabelsEl.appendChild(el);
         return { pos: item.pos, el };
       });
+
+      const rb = guideLayer ? guideLayer.getRulerBadge() : null;
+      if (rb) {
+        const rbEl = document.createElement('span');
+        rbEl.className = 'ruler-badge-pill';
+        rbEl.textContent = rb.text;
+        rbEl.hidden = true;
+        overlays.guideLabelsEl.appendChild(rbEl);
+        rulerBadgeItem = { pos: rb.pos, el: rbEl };
+      }
     }
     return spec;
+  }
+
+  function stopTour() {
+    if (state.tourTimer) {
+      clearInterval(state.tourTimer);
+      state.tourTimer = null;
+      options.onTourChange?.({ active: false });
+    }
+  }
+
+  function startTour(meridianName, intervalMs = 3900) {
+    stopTour();
+    if (state.quizTargetCode) clearQuiz();
+    const curPt = acupoints[state.selectedId];
+    const targetMeridian = meridianName || curPt?.meridian || '手太阴肺经';
+    let sequence = modeledAcupoints
+      .filter((p) => p.meridian === targetMeridian)
+      .sort((a, b) => a.order - b.order);
+    if (sequence.length < 3) {
+      sequence = modeledAcupoints.filter((p) => p.important);
+    }
+    if (!sequence.length) return false;
+
+    let idx = Math.max(0, sequence.findIndex((p) => p.id === state.selectedId));
+    const step = () => {
+      const pt = sequence[idx];
+      selectPoint(pt.id, { focus: true });
+      options.onTourChange?.({
+        active: true,
+        meridian: pt.meridian,
+        point: pt,
+        index: idx + 1,
+        total: sequence.length,
+      });
+      idx = (idx + 1) % sequence.length;
+    };
+    step();
+    state.tourTimer = setInterval(step, intervalMs);
+    return true;
+  }
+
+  function orientCameraForQuiz(pt) {
+    if (!pt || !pt.pos) return;
+    if (pt.region === '背部' || pt.pos[2] < -0.14) setView('back');
+    else if (pt.view === 'sole' || pt.region === '足部') setView('foot');
+    else if (pt.region === '手部') setView('hand');
+    else if (pt.region === '头颈') setView('head');
+    else setView('front');
+  }
+
+  function startQuizQuestion(code) {
+    stopTour();
+    const pt = modeledByCode[String(code || '').toUpperCase()];
+    if (!pt) return null;
+    state.quizTargetCode = pt.code;
+    state.quizAnswered = false;
+    state.comboCodes.clear();
+    rebuildComboRings();
+    effectLayer?.setEnabled(false);
+    guideLayer?.clear();
+    if (overlays.guideLabelsEl) overlays.guideLabelsEl.innerHTML = '';
+    landmarkPills = [];
+    rulerBadgeItem = null;
+    lastLabels = 0;
+    orientCameraForQuiz(pt);
+    return pt;
+  }
+
+  function clearQuiz() {
+    if (!state.quizTargetCode) return;
+    state.quizTargetCode = null;
+    state.quizAnswered = false;
+    effectLayer?.setEnabled(state.showEffects);
+    lastLabels = 0;
+    selectPoint(state.selectedId, { focus: false });
   }
 
   function selectPoint(codeOrId, { focus = false } = {}) {
@@ -572,8 +710,24 @@ export function mountAcupointAtlas(container, options = {}) {
     const r = renderer.domElement.getBoundingClientRect();
     pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pointer, camera);
-    const hits = ray.intersectObjects(markers.filter((m) => m.mesh.visible).map((m) => m.mesh));
     const tip = overlays.hoverTipEl;
+    if (isQuizPending()) {
+      const bodyHit = ray.intersectObjects([...markers.filter((m) => m.mesh.visible).map((m) => m.mesh), ...body])[0];
+      hoveredId = null;
+      renderer.domElement.style.cursor = bodyHit ? 'crosshair' : '';
+      if (tip) {
+        if (bodyHit) {
+          tip.hidden = false;
+          tip.innerHTML = '<b>🎯 点击此处落针定位</b>';
+          tip.style.left = `${e.clientX - r.left}px`;
+          tip.style.top = `${e.clientY - r.top}px`;
+        } else {
+          tip.hidden = true;
+        }
+      }
+      return;
+    }
+    const hits = ray.intersectObjects(markers.filter((m) => m.mesh.visible).map((m) => m.mesh));
     if (hits.length > 0 && hits[0].object.userData.id !== undefined) {
       const id = hits[0].object.userData.id;
       hoveredId = id;
@@ -603,7 +757,41 @@ export function mountAcupointAtlas(container, options = {}) {
     pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pointer, camera);
     const hit = ray.intersectObjects([...markers.filter((m) => m.mesh.visible).map((m) => m.mesh), ...body])[0];
-    if (hit && hit.object.userData.id !== undefined) selectPoint(hit.object.userData.id, { focus: true });
+    if (!hit) return;
+
+    if (isQuizPending()) {
+      const targetPt = modeledByCode[state.quizTargetCode];
+      const candidates = markers.filter((m) => m.p.code === state.quizTargetCode);
+      if (targetPt && candidates.length) {
+        let best = candidates[0];
+        let minDist = hit.point.distanceTo(best.mesh.position);
+        for (let i = 1; i < candidates.length; i++) {
+          const d = hit.point.distanceTo(candidates[i].mesh.position);
+          if (d < minDist) {
+            minDist = d;
+            best = candidates[i];
+          }
+        }
+        state.side = best.side;
+        state.quizAnswered = true;
+        state.selectedId = targetPt.id;
+        lastLabels = 0;
+        rebuildActiveQiParticles();
+        updateGuide();
+        guideLayer?.showQuizFeedback(hit.point, best.mesh.position, minDist <= 0.36);
+        focusPoint();
+        const approxCun = Number((minDist / 0.14).toFixed(1));
+        const grade = minDist <= 0.19 ? 'perfect' : minDist <= 0.36 ? 'close' : 'miss';
+        options.onSelect?.(targetPt, { focus: true, guideSpec: null });
+        options.onQuizAttempt?.({ point: targetPt, distance: minDist, approxCun, grade });
+      }
+      return;
+    }
+
+    if (hit.object.userData.id !== undefined) {
+      stopTour();
+      selectPoint(hit.object.userData.id, { focus: true });
+    }
   };
 
   try {
@@ -814,6 +1002,10 @@ export function mountAcupointAtlas(container, options = {}) {
     reticleGroup.renderOrder = 12;
     scene.add(reticleGroup);
 
+    comboGroup = new T.Group();
+    comboGroup.renderOrder = 11;
+    scene.add(comboGroup);
+
     scene.updateMatrixWorld(true);
     const surfaceRay = new T.Raycaster();
 
@@ -847,7 +1039,10 @@ export function mountAcupointAtlas(container, options = {}) {
 
         const baseColor = p.important ? '#f5cc7e' : channelColors[p.meridian];
         const radius = p.important ? 0.042 : 0.025;
-        const m = new T.Mesh(new T.SphereGeometry(radius, 16, 12), new T.MeshBasicMaterial({ color: baseColor }));
+        const m = new T.Mesh(
+          new T.SphereGeometry(radius, 16, 12),
+          new T.MeshBasicMaterial({ color: baseColor, transparent: true, opacity: 0.95 })
+        );
         m.position.copy(pos);
         m.userData.id = p.id;
         scene.add(m);
@@ -990,20 +1185,43 @@ export function mountAcupointAtlas(container, options = {}) {
       const selectedPoint = acupoints[state.selectedId];
       let selectedMarker = null;
 
+      const quizHide = isQuizPending();
       for (const m of markers) {
         m.mesh.visible = isVisiblePoint(m.p);
+        if (quizHide) {
+          m.mesh.scale.setScalar(m.p.important ? 0.62 : 1.0);
+          m.mesh.material.color.set('#6dd8ce');
+          m.mesh.material.opacity = 0.55;
+          m.glow.visible = false;
+          continue;
+        }
+        m.glow.visible = true;
         const isSel = m.p.id === state.selectedId && (m.side === state.side || !m.p.bilateral);
+        const isCombo = state.comboCodes.has(m.p.code) && (m.side === state.side || !m.p.bilateral);
+        const isSameMeridian = m.p.meridian === selectedPoint?.meridian;
         const isHov = m.p.id === hoveredId;
         if (isSel) selectedMarker = m;
 
-        const pulse = isSel ? 1.55 + 0.14 * Math.sin(time * 0.006) : isHov ? 1.35 : 1;
+        const pulse = isSel
+          ? 1.55 + 0.14 * Math.sin(time * 0.006)
+          : isCombo
+            ? 1.42 + 0.12 * Math.sin(time * 0.005)
+            : isHov
+              ? 1.35
+              : 1;
         m.mesh.scale.setScalar(pulse);
         m.mesh.material.color.set(
-          isSel ? '#fff6d6' : isHov ? '#ffffff' : m.p.important ? '#f5cc7e' : channelColors[m.p.meridian]
+          isSel || isCombo ? '#fff6d6' : isHov ? '#ffffff' : m.p.important ? '#f5cc7e' : channelColors[m.p.meridian]
         );
+        m.mesh.material.opacity = isSel || isCombo || isHov || isSameMeridian ? 0.98 : 0.42;
       }
 
-      if (selectedMarker && selectedMarker.mesh.visible) {
+      if (comboGroup && comboGroup.children.length > 0) {
+        const cp = 1 + 0.12 * Math.sin(time * 0.0055);
+        comboGroup.children.forEach((ring) => ring.scale.setScalar(cp));
+      }
+
+      if (!quizHide && selectedMarker && selectedMarker.mesh.visible) {
         reticleGroup.visible = true;
         reticleGroup.position.copy(selectedMarker.mesh.position);
         reticleGroup.quaternion.setFromUnitVectors(zAxis, selectedMarker.normal);
@@ -1020,14 +1238,20 @@ export function mountAcupointAtlas(container, options = {}) {
         const isVis = state.showLines && seg.points.every((m) => isVisiblePoint(m.p));
         seg.mesh.visible = isVis;
         if (isVis) {
-          const isCurrent = seg.meridian === selectedPoint?.meridian;
-          seg.mesh.material.color.copy(isCurrent ? seg.hiColor : seg.baseColor);
-          seg.mesh.material.opacity = isCurrent ? 0.96 : 0.38;
+          if (quizHide) {
+            seg.mesh.material.color.copy(seg.baseColor);
+            seg.mesh.material.opacity = 0.24;
+          } else {
+            const isCurrent = seg.meridian === selectedPoint?.meridian;
+            const hasCombo = seg.points.some((m) => state.comboCodes.has(m.p.code));
+            seg.mesh.material.color.copy(isCurrent || hasCombo ? seg.hiColor : seg.baseColor);
+            seg.mesh.material.opacity = isCurrent ? 0.96 : hasCombo ? 0.62 : 0.14;
+          }
         }
       }
 
       for (const qp of activeQiParticles) {
-        qp.sprite.visible = qp.seg.mesh.visible;
+        qp.sprite.visible = !quizHide && qp.seg.mesh.visible;
         if (qp.sprite.visible) {
           const t = (time * 0.00052 + qp.offset) % 1;
           qp.sprite.position.copy(qp.seg.curve.getPoint(t));
@@ -1040,7 +1264,7 @@ export function mountAcupointAtlas(container, options = {}) {
 
       if (overlays.leaderSvgEl && time - lastLabels > 70) {
         lastLabels = time;
-        const showLabels = state.showLabels;
+        const showLabels = state.showLabels && !quizHide;
         const showGuideCard = Boolean(state.showGuide && showLabels);
         const pinCardEl = overlays.pinLocCardEl;
         if (pinCardEl) pinCardEl.hidden = true;
@@ -1049,6 +1273,8 @@ export function mountAcupointAtlas(container, options = {}) {
         const ordered = [...markers].sort((a, b) => {
           const selDiff = (b.p.id === state.selectedId) - (a.p.id === state.selectedId);
           if (selDiff) return selDiff;
+          const comboDiff = Number(state.comboCodes.has(b.p.code)) - Number(state.comboCodes.has(a.p.code));
+          if (comboDiff) return comboDiff;
           const merDiff = (b.p.meridian === selectedPoint?.meridian) - (a.p.meridian === selectedPoint?.meridian);
           if (merDiff) return merDiff;
           return Number(b.p.important) - Number(a.p.important);
@@ -1073,6 +1299,7 @@ export function mountAcupointAtlas(container, options = {}) {
           } else {
             if (candidates.length >= 10) continue;
             if (candidates.some((c) => Math.hypot(c.ax - ax, c.ay - ay) < 42)) continue;
+            if (effectLeaders.some((ef) => Math.hypot(ef.ax - ax, ef.ay - ay) < 38 || Math.abs(ef.ly - ay) < 20)) continue;
           }
 
           ray.set(camera.position, world.clone().negate().normalize());
@@ -1181,6 +1408,36 @@ export function mountAcupointAtlas(container, options = {}) {
           lp.el.style.top = `${pillY.toFixed(1)}px`;
         }
 
+        if (rulerBadgeItem) {
+          rulerBadgeItem.el.hidden = true;
+          if (showGuideCard && selectedPoint?.modeled) {
+            screen.copy(rulerBadgeItem.pos).project(camera);
+            const rx = (screen.x * 0.5 + 0.5) * w;
+            const ry = (-screen.y * 0.5 + 0.5) * h;
+            if (
+              screen.z <= 1 &&
+              screen.z >= -1 &&
+              rx > 36 &&
+              rx < w - 36 &&
+              ry > 80 &&
+              ry < h - 80 &&
+              (!selScreen || Math.hypot(rx - selScreen.ax, ry - selScreen.ay) > 22) &&
+              !placedPills.some((p) => Math.hypot(p.lx - rx, p.ly - ry) < 28) &&
+              !(
+                activeCardRect &&
+                rx + 42 > activeCardRect.left &&
+                rx - 42 < activeCardRect.right &&
+                ry > activeCardRect.top &&
+                ry - 16 < activeCardRect.bottom
+              )
+            ) {
+              rulerBadgeItem.el.hidden = false;
+              rulerBadgeItem.el.style.left = `${rx.toFixed(1)}px`;
+              rulerBadgeItem.el.style.top = `${ry.toFixed(1)}px`;
+            }
+          }
+        }
+
         for (const ef of effectLeaders) {
           const elbowX =
             ef.align === 'right'
@@ -1215,9 +1472,25 @@ export function mountAcupointAtlas(container, options = {}) {
     setSide(side) {
       state.side = side === -1 ? -1 : 1;
       rebuildActiveQiParticles();
+      rebuildComboRings();
       if (acupoints[state.selectedId]?.modeled) focusPoint();
       updateEffects(true);
       updateGuide();
+    },
+    setComboCodes(codes = []) {
+      state.comboCodes = new Set(codes);
+      rebuildComboRings();
+      lastLabels = 0;
+    },
+    startTour,
+    stopTour,
+    isTourActive() {
+      return Boolean(state.tourTimer);
+    },
+    startQuizQuestion,
+    clearQuiz,
+    isQuizActive() {
+      return Boolean(state.quizTargetCode);
     },
     setAutoRotate(val) {
       state.autoRotate = Boolean(val);
@@ -1270,6 +1543,7 @@ export function mountAcupointAtlas(container, options = {}) {
       return modeledAcupoints.filter(isVisiblePoint).length;
     },
     destroy() {
+      stopTour();
       cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
       if (renderer?.domElement) {

@@ -816,10 +816,18 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
   let enabled = true;
   let activePaths = [];
   let landmarkViews = [];
+  let rulerBadge = null;
   let sweepStart = 0;
 
   const goldColor = 0xf5cc7e;
   const cyanColor = 0x6ef2de;
+
+  function extractRulerTag(formula) {
+    const m = String(formula || '').match(/\[([^\]]+)\]/);
+    if (!m) return null;
+    const raw = m[1].split(' · ')[0].trim();
+    return raw.length <= 18 ? raw : raw.slice(0, 18);
+  }
 
   function resolveAnchorWorldPos(anchor, side, targetPos) {
     if (anchor.code) {
@@ -835,7 +843,6 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     const raw = spec.pos;
     const useSide = (anchor.bilateral ?? spec.bilateral) ? side : 1;
     const rawVec = new T.Vector3(raw[0] * useSide, raw[1], raw[2]);
-    // Keep same anterior/posterior surface orientation on near-midline torso/back targets
     const surf = nearestSurface(humanMesh, rawVec);
     return surf.point.clone().addScaledVector(surf.normal, 0.032);
   }
@@ -858,6 +865,63 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     return new T.CatmullRomCurve3(pts);
   }
 
+  function addSkeletalReferenceAxis(point) {
+    const isPosteriorBack = point.region === '背部' || (point.code.startsWith('GV') && point.pos[2] < -0.1);
+    const isAnteriorTrunk =
+      point.region === '躯干' && point.pos[2] > 0.12 && (point.code.startsWith('CV') || Math.abs(point.pos[0]) <= 0.48);
+    if (!isPosteriorBack && !isAnteriorTrunk) return;
+
+    const rawNodes = isPosteriorBack
+      ? [
+          [0, 6.66, -0.31], // C7 大椎
+          [0, 6.30, -0.35], // T3 身柱
+          [0, 5.90, -0.35], // T7 至阳 (平肩胛下角)
+          [0, 5.49, -0.30], // T11 脊中
+          [0, 5.21, -0.32], // L2 命门 (平脐)
+          [0, 4.95, -0.35]  // L4 腰阳关 (平髂嵴)
+        ]
+      : [
+          [0, 6.67, 0.28],  // 胸骨上窝 天突
+          [0, 6.21, 0.45],  // 平第4肋 膻中
+          [0, 6.036, 0.518],// 歧骨 (剑突)
+          [0, 5.64, 0.58],  // 中脘
+          [0, 5.24, 0.56],  // 神阙 (脐中)
+          [0, 4.442, 0.552] // 耻骨联合上缘
+        ];
+
+    const worldNodes = rawNodes.map(([x, y, z]) => {
+      const hit = nearestSurface(humanMesh, new T.Vector3(x, y, z));
+      return hit.point.clone().addScaledVector(hit.normal, 0.024);
+    });
+
+    const axisCurve = new T.CatmullRomCurve3(worldNodes);
+    const axisTube = new T.Mesh(
+      new T.TubeGeometry(axisCurve, 32, 0.0048, 6, false),
+      new T.MeshBasicMaterial({
+        color: 0x8ae8ff,
+        transparent: true,
+        opacity: 0.28,
+        depthWrite: false,
+        depthTest: false
+      })
+    );
+    group.add(axisTube);
+
+    for (const nodePos of worldNodes) {
+      const bead = new T.Mesh(
+        new T.SphereGeometry(0.013, 8, 6),
+        new T.MeshBasicMaterial({
+          color: 0xaef2ff,
+          transparent: true,
+          opacity: 0.42,
+          depthTest: false
+        })
+      );
+      bead.position.copy(nodePos);
+      group.add(bead);
+    }
+  }
+
   function clear() {
     while (group.children.length) {
       const child = group.children.pop();
@@ -868,9 +932,10 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     }
     activePaths = [];
     landmarkViews = [];
+    rulerBadge = null;
   }
 
-  function addLandmarkDiamond(pos, label, isMidTick = false) {
+  function addLandmarkDiamond(pos, label, isMidTick = false, code = null) {
     const size = isMidTick ? 0.022 : 0.036;
     const mesh = new T.Mesh(
       isMidTick ? new T.SphereGeometry(size, 10, 8) : new T.OctahedronGeometry(size, 0),
@@ -901,7 +966,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     }
 
     if (!isMidTick && label) {
-      landmarkViews.push({ pos: pos.clone(), label });
+      landmarkViews.push({ pos: pos.clone(), label, code });
     }
   }
 
@@ -948,21 +1013,28 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     clear();
     if (!point || !point.modeled || !targetMarkerPos) return null;
 
+    addSkeletalReferenceAxis(point);
+
     const spec = resolveGuideSpec(point, pointsByCode);
     const resolvedAnchors = spec.anchors.map(a => ({
       pos: resolveAnchorWorldPos(a, side, targetMarkerPos),
-      label: a.label || ANATOMICAL_LANDMARKS[a.landmark]?.label || ''
+      label: a.label || ANATOMICAL_LANDMARKS[a.landmark]?.label || '',
+      code: a.code || null
     }));
+
+    const tagText = extractRulerTag(spec.formula);
+    let primaryMidpoint = null;
 
     if (spec.mode === 'span' && resolvedAnchors.length >= 2) {
       const [a0, a1] = resolvedAnchors;
-      addLandmarkDiamond(a0.pos, a0.label, false);
-      addLandmarkDiamond(a1.pos, a1.label, false);
+      addLandmarkDiamond(a0.pos, a0.label, false, a0.code);
+      addLandmarkDiamond(a1.pos, a1.label, false, a1.code);
 
       const c1 = buildSurfaceSegment(a0.pos, targetMarkerPos);
       const c2 = buildSurfaceSegment(a1.pos, targetMarkerPos);
       addSweepPath(c1, 0);
       addSweepPath(c2, 0.05);
+      if (a0.pos.distanceTo(targetMarkerPos) > 0.24) primaryMidpoint = c1.getPoint(0.5);
 
       const totalTicks = Math.max(2, spec.ticks || 2);
       for (const curve of [c1, c2]) {
@@ -973,15 +1045,16 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
       }
     } else if (spec.mode === 'cross' && resolvedAnchors.length >= 3) {
       for (let i = 0; i < resolvedAnchors.length; i++) {
-        addLandmarkDiamond(resolvedAnchors[i].pos, resolvedAnchors[i].label, false);
+        addLandmarkDiamond(resolvedAnchors[i].pos, resolvedAnchors[i].label, false, resolvedAnchors[i].code);
         const curve = buildSurfaceSegment(resolvedAnchors[i].pos, targetMarkerPos);
         addSweepPath(curve, i * 0.14);
       }
     } else {
       resolvedAnchors.forEach((a, idx) => {
-        addLandmarkDiamond(a.pos, a.label, false);
+        addLandmarkDiamond(a.pos, a.label, false, a.code);
         const curve = buildSurfaceSegment(a.pos, targetMarkerPos);
         addSweepPath(curve, idx * 0.18);
+        if (idx === 0 && a.pos.distanceTo(targetMarkerPos) > 0.24) primaryMidpoint = curve.getPoint(0.5);
         const ticks = Math.max(2, spec.ticks || 2);
         for (let k = 1; k < ticks; k++) {
           addLandmarkDiamond(curve.getPoint(k / ticks), '', true);
@@ -989,9 +1062,47 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
       });
     }
 
+    if (tagText && primaryMidpoint) {
+      rulerBadge = { pos: primaryMidpoint, text: tagText };
+    }
+
     sweepStart = performance.now();
     group.visible = enabled;
     return spec;
+  }
+
+  /**
+   * Draws a 3D surface correction arc from the player's clicked point to the true acupoint.
+   */
+  function showQuizFeedback(clickPos, targetPos, isHit) {
+    const clickRing = new T.Mesh(
+      new T.RingGeometry(0.045, 0.066, 32),
+      new T.MeshBasicMaterial({
+        color: isHit ? 0x6ef2de : 0xff7b72,
+        side: T.DoubleSide,
+        transparent: true,
+        opacity: 0.95,
+        depthTest: false
+      })
+    );
+    const hitSurf = nearestSurface(humanMesh, clickPos);
+    clickRing.position.copy(hitSurf.point).addScaledVector(hitSurf.normal, 0.036);
+    clickRing.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), hitSurf.normal);
+    group.add(clickRing);
+
+    if (clickPos.distanceTo(targetPos) > 0.08) {
+      const errCurve = buildSurfaceSegment(clickRing.position, targetPos);
+      const errTube = new T.Mesh(
+        new T.TubeGeometry(errCurve, 28, 0.008, 6, false),
+        new T.MeshBasicMaterial({
+          color: isHit ? 0x6ef2de : 0xff8f70,
+          transparent: true,
+          opacity: 0.88,
+          depthTest: false
+        })
+      );
+      group.add(errTube);
+    }
   }
 
   function update(time) {
@@ -1000,7 +1111,6 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     const elapsedSec = (time - sweepStart) * 0.001;
     for (const p of activePaths) {
       const progress = (elapsedSec * 0.52 + p.offsetPhase) % 1;
-      // Smooth ease-in-out sweep toward target acupoint
       const eased = progress < 0.5
         ? 2 * progress * progress
         : 1 - Math.pow(-2 * progress + 2, 2) / 2;
@@ -1023,5 +1133,9 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     return enabled ? landmarkViews : [];
   }
 
-  return { show, update, replay, setEnabled, getLandmarks, clear };
+  function getRulerBadge() {
+    return enabled ? rulerBadge : null;
+  }
+
+  return { show, showQuizFeedback, update, replay, setEnabled, getLandmarks, getRulerBadge, clear };
 }

@@ -2,6 +2,16 @@
 
 All notable changes to **GuanXue (观穴) 3D Oriental Acupoint Atlas** are documented in this file.
 
+## [2.4.0] - 2026-12-07
+
+### Usability, Immersion & Interactive Study Upgrades
+- **Symptom Reverse Search & Favorites (`src/data/index.js`, `src/main.js`)**: Added 60+ traditional symptom keyword mappings (`牙痛`, `失眠`, `胃痛`, `恶心`, `腰痛`, etc.) with ranked search priority (`matchAcupointRank`), plus `localStorage` acupoint bookmarking (`★ 收藏`) and a dedicated favorites filter scope.
+- **Classical Point Combinations (`classicCombos`)**: Added 6 classic clinical/study pairings (`四关穴`, `四总穴`, `调理中焦组`, `宁心安神组`, `颈肩舒通组`, `强腰固本组`) rendering simultaneous 3D golden multi-point resonance halos (`setComboCodes`).
+- **3D Spotlight Dimming, Skeletal Axes & Clickable Landmarks (`src/scene/atlas-scene.js`, `src/scene/locating-guide.js`)**: Dimmed unrelated meridians/markers so the active meridian and 3D bone ruler stand out; added posterior vertebral (`C7–L4`) and anterior midline (`天突–耻骨`) skeletal reference axes, midpoint proportional cun badges (`.ruler-badge-pill`), and clickable landmark pills (`↗`) jumping directly to anchor acupoints.
+- **True Cinema Fullscreen & Guided Meridian Tour (`▶ 循经漫游`)**: Upgraded `⛶ 沉浸探索` into a zero-chrome `100dvh` viewport with floating `#immersiveDock` controls and automated `startTour()` stepping sequentially along the active meridian with 3D locating rulers.
+- **Interactive 3D Acupoint Locating Quiz (`🎯 寻穴测验`)**: Added blind 3D locating practice masking labels, hover tooltips, and gold key-point colors, scoring bilateral surface click accuracy in proportional `cun` and drawing a 3D surface correction arc.
+- **Viewport & Mobile Responsive Polish (`src/styles/main.css`)**: Eliminated desktop outer page scroll (`min-height: 0` inside `100dvh`), split right dossier into `📐 定位与取穴` and `🌊 循行与配穴` tabs, and adapted stage HUDs cleanly for `<= 900px` mobile screens.
+
 ## [2.3.0] - 2026-12-07
 
 ### Library, Package Exports & Community Architecture

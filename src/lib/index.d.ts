@@ -52,6 +52,29 @@ export interface CunReferenceItem {
   note: string;
 }
 
+export interface ClassicCombo {
+  id: string;
+  name: string;
+  subtitle: string;
+  codes: string[];
+  note: string;
+}
+
+export interface TourStatus {
+  active: boolean;
+  meridian?: string;
+  index?: number;
+  total?: number;
+  point?: AcupointRecord;
+}
+
+export interface QuizAttemptResult {
+  point: AcupointRecord;
+  distance: number;
+  approxCun: number;
+  grade: 'perfect' | 'close' | 'miss';
+}
+
 export interface AcupointGuideAnchor {
   code?: string;
   landmark?: string;
@@ -84,16 +107,19 @@ export interface AtlasSceneOptions {
   autoRotate?: boolean;
   avoidLegendBottomLeft?: boolean;
   filter?: {
-    scope?: 'model' | 'catalog';
+    scope?: 'model' | 'catalog' | 'favorites';
     region?: string;
     channel?: string;
     query?: string;
+    favoritesSet?: Set<string> | null;
   };
   onSelect?: (point: AcupointRecord, meta: { focus: boolean; guideSpec: AcupointGuideSpec | null }) => void;
   onHover?: (point: AcupointRecord | null) => void;
   onViewChange?: (view: AtlasCameraView | null) => void;
   onMaterialChange?: (mode: BodyMaterialMode) => void;
   onAutoRotateChange?: (active: boolean) => void;
+  onTourChange?: (status: TourStatus) => void;
+  onQuizAttempt?: (result: QuizAttemptResult) => void;
   onError?: (error: unknown) => void;
 }
 
@@ -105,6 +131,13 @@ export interface AtlasSceneHandle {
   setBodyMaterial(mode: BodyMaterialMode): void;
   setFilter(patch: Partial<NonNullable<AtlasSceneOptions['filter']>>): void;
   setSide(side: 1 | -1): void;
+  setComboCodes(codes: string[]): void;
+  startTour(meridian?: string, intervalMs?: number): boolean;
+  stopTour(): void;
+  isTourActive(): boolean;
+  startQuizQuestion(code: string): AcupointRecord | null;
+  clearQuiz(): void;
+  isQuizActive(): boolean;
   setAutoRotate(enabled: boolean): void;
   setShowLabels(enabled: boolean): void;
   setShowLines(enabled: boolean): void;
@@ -129,11 +162,14 @@ export const locatingMethods: Record<string, LocatingMethod>;
 export const cunReference: CunReferenceItem[];
 export const channelLocatingNotes: Record<string, string>;
 export const associations: Record<string, AcupointAssociation>;
+export const symptomKeywords: Record<string, string>;
+export const classicCombos: ClassicCombo[];
 
 export function getAcupoint(codeOrQuery: string): AcupointRecord | null;
+export function matchAcupointRank(point: AcupointRecord, normalizedQuery: string): 0 | 1 | 2;
 export function searchAcupoints(
   query?: string,
-  options?: { meridian?: string; region?: string; modeledOnly?: boolean }
+  options?: { meridian?: string; region?: string; modeledOnly?: boolean; favoritesSet?: Set<string> | null }
 ): AcupointRecord[];
 export function getLocatingMethod(code: string): LocatingMethod | null;
 export function resolveGuideSpec(point: AcupointRecord, pointsByCode: Record<string, AcupointRecord>): AcupointGuideSpec;

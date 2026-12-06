@@ -58,6 +58,121 @@ export const keyCodes = new Set([
   'SP9', 'GB34', 'KI3', 'KI1', 'LR3', 'BL40',
 ]);
 
+// Educational traditional indication tags for reverse-lookup search (not clinical advice).
+export const symptomKeywords = Object.freeze({
+  LI4: '牙痛 齿痛 头痛 面口 面瘫 咽痛 感冒 鼻塞 止痛 四关 四总穴',
+  LI20: '鼻塞 流涕 鼻炎 鼻鼽 嗅觉 面痒',
+  LI11: '发热 咽痛 肘臂痛 高热 湿疹 曲池',
+  LI15: '肩痛 肩周 举臂受限 上肢不遂',
+  LU7: '头项 咳嗽 咽痛 落枕 颈痛 感冒 四总穴',
+  LU5: '咳嗽 气喘 咯血 咽喉肿痛 肘痛',
+  LU9: '咳嗽 气喘 无脉 腕痛 脉会',
+  LU10: '咽干 咽喉肿痛 失音 发热 掌中热',
+  LU11: '咽喉肿痛 急救 高热 昏迷 扁桃体',
+  ST36: '胃痛 胃胀 腹痛 消化不良 腹泻 便秘 虚劳 膝痛 肚腹 四总穴 保健',
+  ST25: '腹胀 腹泻 便秘 肠鸣 绕脐痛 痛经',
+  ST40: '痰多 咳嗽 哮喘 头晕 眩晕 化痰 祛痰',
+  ST44: '牙痛 胃火 咽痛 鼻衄 足背肿痛',
+  ST6: '牙痛 颊肿 口眼歪斜 咬肌痉挛',
+  ST7: '耳鸣 耳聋 聤耳 牙关紧闭 面痛',
+  ST2: '目赤 目翳 眼睑瞤动 近视 面痛',
+  SP6: '失眠 痛经 月经不调 带下 妇科 腹胀 水肿 下肢酸痛',
+  SP4: '胃痛 呕吐 腹痛 心胸 泄泻 冲脉',
+  SP8: '痛经 急症 崩漏 腹胀',
+  SP9: '水肿 腹胀 小便不利 膝痛 祛湿',
+  SP10: '月经不调 痛经 湿疹 荨麻疹 风疹 膝痛 活血',
+  HT7: '失眠 健忘 心悸 多梦 心烦 焦虑 怔忡 安神',
+  PC6: '恶心 呕吐 晕车 心悸 胸闷 胃痛 失眠 心痛',
+  PC8: '心烦 口舌生疮 中暑 掌中热 呕吐',
+  SI3: '落枕 颈椎 项强 腰扭伤 腰痛 头痛 耳鸣 督脉',
+  SI19: '耳鸣 耳聋 聤耳 齿痛',
+  BL40: '腰痛 腰背 坐骨神经 下肢痿痹 膝痛 腹痛吐泻 四总穴',
+  BL23: '腰痛 腰酸 耳鸣 遗尿 水肿 虚劳 补肾',
+  BL57: '小腿抽筋 腰痛 痔疮 便秘 腓肠肌',
+  BL60: '头痛 项强 腰骶痛 足跟痛 难产',
+  BL62: '失眠 嗜睡 眩晕 头痛 腰腿酸痛 踝痛',
+  BL2: '头痛 目视不明 迎风流泪 眼疲劳 眉棱骨痛',
+  BL13: '咳嗽 气喘 感冒 盗汗 鼻塞',
+  BL15: '心悸 失眠 健忘 胸闷 梦遗',
+  BL17: '呕逆 呃逆 贫血 荨麻疹 血虚 咳血',
+  BL18: '胁痛 目赤 目眩 头晕 易怒',
+  BL20: '腹胀 便溏 消化不良 水肿 乏力',
+  BL21: '胃脘痛 腹胀 呕吐 消化不良 肠鸣',
+  BL25: '腰痛 腹胀 腹泻 便秘 坐骨痛',
+  KI1: '失眠 头顶痛 眩晕 昏迷 急救 足心热 咽痛 引火归元',
+  KI3: '咽干 咽痛 耳鸣 腰痛 失眠 足跟痛 牙痛 补肾',
+  KI6: '咽干 咽痛 失眠 梅核气 月经不调 小便频数',
+  TE5: '感冒 发热 偏头痛 耳鸣 落枕 胁肋痛 上肢痛',
+  TE6: '便秘 胁肋痛 耳鸣 暴喑 习惯性便秘',
+  TE17: '耳鸣 耳聋 口眼歪斜 牙痛 颊肿 呃逆',
+  GB20: '头痛 眩晕 感冒 颈椎 落枕 鼻塞 目赤 耳鸣 高血压 失眠',
+  GB21: '肩背痛 颈肩僵硬 落枕 头痛 乳痈',
+  GB30: '坐骨神经 腰腿痛 下肢痿痹 臀痛 半身不遂',
+  GB31: '下肢痿痹 遍身瘙痒 风疹 腿外侧麻木',
+  GB34: '胁痛 口苦 抽筋 筋病 膝关节痛 下肢麻木 胆囊',
+  GB37: '目痛 夜盲 近视 视物不清 眼疲劳',
+  GB39: '颈项强痛 偏头痛 髓会 下肢痿痹 落枕',
+  LR3: '头痛 眩晕 失眠 目赤 胁痛 郁闷 痛经 疏肝 四关',
+  LR2: '目赤肿痛 失眠 胁痛 易怒 头痛 月经过多',
+  CV12: '胃痛 胃胀 反酸 呕吐 腹胀 消化不良 食欲不振 化痰',
+  CV17: '胸闷 气短 咳嗽 气喘 心悸 产后缺乳 宽胸理气',
+  CV6: '乏力 气短 腹胀 痛经 虚寒 元气',
+  CV4: '腰膝酸软 痛经 遗尿 小便频数 腹泻 培元补气',
+  CV8: '腹痛 久泻 脱肛 虚寒 温阳 隔盐灸',
+  CV22: '咳嗽 哮喘 咽喉肿痛 暴喑 梅核气 呃逆',
+  GV20: '头痛 眩晕 失眠 健忘 脱肛 低血压 升阳 提神',
+  GV14: '发热 感冒 咳嗽 气喘 颈项强痛 疟疾 退热',
+  GV4: '腰痛 腰膝冷痛 遗尿 腹泻 虚寒 温肾阳',
+  GV26: '昏迷 晕厥 中暑 急救 闪腰 急性腰扭伤 醒脑',
+  'EX-HN3': '失眠 头痛 眩晕 鼻塞 鼻渊 安神 焦虑',
+  'EX-HN5': '偏头痛 头痛 目赤 眼疲劳 牙痛 三叉神经',
+});
+
+export const classicCombos = Object.freeze([
+  {
+    id: 'siguan',
+    name: '四关穴',
+    subtitle: '疏肝理气 · 开达气机',
+    codes: ['LI4', 'LR3'],
+    note: '合谷属阳主气，太冲属阴主血，一升一降，为传统针灸调畅全身气机最著名之对穴。',
+  },
+  {
+    id: 'sizong',
+    name: '四总穴',
+    subtitle: '肚腹三里 · 腰背委中 · 头项列缺 · 面口合谷',
+    codes: ['ST36', 'BL40', 'LU7', 'LI4'],
+    note: '明代《四总穴歌》传世纲领，四穴统摄全身四大部位常见传统不适区域。',
+  },
+  {
+    id: 'piwei',
+    name: '调理中焦组',
+    subtitle: '中脘 + 内关 + 足三里 + 公孙',
+    codes: ['CV12', 'PC6', 'ST36', 'SP4'],
+    note: '结合胃之募穴中脘、胃下合穴足三里及“公孙内关胃心胸”八脉交会对穴。',
+  },
+  {
+    id: 'anshen',
+    name: '宁心安神组',
+    subtitle: '神门 + 内关 + 三阴交 + 印堂',
+    codes: ['HT7', 'PC6', 'SP6', 'EX-HN3'],
+    note: '传统养心安神、交通心肾与舒缓眉心紧绷的经典研习配伍。',
+  },
+  {
+    id: 'jingjian',
+    name: '颈肩舒通组',
+    subtitle: '风池 + 肩井 + 后溪 + 列缺',
+    codes: ['GB20', 'GB21', 'SI3', 'LU7'],
+    note: '头项寻列缺，后溪通督脉，配合枕下风池与肩上肩井展示头颈肩背循行联动。',
+  },
+  {
+    id: 'yaobei',
+    name: '强腰固本组',
+    subtitle: '命门 + 肾俞 + 委中 + 昆仑',
+    codes: ['GV4', 'BL23', 'BL40', 'BL60'],
+    note: '腰背委中求，配合腰部督脉命门、肾俞及远端足太阳经昆仑穴前后呼应。',
+  },
+]);
+
 export function normalizeSearchText(text) {
   return String(text || '')
     .toLowerCase()
@@ -173,19 +288,45 @@ export function getAcupoint(codeOrQuery) {
 }
 
 /**
- * Searches acupoints by keyword, meridian, region, or modeled-only filter.
+ * Checks whether an acupoint matches a normalized search query across name, code,
+ * pinyin, meridian, posture, and traditional symptom/indication tags.
+ * Returns 0 (no match), 2 (primary identity match), or 1 (symptom/posture match).
  */
-export function searchAcupoints(query = '', { meridian = '全部', region = '全部', modeledOnly = true } = {}) {
+export function matchAcupointRank(p, normQ) {
+  if (!normQ) return 2;
+  const aliases = (p.code === 'GV26' ? '人中' : '') + (p.code === 'GB39' ? '绝骨' : '');
+  const primary = normalizeSearchText(p.name + p.code + p.pinyin + p.meridian + aliases);
+  if (primary.includes(normQ)) return 2;
+
+  const targetText = p.association ? p.association.targets.map((t) => t[0]).join('') + p.association.note : '';
+  const extended = normalizeSearchText(
+    (p.locating ? p.locating.posture : '') + (symptomKeywords[p.code] || '') + targetText + (p.specialTag || '')
+  );
+  return extended.includes(normQ) ? 1 : 0;
+}
+
+/**
+ * Searches acupoints by keyword (including symptoms like '牙痛', '失眠', '胃痛'),
+ * meridian, region, modeled-only, or favorites set.
+ */
+export function searchAcupoints(
+  query = '',
+  { meridian = '全部', region = '全部', modeledOnly = true, favoritesSet = null } = {}
+) {
   const normQ = normalizeSearchText(query);
-  return acupoints.filter((p) => {
-    if (modeledOnly && !p.modeled) return false;
-    if (modeledOnly && region !== '全部' && p.region !== region) return false;
-    if (meridian !== '全部' && p.meridian !== meridian && p.channel !== meridian) return false;
-    if (!normQ) return true;
-    const aliases = (p.code === 'GV26' ? '人中' : '') + (p.code === 'GB39' ? '绝骨' : '');
-    const haystack = p.name + p.code + p.pinyin + p.meridian + aliases + (p.locating ? p.locating.posture : '');
-    return normalizeSearchText(haystack).includes(normQ);
-  });
+  const scored = [];
+  for (const p of acupoints) {
+    if (favoritesSet && !favoritesSet.has(p.code)) continue;
+    if (!favoritesSet && modeledOnly && !p.modeled) continue;
+    if (!favoritesSet && modeledOnly && region !== '全部' && p.region !== region) continue;
+    if (meridian !== '全部' && p.meridian !== meridian && p.channel !== meridian) continue;
+    const rank = matchAcupointRank(p, normQ);
+    if (rank > 0) scored.push({ p, rank });
+  }
+  if (normQ) {
+    scored.sort((a, b) => b.rank - a.rank || Number(b.p.important) - Number(a.p.important));
+  }
+  return scored.map((s) => s.p);
 }
 
 /**

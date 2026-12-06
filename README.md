@@ -26,9 +26,10 @@
 ## ✨ 核心特性 · Features
 
 - 🏺 **四维博物级 3D 着色器材质（4 Custom GLSL Sculptural Shaders）**：**琉璃青玉 (`jade`)**、**天圣铜人 (`bronze`)**、**玄冥透影 (`xray`)**、**汉白素雕 (`ivory`)** 一键切换。
-- 📐 **体表 3D 骨度取穴标尺与《人纪》随身浮卡（On-Body 3D Locating Rulers）**：全部 **152 个 3D 穴位**点击即在人体体表投影金色比例标尺、解剖基准锚点（歧骨、神阙、外膝眼、内踝尖、大椎、肩胛内缘等）与寻穴扫光动线，并在穴位旁浮现《人纪》口诀卡片与 `↺ 重演`。
+- 📐 **体表 3D 骨度取穴标尺与可点击解剖基准（On-Body 3D Locating Rulers & Skeletal Axes）**：全部 **152 个 3D 穴位**点击即在人体体表投影金色比例标尺、折量刻度标签（如 `8寸对半折取 = 4寸`）、脊柱/任脉骨骼参考轴与可一键联动跳转的基准穴位药丸（如 `神阙 ↗`），并在穴位旁浮现《人纪》口诀卡片。
+- 🎬 **影院级全屏沉浸漫游与聚光灯降噪（Cinema Tour & Spotlight Dimming）**：开启 `⛶ 沉浸探索` 进入 `100dvh` 纯净内景舞台，支持 `▶ 循经漫游` 沿经脉顺序自动运镜逐穴演示，并自动压暗非当前经脉噪点，突出主经流光。
+- 🎯 **3D 互动寻穴盲测与症状反向检索（Interactive 3D Locating Quiz & Reverse Search）**：支持输入常见症状（如 `牙痛`、`失眠`、`恶心`、`胃痛`、`腰痛`）反查穴位，提供本地 `★ 收藏夹`、6 组**经典配穴多穴共振环**（四关穴、四总穴等），以及隐去标签直接在 3D 人体落针评分纠偏的 **寻穴测验**。
 - 🧭 **十二地支子午流注罗盘底座（Ziwu Liuzhu Compass）**：实时同步当前系统时辰并高亮当令经脉扇区。
-- ⚡ **149 组循经主治流光与直达分享链接**：内置自定义 GLSL 金青渐变光束，并支持 `?point=CV12&mat=jade` 一键分享直达指定穴位视图。
 - 📦 **可被其他项目直接安装依赖的组件与 JSON 数据包**：支持原生 `<acupoint-3d-atlas>` Web Component、`mountAcupointAtlas` 引擎 API、纯 JS 数据查询 SDK 与 `data/acupoint-atlas.json`（含 TypeScript `.d.ts` 类型提示，零外部运行依赖）。
 
 ---
@@ -79,7 +80,7 @@ import atlasJson from 'guanxue-3d-acupoint-atlas/data.json' with { type: 'json' 
 
 console.log(getAcupoint('合谷'));             // -> { code: 'LI4', pos: [...], locating: {...} }
 console.log(getLocatingMethod('ST36').renji); // -> 《人纪》顺胫骨前嵴向上推至骨突顶住...
-console.log(searchAcupoints('虎口'));         // -> [合谷 LI4, 列缺 LU7]
+console.log(searchAcupoints('牙痛'));         // -> [合谷 LI4, 颊车 ST6, 下关 ST7, 内庭 ST44, ...]
 console.log(atlasJson.counts);                // -> { channels: 14, catalogTotal: 363, modeled3D: 152, ... }
 ```
 

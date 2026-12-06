@@ -1,6 +1,6 @@
 {
   "name": "guanxue-3d-acupoint-atlas",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "GuanXue (观穴) — Installable Three.js 3D Oriental Acupoint & Meridian Web Component + structured 361-point & Renji locating JSON dataset. Zero external runtime dependencies.",
   "type": "module",
   "main": "./src/lib/index.js",
