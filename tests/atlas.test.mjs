@@ -13,6 +13,10 @@ import {
   modeledByCode,
   classicCombos,
   symptomKeywords,
+  SHICHEN_CYCLE,
+  getShichenByIndex,
+  getCurrentShichenMeridian,
+  computeAcupressureBreathState,
   getAcupoint,
   searchAcupoints,
   getLocatingMethod,
@@ -21,7 +25,9 @@ import {
   mountAcupointAtlas,
   Acupoint3DAtlasElement,
   registerAcupointViewer,
+  THERAPY_MODES,
 } from '../src/lib/index.js';
+import { createTactileTherapy } from '../src/scene/tactile-therapy.js';
 import { ANATOMICAL_LANDMARKS, resolveGuideSpec } from '../src/scene/locating-guide.js';
 import { associations } from '../src/scene/effects.js';
 import { createHuman, nearestSurface } from '../src/scene/human-model.js';
@@ -244,7 +250,7 @@ test('library public SDK, Web Component export, and generated JSON stay synced',
 
   const jsonRaw = fs.readFileSync(path.join(ROOT_DIR, 'data', 'acupoint-atlas.json'), 'utf8');
   const parsed = JSON.parse(jsonRaw);
-  assert.equal(parsed.version, '2.4.0');
+  assert.equal(parsed.version, '2.5.0');
   assert.equal(parsed.counts.channels, 14);
   assert.equal(parsed.counts.catalogTotal, 363);
   assert.equal(parsed.counts.modeled3D, 152);
@@ -253,4 +259,100 @@ test('library public SDK, Web Component export, and generated JSON stay synced',
   assert.equal(parsed.counts.classicCombos, classicCombos.length);
   assert.equal(parsed.classicCombos.length, classicCombos.length);
   assert.equal(parsed.acupoints.length, 363);
+});
+
+test('12-Shichen Ziwu Liuzhu cycle and guided acupressure breath calculator stay accurate', () => {
+  assert.equal(SHICHEN_CYCLE.length, 12);
+  const seenMeridians = new Set();
+  SHICHEN_CYCLE.forEach((entry, idx) => {
+    assert.equal(entry.branchIdx, idx);
+    assert.ok(entry.branch && entry.shichen && entry.hours && entry.meridian);
+    seenMeridians.add(entry.meridian);
+  });
+  assert.equal(seenMeridians.size, 12, 'Each of the 12 Shichen periods governs a distinct meridian');
+
+  assert.equal(getShichenByIndex(0).branch, '子');
+  assert.equal(getShichenByIndex(0).meridian, '足少阳胆经');
+  assert.equal(getShichenByIndex(12).branch, '子');
+  assert.equal(getShichenByIndex(-1).branch, '亥');
+
+  const ziNight = getCurrentShichenMeridian(new Date('2026-12-07T23:30:00'));
+  assert.equal(ziNight.branchIdx, 0);
+  assert.equal(ziNight.shichen, '子时');
+
+  const wuNoon = getCurrentShichenMeridian(new Date('2026-12-07T12:00:00'));
+  assert.equal(wuNoon.branchIdx, 6);
+  assert.equal(wuNoon.meridian, '手少阴心经');
+
+  const inhale = computeAcupressureBreathState(1.5, 60);
+  assert.equal(inhale.phase, 'inhale');
+  assert.equal(inhale.cycleIndex, 1);
+  assert.equal(inhale.totalCycles, 5);
+
+  const press = computeAcupressureBreathState(5.2, 60);
+  assert.equal(press.phase, 'press');
+  assert.equal(press.phaseRemain, 3);
+
+  const exhale = computeAcupressureBreathState(9.0, 60);
+  assert.equal(exhale.phase, 'exhale');
+
+  const done = computeAcupressureBreathState(60, 60);
+  assert.equal(done.completed, true);
+  assert.equal(done.phase, 'done');
+  assert.equal(done.totalRemain, 0);
+});
+
+test('3D tactile therapy controller manages needle Deqi, moxa warming, and acupressure modes cleanly', () => {
+  assert.deepEqual(THERAPY_MODES, ['none', 'needle', 'moxa', 'press']);
+  const scene = new THREE.Scene();
+  const dummyTex = new THREE.Texture();
+  const therapy = createTactileTherapy(scene, dummyTex);
+
+  assert.equal(therapy.getState().mode, 'none');
+
+  const needleState = therapy.setMode('needle', { intensity: 0.4 });
+  assert.equal(needleState.mode, 'needle');
+  assert.equal(needleState.deqiActive, false);
+
+  const res = therapy.setIntensity(0.88);
+  assert.equal(res.crossedDeqi, true);
+  assert.equal(therapy.getState().deqiActive, true);
+
+  const moxaState = therapy.setMode('moxa', { intensity: 0.75 });
+  assert.equal(moxaState.mode, 'moxa');
+  therapy.setMoxaPecking(true);
+  assert.equal(therapy.getState().moxaPecking, true);
+
+  const pressState = therapy.setMode('press');
+  assert.equal(pressState.mode, 'press');
+  assert.ok(pressState.breath && pressState.breath.phase === 'inhale');
+  assert.equal(therapy.togglePressPause(), true);
+  assert.equal(therapy.togglePressPause(), false);
+
+  const dummyMarker = {
+    mesh: { visible: true, position: new THREE.Vector3(0.5, 4.2, 0.3) },
+    normal: new THREE.Vector3(0, 0, 1),
+  };
+  therapy.update(1200, dummyMarker, []);
+  therapy.dispose();
+  dummyTex.dispose();
+});
+
+test('index.html exposes compact tactile & shichen controls without legacy prose walls', () => {
+  const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  for (const requiredId of [
+    'wideStageBtn',
+    'shichenPopover',
+    'shichenSlider',
+    'shichenBranches',
+    'needleDepthSlider',
+    'moxaHeatSlider',
+    'therapyPressPane',
+    'dossierSymptomChips',
+  ]) {
+    assert.ok(html.includes(`id="${requiredId}"`), `Expected index.html to include #${requiredId}`);
+  }
+  for (const removedId of ['id="summaryCounts"', 'id="channelSummary"', 'class="library-foot"', 'id="pinLocTip"']) {
+    assert.equal(html.includes(removedId), false, `Expected verbose element ${removedId} to be removed`);
+  }
 });

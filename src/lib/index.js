@@ -5,5 +5,5 @@
  */
 export * from '../data/index.js';
 export { resolveGuideSpec, ANATOMICAL_LANDMARKS } from '../scene/locating-guide.js';
-export { mountAcupointAtlas, MATERIAL_MODES, CAMERA_VIEWS } from '../scene/atlas-scene.js';
+export { mountAcupointAtlas, MATERIAL_MODES, CAMERA_VIEWS, THERAPY_MODES } from '../scene/atlas-scene.js';
 export { Acupoint3DAtlasElement, registerAcupointViewer } from './acupoint-viewer.js';

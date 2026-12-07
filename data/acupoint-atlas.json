@@ -1,7 +1,7 @@
 {
   "schema": "https://aicuc.github.io/3d-acupoint-atlas/schema/v1",
   "name": "guanxue-3d-acupoint-atlas",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "disclaimer": "Educational visualization reference only. Coordinates, lines, and locating notes do not constitute medical advice or clinical acupuncture guidance.",
   "counts": {
     "channels": 14,

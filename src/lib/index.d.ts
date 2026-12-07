@@ -1,5 +1,38 @@
 export type BodyMaterialMode = 'jade' | 'bronze' | 'xray' | 'ivory';
 export type AtlasCameraView = 'front' | 'side' | 'back' | 'head' | 'hand' | 'foot';
+export type TherapyMode = 'none' | 'needle' | 'moxa' | 'press';
+
+export interface ShichenDescriptor {
+  branchIdx: number;
+  branch: string;
+  shichen: string;
+  hours: string;
+  organ: string;
+  short: string;
+  meridian: string;
+  element: string;
+}
+
+export interface AcupressureBreathState {
+  phase: 'inhale' | 'press' | 'exhale' | 'done';
+  label: string;
+  phaseProgress: number;
+  phaseRemain: number;
+  cycleIndex: number;
+  totalCycles: number;
+  totalRemain: number;
+  overallProgress: number;
+  completed: boolean;
+}
+
+export interface TherapyState {
+  mode: TherapyMode;
+  intensity: number;
+  moxaPecking?: boolean;
+  pressPaused?: boolean;
+  deqiActive: boolean;
+  breath: AcupressureBreathState | null;
+}
 
 export interface LocatingMethod {
   posture: string | null;
@@ -120,6 +153,9 @@ export interface AtlasSceneOptions {
   onAutoRotateChange?: (active: boolean) => void;
   onTourChange?: (status: TourStatus) => void;
   onQuizAttempt?: (result: QuizAttemptResult) => void;
+  onTherapyChange?: (state: TherapyState) => void;
+  onBreathTick?: (breath: AcupressureBreathState) => void;
+  onShichenChange?: (shichen: ShichenDescriptor) => void;
   onError?: (error: unknown) => void;
 }
 
@@ -146,6 +182,20 @@ export interface AtlasSceneHandle {
   setEffectPaused(paused: boolean): void;
   setShowGuide(enabled: boolean): void;
   replayGuide(): void;
+  setTherapyMode(mode: TherapyMode, options?: { intensity?: number; focus?: boolean; sound?: boolean }): TherapyState | null;
+  setTherapyIntensity(value: number, options?: { sound?: boolean }): TherapyState | null;
+  setMoxaPecking(enabled: boolean): TherapyState | null;
+  togglePressPause(): boolean;
+  resetPressTimer(): TherapyState | null;
+  triggerDeqiPulse(options?: { sound?: boolean }): TherapyState | null;
+  getTherapyState(): TherapyState;
+  setSoundEnabled(enabled: boolean): boolean;
+  isSoundEnabled(): boolean;
+  setShichenBranch(
+    branchIdx: number,
+    options?: { highlightMeridian?: boolean; focusFirst?: boolean; lockRotation?: boolean; sound?: boolean }
+  ): ShichenDescriptor;
+  getShichenBranch(): ShichenDescriptor;
   zoom(factor: number): void;
   getSelected(): AcupointRecord | null;
   getMaterial(): BodyMaterialMode;
@@ -164,8 +214,13 @@ export const channelLocatingNotes: Record<string, string>;
 export const associations: Record<string, AcupointAssociation>;
 export const symptomKeywords: Record<string, string>;
 export const classicCombos: ClassicCombo[];
+export const SHICHEN_CYCLE: readonly ShichenDescriptor[];
+export const THERAPY_MODES: readonly TherapyMode[];
 
 export function getAcupoint(codeOrQuery: string): AcupointRecord | null;
+export function getShichenByIndex(branchIdx?: number): ShichenDescriptor;
+export function getCurrentShichenMeridian(date?: Date): ShichenDescriptor;
+export function computeAcupressureBreathState(elapsedSec?: number, totalSec?: number): AcupressureBreathState;
 export function matchAcupointRank(point: AcupointRecord, normalizedQuery: string): 0 | 1 | 2;
 export function searchAcupoints(
   query?: string,
@@ -181,6 +236,11 @@ export class Acupoint3DAtlasElement extends HTMLElement {
   setView(view: AtlasCameraView): void;
   focusPoint(): void;
   replayGuide(): void;
+  setTherapyMode(mode: TherapyMode, options?: { intensity?: number; focus?: boolean; sound?: boolean }): TherapyState | null;
+  setShichenBranch(
+    branchIdx: number,
+    options?: { highlightMeridian?: boolean; focusFirst?: boolean; lockRotation?: boolean; sound?: boolean }
+  ): ShichenDescriptor | null;
 }
 
 export function registerAcupointViewer(tagName?: string): string;

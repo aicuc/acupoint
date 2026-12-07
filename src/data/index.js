@@ -183,24 +183,80 @@ export function normalizeSearchText(text) {
     .replace(/^ren/, 'cv');
 }
 
+export const SHICHEN_CYCLE = Object.freeze([
+  { branchIdx: 0, branch: '子', shichen: '子时', hours: '23:00–01:00', organ: '胆', short: '胆经', meridian: '足少阳胆经', element: '木 · 阳经' },
+  { branchIdx: 1, branch: '丑', shichen: '丑时', hours: '01:00–03:00', organ: '肝', short: '肝经', meridian: '足厥阴肝经', element: '木 · 阴经' },
+  { branchIdx: 2, branch: '寅', shichen: '寅时', hours: '03:00–05:00', organ: '肺', short: '肺经', meridian: '手太阴肺经', element: '金 · 阴经' },
+  { branchIdx: 3, branch: '卯', shichen: '卯时', hours: '05:00–07:00', organ: '大肠', short: '大肠', meridian: '手阳明大肠经', element: '金 · 阳经' },
+  { branchIdx: 4, branch: '辰', shichen: '辰时', hours: '07:00–09:00', organ: '胃', short: '胃经', meridian: '足阳明胃经', element: '土 · 阳经' },
+  { branchIdx: 5, branch: '巳', shichen: '巳时', hours: '09:00–11:00', organ: '脾', short: '脾经', meridian: '足太阴脾经', element: '土 · 阴经' },
+  { branchIdx: 6, branch: '午', shichen: '午时', hours: '11:00–13:00', organ: '心', short: '心经', meridian: '手少阴心经', element: '火 · 阴经' },
+  { branchIdx: 7, branch: '未', shichen: '未时', hours: '13:00–15:00', organ: '小肠', short: '小肠', meridian: '手太阳小肠经', element: '火 · 阳经' },
+  { branchIdx: 8, branch: '申', shichen: '申时', hours: '15:00–17:00', organ: '膀胱', short: '膀胱', meridian: '足太阳膀胱经', element: '水 · 阳经' },
+  { branchIdx: 9, branch: '酉', shichen: '酉时', hours: '17:00–19:00', organ: '肾', short: '肾经', meridian: '足少阴肾经', element: '水 · 阴经' },
+  { branchIdx: 10, branch: '戌', shichen: '戌时', hours: '19:00–21:00', organ: '心包', short: '心包', meridian: '手厥阴心包经', element: '相火 · 阴经' },
+  { branchIdx: 11, branch: '亥', shichen: '亥时', hours: '21:00–23:00', organ: '三焦', short: '三焦', meridian: '手少阳三焦经', element: '相火 · 阳经' },
+]);
+
+export function getShichenByIndex(branchIdx = 0) {
+  const idx = ((Math.round(Number(branchIdx) || 0) % 12) + 12) % 12;
+  return { ...SHICHEN_CYCLE[idx] };
+}
+
 export function getCurrentShichenMeridian(date = new Date()) {
   const h = date.getHours();
-  const order = [
-    ['足少阳胆经', '子时'],
-    ['足厥阴肝经', '丑时'],
-    ['手太阴肺经', '寅时'],
-    ['手阳明大肠经', '卯时'],
-    ['足阳明胃经', '辰时'],
-    ['足太阴脾经', '巳时'],
-    ['手少阴心经', '午时'],
-    ['手太阳小肠经', '未时'],
-    ['足太阳膀胱经', '申时'],
-    ['足少阴肾经', '酉时'],
-    ['手厥阴心包经', '戌时'],
-    ['手少阳三焦经', '亥时'],
-  ];
   const idx = Math.floor(((h + 1) % 24) / 2);
-  return { meridian: order[idx][0], shichen: order[idx][1], branchIdx: idx };
+  return getShichenByIndex(idx);
+}
+
+/**
+ * Pure 4s-inhale / 4s-press / 4s-exhale guided acupressure rhythm calculator.
+ */
+export function computeAcupressureBreathState(elapsedSec = 0, totalSec = 60) {
+  const safeTotal = Math.max(12, Number(totalSec) || 60);
+  const clamped = Math.max(0, Math.min(safeTotal, Number(elapsedSec) || 0));
+  const completed = (Number(elapsedSec) || 0) >= safeTotal;
+  const cycleT = completed ? 0 : clamped % 12;
+  let phase = 'inhale';
+  let label = '吸气 · 轻触蓄力';
+  let phaseProgress = 0;
+  let phaseRemain = 4;
+
+  if (completed) {
+    phase = 'done';
+    label = '圆满 · 气血和畅';
+    phaseProgress = 1;
+    phaseRemain = 0;
+  } else if (cycleT < 4) {
+    phase = 'inhale';
+    label = '吸气 · 轻触聚气';
+    phaseProgress = cycleT / 4;
+    phaseRemain = Math.max(1, Math.ceil(4 - cycleT));
+  } else if (cycleT < 8) {
+    phase = 'press';
+    label = '按压 · 得气深揉';
+    phaseProgress = (cycleT - 4) / 4;
+    phaseRemain = Math.max(1, Math.ceil(8 - cycleT));
+  } else {
+    phase = 'exhale';
+    label = '呼气 · 缓释温散';
+    phaseProgress = (cycleT - 8) / 4;
+    phaseRemain = Math.max(1, Math.ceil(12 - cycleT));
+  }
+
+  const totalCycles = Math.round(safeTotal / 12);
+  const cycleIndex = completed ? totalCycles : Math.min(totalCycles, Math.floor(clamped / 12) + 1);
+  return {
+    phase,
+    label,
+    phaseProgress,
+    phaseRemain,
+    cycleIndex,
+    totalCycles,
+    totalRemain: Math.max(0, Math.ceil(safeTotal - clamped)),
+    overallProgress: clamped / safeTotal,
+    completed,
+  };
 }
 
 export function buildAcupointDataset() {

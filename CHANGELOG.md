@@ -2,6 +2,18 @@
 
 All notable changes to **GuanXue (观穴) 3D Oriental Acupoint Atlas** are documented in this file.
 
+## [2.5.0] - 2026-12-07
+
+### Tactile Acupressure, Needling, Time-Scrub & Minimal-Prose UI Edition
+- **Frontend Prose Slashed by 65%+ (`index.html`, `src/main.js`, `src/styles/main.css`)**:
+  - Removed verbose static paragraphs across the left sidebar (`#summaryCounts`, `#channelSummary`, `.library-foot`), streamlined `#pinLocCard` by removing floating multi-line《人纪》paragraphs (`#pinLocTip`), converted the bottom-left legend into a compact collapsible `<details class="marker-legend">` (`? 图例`), and added a 1-click **`⇄ 宽屏舞台` (`#wideStageBtn`)** sidebar-collapse mode.
+  - Replaced prose blocks in the right dossier with visual region/posture/formula chips, clickable symptom reverse-lookup tags (`.sym-chip`), and collapsible `<details class="compact-details">` drawers for classical《人纪》notes and literature references.
+- **3D Interactive Tactile Therapy Console (`src/scene/tactile-therapy.js`, `src/scene/sound-fx.js`, `src/scene/atlas-scene.js`)**:
+  - **`🪡 落针得气 (Interactive Needling)`**: Scrubbable needle depth & filigree-handle twirling (`0% → 100%`) along the skin surface normal, triggering concentric skin ripples, a glowing **3D Deqi (`得气`) meridian wave** propagating along active meridian conduits, and a synthesized Web Audio Oriental bronze chime.
+  - **`🔥 艾灸温通 (Interactive Moxa Warming)`**: Hovering smoldering 3D moxa stick with rising ember/smoke particle plume, optional sparrow-pecking (`雀啄灸`) oscillation, and an expanding surface thermal warmth halo.
+  - **`👍 指压节拍 (60s Guided Acupressure Breath Ring)`**: Synchronized 3D pulsing concentric rings and circular SVG dial guiding a `4s吸气-4s按压-4s呼气` tactile acupressure rhythm (`computeAcupressureBreathState`).
+- **Interactive 24-Hour Ziwu Liuzhu Shichen Dial (`SHICHEN_CYCLE`, `#shichenPopover`, `setShichenBranch`)**: Added a 12-branch quick dial and real-time 24-hour time slider (`子 23:00 ⟷ 亥 21:00`) that physically rotates the 3D Ziwu Liuzhu compass pedestal and highlights each governing meridian sequentially around the body (with auto-play and `[↺ 当前时辰]` snap).
+
 ## [2.4.0] - 2026-12-07
 
 ### Usability, Immersion & Interactive Study Upgrades

@@ -7,6 +7,8 @@ import { OrbitControls } from '../vendor/OrbitControls.js';
 import { createHuman, nearestSurface } from './human-model.js';
 import { associations, createEffects } from './effects.js';
 import { createLocatingGuide } from './locating-guide.js';
+import { createTactileTherapy, THERAPY_MODES } from './tactile-therapy.js';
+import { createSoundEffects } from './sound-fx.js';
 import {
   acupoints,
   modeledAcupoints,
@@ -17,10 +19,12 @@ import {
   normalizeSearchText,
   matchAcupointRank,
   getCurrentShichenMeridian,
+  getShichenByIndex,
 } from '../data/index.js';
 
 export const MATERIAL_MODES = ['jade', 'bronze', 'xray', 'ivory'];
 export const CAMERA_VIEWS = ['front', 'side', 'back', 'head', 'hand', 'foot'];
+export { THERAPY_MODES };
 
 function createStudioEnvironment(renderer) {
   const pmrem = new T.PMREMGenerator(renderer);
@@ -265,6 +269,13 @@ export function mountAcupointAtlas(container, options = {}) {
   const overlays = options.overlays || {};
   const avoidLegendBottomLeft = options.avoidLegendBottomLeft !== false;
   const activeShichen = getCurrentShichenMeridian();
+  const soundFx = createSoundEffects();
+  if (options.sound === false) soundFx.setEnabled(false);
+
+  state.shichenBranchIdx = options.shichenBranchIdx ?? activeShichen.branchIdx;
+  state.shichenLocked = false;
+  let compassCurrentRotZ = state.shichenBranchIdx * (Math.PI / 6) - Math.PI;
+  let compassTargetRotZ = compassCurrentRotZ;
 
   const skinUniforms = {
     uTime: { value: 0 },
@@ -282,6 +293,7 @@ export function mountAcupointAtlas(container, options = {}) {
   let reticleGroup, innerReticle, outerReticle, needleGroup, comboGroup;
   let effectLayer = null;
   let guideLayer = null;
+  let therapyLayer = null;
   let resizeObserver = null;
   let rafId = 0;
   let flyAnim = null;
@@ -876,7 +888,7 @@ export function mountAcupointAtlas(container, options = {}) {
       scene.add(groundShadow);
     }
 
-    const compassTex = createCompassPedestalTexture(options.shichenBranchIdx ?? activeShichen.branchIdx);
+    const compassTex = createCompassPedestalTexture(state.shichenBranchIdx);
     if (compassTex) {
       compassMesh = new T.Mesh(
         new T.PlaneGeometry(4.8, 4.8),
@@ -888,6 +900,7 @@ export function mountAcupointAtlas(container, options = {}) {
         })
       );
       compassMesh.rotation.x = -Math.PI / 2;
+      compassMesh.rotation.z = compassCurrentRotZ;
       compassMesh.position.y = 0.12;
       scene.add(compassMesh);
     }
@@ -1143,6 +1156,7 @@ export function mountAcupointAtlas(container, options = {}) {
       effectLayer = createEffects(scene, dummyFx);
     }
     guideLayer = createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, modeledByCode);
+    therapyLayer = createTactileTherapy(scene, dotTex);
 
     if (options.view && CAMERA_VIEWS.includes(options.view) && options.view !== 'front') {
       setView(options.view);
@@ -1177,7 +1191,19 @@ export function mountAcupointAtlas(container, options = {}) {
       controls.autoRotateSpeed = 0.65;
       controls.update();
 
-      if (compassMesh) compassMesh.rotation.z = time * 0.000055;
+      if (compassMesh) {
+        if (state.shichenLocked) {
+          const diff = Math.atan2(
+            Math.sin(compassTargetRotZ - compassCurrentRotZ),
+            Math.cos(compassTargetRotZ - compassCurrentRotZ)
+          );
+          compassCurrentRotZ += diff * 0.14;
+          compassMesh.rotation.z = compassCurrentRotZ;
+        } else {
+          compassCurrentRotZ = compassTargetRotZ + time * 0.000045;
+          compassMesh.rotation.z = compassCurrentRotZ;
+        }
+      }
       if (haloRingMesh) haloRingMesh.rotation.z = -time * 0.00012;
       if (ambientParticles) ambientParticles.rotation.y = -time * 0.00007;
 
@@ -1221,6 +1247,7 @@ export function mountAcupointAtlas(container, options = {}) {
         comboGroup.children.forEach((ring) => ring.scale.setScalar(cp));
       }
 
+      const activeTherapyMode = therapyLayer ? therapyLayer.getState().mode : 'none';
       if (!quizHide && selectedMarker && selectedMarker.mesh.visible) {
         reticleGroup.visible = true;
         reticleGroup.position.copy(selectedMarker.mesh.position);
@@ -1228,12 +1255,14 @@ export function mountAcupointAtlas(container, options = {}) {
         innerReticle.scale.setScalar(1 + 0.12 * Math.sin(time * 0.005));
         const wave = (time * 0.00085) % 1;
         outerReticle.scale.setScalar(0.9 + wave * 0.6);
-        outerReticle.material.opacity = 0.72 * (1 - wave);
+        outerReticle.material.opacity = activeTherapyMode === 'none' ? 0.72 * (1 - wave) : 0.24 * (1 - wave);
+        needleGroup.visible = activeTherapyMode === 'none';
         needleGroup.position.z = 0.02 + 0.025 * Math.sin(time * 0.004);
       } else {
         reticleGroup.visible = false;
       }
 
+      const activeMeridianSegs = [];
       for (const seg of meridianSegments) {
         const isVis = state.showLines && seg.points.every((m) => isVisiblePoint(m.p));
         seg.mesh.visible = isVis;
@@ -1243,6 +1272,7 @@ export function mountAcupointAtlas(container, options = {}) {
             seg.mesh.material.opacity = 0.24;
           } else {
             const isCurrent = seg.meridian === selectedPoint?.meridian;
+            if (isCurrent && (!seg.bilateral || seg.side === state.side)) activeMeridianSegs.push(seg);
             const hasCombo = seg.points.some((m) => state.comboCodes.has(m.p.code));
             seg.mesh.material.color.copy(isCurrent || hasCombo ? seg.hiColor : seg.baseColor);
             seg.mesh.material.opacity = isCurrent ? 0.96 : hasCombo ? 0.62 : 0.14;
@@ -1250,12 +1280,25 @@ export function mountAcupointAtlas(container, options = {}) {
         }
       }
 
+      const qiSpeed = activeTherapyMode !== 'none' ? 0.00092 : 0.00052;
       for (const qp of activeQiParticles) {
         qp.sprite.visible = !quizHide && qp.seg.mesh.visible;
         if (qp.sprite.visible) {
-          const t = (time * 0.00052 + qp.offset) % 1;
+          const t = (time * qiSpeed + qp.offset) % 1;
           qp.sprite.position.copy(qp.seg.curve.getPoint(t));
         }
+      }
+
+      if (therapyLayer) {
+        therapyLayer.update(quizHide ? 0 : time, quizHide ? null : selectedMarker, activeMeridianSegs, {
+          onBreathPhaseChange(breath) {
+            soundFx.playBreathCue(breath.phase);
+            options.onTherapyChange?.(therapyLayer.getState());
+          },
+          onBreathTick(breath) {
+            options.onBreathTick?.(breath);
+          },
+        });
       }
 
       const layout = getBodyScreenLayout(w);
@@ -1327,7 +1370,7 @@ export function mountAcupointAtlas(container, options = {}) {
             if (effectOnLeft && Math.abs(c.ax - layout.centerX) < 30) sideDir = 'right';
             if (!effectOnLeft && Math.abs(c.ax - layout.centerX) < 30) sideDir = 'left';
           }
-          if (avoidLegendBottomLeft && c.isCard && sideDir === 'left' && c.ay > h - 320) sideDir = 'right';
+          if (avoidLegendBottomLeft && c.isCard && sideDir === 'left' && c.ay > h - 140) sideDir = 'right';
           if (sideDir === 'left') leftItems.push(c);
           else rightItems.push(c);
         });
@@ -1337,6 +1380,7 @@ export function mountAcupointAtlas(container, options = {}) {
 
         const svgParts = [];
         let activeCardRect = null;
+        const placedLabelRects = [];
         for (const item of [...leftItems, ...rightItems]) {
           const align = leftItems.includes(item) ? 'left' : 'right';
           let lx;
@@ -1360,14 +1404,20 @@ export function mountAcupointAtlas(container, options = {}) {
             pinCardEl.style.top = item.ly + 'px';
             activeCardRect =
               align === 'right'
-                ? { left: lx, right: lx + 218, top: item.ly - 52, bottom: item.ly + 52 }
-                : { left: lx - 218, right: lx, top: item.ly - 52, bottom: item.ly + 52 };
+                ? { left: lx, right: lx + 224, top: item.ly - 54, bottom: item.ly + 54 }
+                : { left: lx - 224, right: lx, top: item.ly - 54, bottom: item.ly + 54 };
           } else if (item.m.label) {
             item.m.label.hidden = false;
             item.m.label.dataset.align = align;
             item.m.label.classList.toggle('selected', item.isSel);
             item.m.label.style.left = lx + 'px';
             item.m.label.style.top = item.ly + 'px';
+            const lblW = item.m.label.offsetWidth || 88;
+            placedLabelRects.push(
+              align === 'right'
+                ? { left: lx - 4, right: lx + lblW + 4, top: item.ly - 13, bottom: item.ly + 13 }
+                : { left: lx - lblW - 4, right: lx + 4, top: item.ly - 13, bottom: item.ly + 13 }
+            );
           }
 
           const elbowX =
@@ -1392,14 +1442,14 @@ export function mountAcupointAtlas(container, options = {}) {
           if (selScreen && Math.hypot(lx - selScreen.ax, ly - selScreen.ay) < 18) continue;
           if (placedPills.some((p) => Math.hypot(p.lx - lx, p.ly - ly) < 22)) continue;
           const pillY = ly - 14;
-          const pillHalfW = Math.min(42, (lp.el.offsetWidth || 80) * 0.45);
-          if (
-            activeCardRect &&
-            lx + pillHalfW > activeCardRect.left &&
-            lx - pillHalfW < activeCardRect.right &&
-            pillY > activeCardRect.top &&
-            pillY - 16 < activeCardRect.bottom
-          ) {
+          const pillHalfW = Math.min(48, (lp.el.offsetWidth || 92) * 0.5);
+          const overlapsBox = (box) =>
+            box &&
+            lx + pillHalfW > box.left &&
+            lx - pillHalfW < box.right &&
+            pillY > box.top &&
+            pillY - 18 < box.bottom;
+          if (overlapsBox(activeCardRect) || placedLabelRects.some(overlapsBox)) {
             continue;
           }
           placedPills.push({ lx, ly });
@@ -1528,6 +1578,107 @@ export function mountAcupointAtlas(container, options = {}) {
       }
       guideLayer?.replay();
     },
+    setTherapyMode(mode, opts = {}) {
+      if (!therapyLayer) return null;
+      if (mode !== 'none' && isQuizPending()) clearQuiz();
+      const next = therapyLayer.setMode(mode, opts);
+      if (opts.focus && next.mode !== 'none' && acupoints[state.selectedId]?.modeled) {
+        focusPoint();
+      }
+      if (opts.sound !== false) {
+        if (next.mode === 'needle') soundFx.playDialTick(2);
+        else if (next.mode === 'moxa') soundFx.playMoxaWarmth(next.intensity);
+        else if (next.mode === 'press') soundFx.playBreathCue('inhale');
+      }
+      options.onTherapyChange?.(next);
+      return next;
+    },
+    setTherapyIntensity(val, { sound = true } = {}) {
+      if (!therapyLayer) return null;
+      const res = therapyLayer.setIntensity(val);
+      if (sound && res.crossedDeqi) {
+        soundFx.playDeqiChime(1);
+      }
+      const st = therapyLayer.getState();
+      options.onTherapyChange?.(st);
+      return st;
+    },
+    setMoxaPecking(enabled) {
+      therapyLayer?.setMoxaPecking(enabled);
+      const st = therapyLayer?.getState() || null;
+      if (st) options.onTherapyChange?.(st);
+      return st;
+    },
+    togglePressPause() {
+      const paused = therapyLayer?.togglePressPause() ?? false;
+      const st = therapyLayer?.getState() || null;
+      if (st) options.onTherapyChange?.(st);
+      return paused;
+    },
+    resetPressTimer() {
+      therapyLayer?.resetPressTimer();
+      soundFx.playBreathCue('inhale');
+      const st = therapyLayer?.getState() || null;
+      if (st) options.onTherapyChange?.(st);
+      return st;
+    },
+    triggerDeqiPulse({ sound = true } = {}) {
+      if (!therapyLayer) return null;
+      if (therapyLayer.getState().mode !== 'needle') {
+        therapyLayer.setMode('needle', { intensity: 1 });
+      } else {
+        therapyLayer.setIntensity(1);
+      }
+      therapyLayer.triggerDeqiPulse();
+      if (sound) soundFx.playDeqiChime(1);
+      const st = therapyLayer.getState();
+      options.onTherapyChange?.(st);
+      return st;
+    },
+    getTherapyState() {
+      return therapyLayer ? therapyLayer.getState() : { mode: 'none', intensity: 0, deqiActive: false, breath: null };
+    },
+    setSoundEnabled(enabled) {
+      soundFx.setEnabled(enabled);
+      return soundFx.isEnabled();
+    },
+    isSoundEnabled() {
+      return soundFx.isEnabled();
+    },
+    setShichenBranch(branchIdx, { highlightMeridian = true, focusFirst = false, lockRotation = true, sound = false } = {}) {
+      const info = getShichenByIndex(branchIdx);
+      state.shichenBranchIdx = info.branchIdx;
+      state.shichenLocked = Boolean(lockRotation);
+      compassTargetRotZ = info.branchIdx * (Math.PI / 6) - Math.PI;
+      if (compassMesh) {
+        const nextTex = createCompassPedestalTexture(info.branchIdx);
+        if (nextTex) {
+          compassMesh.material.map?.dispose?.();
+          compassMesh.material.map = nextTex;
+          compassMesh.material.needsUpdate = true;
+        }
+      }
+      if (sound) soundFx.playDialTick(info.branchIdx);
+      if (highlightMeridian) {
+        state.filter.channel = info.meridian;
+        const first =
+          modeledAcupoints.find((p) => p.meridian === info.meridian && p.important) ||
+          modeledAcupoints.find((p) => p.meridian === info.meridian);
+        if (first) {
+          selectPoint(first.id, { focus: focusFirst });
+          if (!focusFirst) {
+            const prefersBack = first.region === '背部' || first.view === 'back' || (first.pos && first.pos[2] < -0.14);
+            setView(prefersBack ? 'back' : 'front');
+          }
+        }
+        lastLabels = 0;
+      }
+      options.onShichenChange?.(info);
+      return info;
+    },
+    getShichenBranch() {
+      return getShichenByIndex(state.shichenBranchIdx);
+    },
     zoom(f) {
       if (!camera || !controls) return;
       const nextPos = camera.position.clone().sub(controls.target).multiplyScalar(f).add(controls.target);
@@ -1554,6 +1705,8 @@ export function mountAcupointAtlas(container, options = {}) {
       }
       controls?.dispose();
       guideLayer?.clear();
+      therapyLayer?.dispose();
+      soundFx.dispose();
       scene?.traverse((obj) => {
         obj.geometry?.dispose?.();
         if (Array.isArray(obj.material)) obj.material.forEach((m) => m?.dispose?.());

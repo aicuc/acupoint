@@ -170,7 +170,16 @@ const VIEWER_STYLES = `
   background: rgba(245, 204, 126, 0.08); border-left: 2px solid #f5cc7e;
   font-size: 9.5px; line-height: 1.38; color: #ffe8b0;
 }
-.pin-loc-tip { margin: 0; font-size: 9.5px; line-height: 1.42; color: #cde0ea; }
+.pin-loc-tip { display: none; }
+.pin-loc-actions { display: flex; gap: 4px; margin-top: 5px; }
+.pin-act-btn {
+  flex: 1; border: 1px solid rgba(110, 242, 222, 0.28);
+  background: rgba(110, 242, 222, 0.08); color: #cde8e4;
+  border-radius: 5px; padding: 2px 4px; font-size: 9.5px; cursor: pointer;
+}
+.pin-act-btn:hover, .pin-act-btn.active {
+  border-color: #f5cc7e; background: rgba(245, 204, 126, 0.2); color: #fff6d6;
+}
 .hover-tip {
   position: absolute; z-index: 9; pointer-events: none;
   transform: translate(-50%, calc(-100% - 14px));
@@ -229,10 +238,14 @@ export class Acupoint3DAtlasElement extends BaseHTMLElement {
             <div class="pin-loc-head">
               <span id="pinLocPoint" class="pin-loc-point"></span>
               <span id="pinLocPosture" class="pin-loc-posture"></span>
-              <button id="cardReplayGuide" class="pin-loc-replay" type="button">↺ 重演</button>
+              <button id="cardReplayGuide" class="pin-loc-replay" type="button" title="重演 3D 骨度寻穴">↺</button>
             </div>
             <div id="pinLocFormula" class="pin-loc-formula"></div>
-            <p id="pinLocTip" class="pin-loc-tip"></p>
+            <div class="pin-loc-actions">
+              <button class="pin-act-btn" data-therapy="needle" type="button">🪡 施针</button>
+              <button class="pin-act-btn" data-therapy="moxa" type="button">🔥 悬灸</button>
+              <button class="pin-act-btn" data-therapy="press" type="button">👍 按揉</button>
+            </div>
           </div>
           <div id="hoverTip" class="hover-tip" hidden></div>
           <div id="hudBar" class="hud-bar">
@@ -302,8 +315,12 @@ export class Acupoint3DAtlasElement extends BaseHTMLElement {
         pinLocPointEl: q('pinLocPoint'),
         pinLocPostureEl: q('pinLocPosture'),
         pinLocFormulaEl: q('pinLocFormula'),
-        pinLocTipEl: q('pinLocTip'),
         hoverTipEl: q('hoverTip'),
+      },
+      onTherapyChange: (st) => {
+        this.shadowRoot.querySelectorAll('[data-therapy]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.therapy === st.mode);
+        });
       },
       onSelect: (pt) => {
         this._syncing = true;
@@ -320,6 +337,12 @@ export class Acupoint3DAtlasElement extends BaseHTMLElement {
     });
 
     q('cardReplayGuide').onclick = () => this._atlas?.replayGuide();
+    this.shadowRoot.querySelectorAll('[data-therapy]').forEach((b) => {
+      b.onclick = () => {
+        const cur = this._atlas?.getTherapyState()?.mode;
+        this._atlas?.setTherapyMode(cur === b.dataset.therapy ? 'none' : b.dataset.therapy, { focus: true });
+      };
+    });
     this.shadowRoot.querySelectorAll('[data-mat]').forEach((b) => {
       b.onclick = () => this.setMaterial(b.dataset.mat);
     });
@@ -352,6 +375,14 @@ export class Acupoint3DAtlasElement extends BaseHTMLElement {
 
   replayGuide() {
     this._atlas?.replayGuide();
+  }
+
+  setTherapyMode(mode, options) {
+    return this._atlas?.setTherapyMode(mode, options) || null;
+  }
+
+  setShichenBranch(branchIdx, options) {
+    return this._atlas?.setShichenBranch(branchIdx, options) || null;
   }
 }
 
