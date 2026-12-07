@@ -5,7 +5,7 @@
 
 [**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md)
 
-[![Live Demo](https://img.shields.io/badge/🌐_在线交互预览-Live_Demo-2dd4bf?style=for-the-badge)](https://aicuc.github.io/3d-acupoint-atlas/)
+[![Live Demo](https://img.shields.io/badge/🌐_在线交互预览-Live_Demo-2dd4bf?style=for-the-badge)](https://xuewei.hicuc.com/)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/3d-acupoint-atlas?style=for-the-badge&logo=github&color=f5cc7e)](https://github.com/aicuc/3d-acupoint-atlas/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/aicuc/3d-acupoint-atlas?style=for-the-badge&logo=github&color=38bdf8)](https://github.com/aicuc/3d-acupoint-atlas/network/members)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/3d-acupoint-atlas/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/3d-acupoint-atlas/actions/workflows/ci.yml)
@@ -14,7 +14,7 @@
 **融合传统中医《内景图》《天圣针灸铜人》美学与现代 WebGL 三维数字解剖的可视化开源图谱与可嵌入组件库**  
 *A modular, zero-runtime-dependency 3D Three.js `<acupoint-3d-atlas>` Web Component, structured 361-point + Renji locating JSON dataset, and interactive TCM atlas.*
 
-[**👉 在线 3D 交互图谱 (Live Demo)**](https://aicuc.github.io/3d-acupoint-atlas/) · [**🧩 嵌入示例 (Embed Demo)**](https://aicuc.github.io/3d-acupoint-atlas/examples/embed-demo.html) · [**🤝 参与开源贡献 (Good First Issues)**](https://github.com/aicuc/3d-acupoint-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[**👉 在线 3D 交互图谱 (Live Demo)**](https://xuewei.hicuc.com/) · [**🧩 嵌入示例 (Embed Demo)**](https://xuewei.hicuc.com/examples/embed-demo.html) · [**🤝 参与开源贡献 (Good First Issues)**](https://github.com/aicuc/3d-acupoint-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 </div>
 
@@ -150,13 +150,13 @@ npm pack --dry-run   # 预检 npm 发布包结构
 
 | 项目 | 垂直领域 | 在线交互预览 | GitHub 仓库 |
 | :--- | :--- | :--- | :--- |
-| **🏺 观穴 GuanXue** | 3D 东方人体经络穴位与骨度取穴图谱 | [在线体验](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **⚡ 观痛 GuanTong** | 3D 肌筋膜激痛点与牵涉痛反查图谱 | [在线体验](https://aicuc.github.io/trigger-point-atlas/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
-| **🍵 观草 GuanCao** | 东方节气食养与体质养生茶配伍罗盘 | [在线体验](https://aicuc.github.io/herbal-tea-compass/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
-| **🏯 观构 GuanGou** | 3D 东方古建斗拱榫卯与屋顶规制爆炸拆解图谱 | [在线体验](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
-| **🚨 破门 PoMen** | 3D 新能源车断电机械开门与破窗逃生图谱 | [在线体验](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **🏠 透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房排查沙盘 | [在线体验](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **💊 辨药 BianYao** | 家庭药箱混吃冲突与中成药隐形西药雷达 | [在线体验](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **🏺 观穴 GuanXue** | 3D 东方人体经络穴位与骨度取穴图谱 | [在线体验](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **⚡ 观痛 GuanTong** | 3D 肌筋膜激痛点与牵涉痛反查图谱 | [在线体验](https://guantong.hicuc.com/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
+| **🍵 观草 GuanCao** | 东方节气食养与体质养生茶配伍罗盘 | [在线体验](https://guancao.hicuc.com/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
+| **🏯 观构 GuanGou** | 3D 东方古建斗拱榫卯与屋顶规制爆炸拆解图谱 | [在线体验](https://guangou.hicuc.com/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **🚨 破门 PoMen** | 3D 新能源车断电机械开门与破窗逃生图谱 | [在线体验](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **🏠 透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房排查沙盘 | [在线体验](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **💊 辨药 BianYao** | 家庭药箱混吃冲突与中成药隐形西药雷达 | [在线体验](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 

@@ -5,7 +5,7 @@
 
 [**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Interactive_Demo-Open_3D_Studio-2dd4bf?style=for-the-badge)](https://aicuc.github.io/3d-acupoint-atlas/)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Interactive_Demo-Open_3D_Studio-2dd4bf?style=for-the-badge)](https://xuewei.hicuc.com/)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/3d-acupoint-atlas?style=for-the-badge&logo=github&color=f5cc7e)](https://github.com/aicuc/3d-acupoint-atlas/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/aicuc/3d-acupoint-atlas?style=for-the-badge&logo=github&color=38bdf8)](https://github.com/aicuc/3d-acupoint-atlas/network/members)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/3d-acupoint-atlas/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/3d-acupoint-atlas/actions/workflows/ci.yml)
@@ -13,7 +13,7 @@
 
 *Bridging classical Song Dynasty bronze acupoint sculpture aesthetics (《天圣针灸铜人》·《内景图》) with modern WebGL 3D spatial anatomy, proportional bone-ruler guidance, and zero-dependency ES Modules.*
 
-[**👉 Launch Live 3D Atlas**](https://aicuc.github.io/3d-acupoint-atlas/) · [**🧩 Web Component Embed Demo**](https://aicuc.github.io/3d-acupoint-atlas/examples/embed-demo.html) · [**🤝 Good First Issues**](https://github.com/aicuc/3d-acupoint-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[**👉 Launch Live 3D Atlas**](https://xuewei.hicuc.com/) · [**🧩 Web Component Embed Demo**](https://xuewei.hicuc.com/examples/embed-demo.html) · [**🤝 Good First Issues**](https://github.com/aicuc/3d-acupoint-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 </div>
 
@@ -118,13 +118,13 @@ Explore our sibling **zero-dependency, embeddable 3D & visual interactive atlase
 
 | Project | Domain | Live Interactive Studio | Repository |
 | :--- | :--- | :--- | :--- |
-| **🏺 观穴 GuanXue** | 3D Oriental Acupoint & Meridian Atlas | [Live Demo](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **⚡ 观痛 GuanTong** | 3D Myofascial Trigger Point & Referred Pain Atlas | [Live Demo](https://aicuc.github.io/trigger-point-atlas/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
-| **🍵 观草 GuanCao** | Oriental Botanical Tea & Thermal Balance Compass | [Live Demo](https://aicuc.github.io/herbal-tea-compass/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
-| **🏯 观构 GuanGou** | 3D Ancient Chinese Timber, Dougong & Joinery Exploded Atlas | [Live Demo](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
-| **🚨 破门 PoMen** | 3D EV Emergency Mechanical Release & Escape Atlas | [Live Demo](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **🏠 透壁 TouBi** | 3D Home Hidden Plumbing, Odor & Inspection X-Ray Lab | [Live Demo](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **💊 辨药 BianYao** | Household OTC Medication Overlap & APAP Conflict Radar | [Live Demo](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **🏺 观穴 GuanXue** | 3D Oriental Acupoint & Meridian Atlas | [Live Demo](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **⚡ 观痛 GuanTong** | 3D Myofascial Trigger Point & Referred Pain Atlas | [Live Demo](https://guantong.hicuc.com/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
+| **🍵 观草 GuanCao** | Oriental Botanical Tea & Thermal Balance Compass | [Live Demo](https://guancao.hicuc.com/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
+| **🏯 观构 GuanGou** | 3D Ancient Chinese Timber, Dougong & Joinery Exploded Atlas | [Live Demo](https://guangou.hicuc.com/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **🚨 破门 PoMen** | 3D EV Emergency Mechanical Release & Escape Atlas | [Live Demo](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **🏠 透壁 TouBi** | 3D Home Hidden Plumbing, Odor & Inspection X-Ray Lab | [Live Demo](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **💊 辨药 BianYao** | Household OTC Medication Overlap & APAP Conflict Radar | [Live Demo](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 
