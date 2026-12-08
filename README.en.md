@@ -3,7 +3,7 @@
 # GuanXue (观穴) · 3D Oriental Acupoint & Meridian Atlas
 ### Zero-Dependency Three.js `<acupoint-3d-atlas>` Web Component, 361-Point Dataset & Interactive Studio
 
-[**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md)
+[**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md) · [**🇯🇵 日本語**](./README.ja.md)
 
 [![Live Demo](https://img.shields.io/badge/🌐_Live_Interactive_Demo-Open_3D_Studio-2dd4bf?style=for-the-badge)](https://xuewei.hicuc.com/)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/3d-acupoint-atlas?style=for-the-badge&logo=github&color=f5cc7e)](https://github.com/aicuc/3d-acupoint-atlas/stargazers)

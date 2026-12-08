@@ -3,7 +3,7 @@
 # 观穴 · 3D 东方人体经络穴位图谱
 ### GuanXue — Installable 3D Oriental Acupoint Web Component, Dataset & Interactive Atlas
 
-[**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md)
+[**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md) · [**🇯🇵 日本語**](./README.ja.md)
 
 [![Live Demo](https://img.shields.io/badge/🌐_在线交互预览-Live_Demo-2dd4bf?style=for-the-badge)](https://xuewei.hicuc.com/)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/3d-acupoint-atlas?style=for-the-badge&logo=github&color=f5cc7e)](https://github.com/aicuc/3d-acupoint-atlas/stargazers)
