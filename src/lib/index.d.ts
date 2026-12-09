@@ -217,6 +217,15 @@ export const classicCombos: ClassicCombo[];
 export const SHICHEN_CYCLE: readonly ShichenDescriptor[];
 export const THERAPY_MODES: readonly TherapyMode[];
 
+/** Japanese (ja) localization dictionaries keyed by the source Simplified-Chinese strings / codes. */
+export const meridianNamesJa: Record<string, string>;
+export const regionNamesJa: Record<string, string>;
+export const uiTermsJa: Record<string, string>;
+export const acupointNamesJa: Record<string, string>;
+export const cunReferenceJa: CunReferenceItem[];
+export const channelLocatingNotesJa: Record<string, string>;
+export function localizeAcupointJa(point: AcupointRecord | null): AcupointRecord | null;
+
 export function getAcupoint(codeOrQuery: string): AcupointRecord | null;
 export function getShichenByIndex(branchIdx?: number): ShichenDescriptor;
 export function getCurrentShichenMeridian(date?: Date): ShichenDescriptor;

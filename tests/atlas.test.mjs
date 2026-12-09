@@ -20,6 +20,13 @@ import {
   getAcupoint,
   searchAcupoints,
   getLocatingMethod,
+  meridianNamesJa,
+  regionNamesJa,
+  uiTermsJa,
+  acupointNamesJa,
+  cunReferenceJa,
+  channelLocatingNotesJa,
+  localizeAcupointJa,
 } from '../src/data/index.js';
 import {
   mountAcupointAtlas,
@@ -336,6 +343,66 @@ test('3D tactile therapy controller manages needle Deqi, moxa warming, and acupr
   therapy.update(1200, dummyMarker, []);
   therapy.dispose();
   dummyTex.dispose();
+});
+
+test('Japanese (ja) localization dictionary covers every meridian, region, and acupoint code', () => {
+  // Meridian names: all 14 channels + extra-point pseudo-channel, mapped to standard Japanese forms
+  assert.equal(Object.keys(meridianNamesJa).length, 15);
+  for (const ch of channels) {
+    assert.ok(meridianNamesJa[ch.name], `Missing Japanese meridian name for ${ch.name}`);
+  }
+  assert.equal(meridianNamesJa['手阳明大肠经'], '手陽明大腸経');
+  assert.equal(meridianNamesJa['足少阴肾经'], '足少陰腎経');
+  assert.equal(meridianNamesJa['经外奇穴'], '経外奇穴');
+
+  // Region labels
+  for (const region of new Set(acupoints.map((p) => p.region))) {
+    assert.ok(regionNamesJa[region], `Missing Japanese region name for ${region}`);
+  }
+  assert.equal(regionNamesJa['未建模'], '未モデル化');
+
+  // Every acupoint code in the dataset has a standard Japanese name
+  assert.equal(Object.keys(acupointNamesJa).length, acupoints.length);
+  for (const pt of acupoints) {
+    assert.ok(acupointNamesJa[pt.code], `Missing Japanese name for ${pt.code}`);
+    assert.ok(acupointNamesJa[pt.code].length > 0, `Empty Japanese name for ${pt.code}`);
+  }
+  // Standard Japanese kanji spot checks (international codes unchanged)
+  assert.equal(acupointNamesJa.LI4, '合谷');
+  assert.equal(acupointNamesJa.ST36, '足三里');
+  assert.equal(acupointNamesJa.GB20, '風池');
+  assert.equal(acupointNamesJa.GB39, '懸鐘');
+  assert.equal(acupointNamesJa.SI19, '聴宮');
+  assert.equal(acupointNamesJa.LU7, '列欠');
+  assert.equal(acupointNamesJa.BL2, '攅竹');
+  assert.equal(acupointNamesJa['EX-HN5'], '太陽');
+
+  // 同身寸 reference table stays parallel to the source
+  assert.equal(cunReferenceJa.length, cunReference.length);
+  for (let i = 0; i < cunReferenceJa.length; i++) {
+    assert.ok(cunReferenceJa[i].label && cunReferenceJa[i].value && cunReferenceJa[i].note, `cunReferenceJa row ${i} incomplete`);
+    assert.equal(cunReferenceJa[i].value, cunReference[i].value, `cunReferenceJa row ${i} value must match source`);
+  }
+
+  // Channel locating notes cover the same keys as the source
+  for (const key of Object.keys(channelLocatingNotes)) {
+    assert.ok(channelLocatingNotesJa[key], `Missing Japanese locating note for ${key}`);
+  }
+  assert.ok(channelLocatingNotesJa['经外奇穴'].length > 0);
+
+  // localizeAcupointJa returns a shallow copy with Japanese fields, never mutates the source
+  const li4 = getAcupoint('LI4');
+  const li4Ja = localizeAcupointJa(li4);
+  assert.notEqual(li4Ja, li4);
+  assert.equal(li4Ja.nameJa, '合谷');
+  assert.equal(li4Ja.meridianJa, '手陽明大腸経');
+  assert.equal(li4Ja.code, 'LI4');
+  assert.equal(li4.name, '合谷');
+  assert.equal(localizeAcupointJa(null), null);
+
+  // UI vocabulary covers the core site terms
+  assert.ok(Object.keys(uiTermsJa).length >= 20);
+  assert.equal(uiTermsJa['十四经脉'], '十四経絡');
 });
 
 test('index.html exposes compact tactile & shichen controls without legacy prose walls', () => {

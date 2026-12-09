@@ -5,9 +5,34 @@
 import { channels, catalog } from './catalog.js';
 import { initialPoints, extraPoints } from './points.js';
 import { locatingMethods, cunReference, channelLocatingNotes } from './locating.js';
+import {
+  meridianNamesJa,
+  regionNamesJa,
+  uiTermsJa,
+  acupointNamesJa,
+  cunReferenceJa,
+  channelLocatingNotesJa,
+  localizeAcupointJa,
+} from './i18n.ja.js';
 import { associations } from '../scene/effects.js';
 
-export { channels, catalog, initialPoints, extraPoints, locatingMethods, cunReference, channelLocatingNotes, associations };
+export {
+  channels,
+  catalog,
+  initialPoints,
+  extraPoints,
+  locatingMethods,
+  cunReference,
+  channelLocatingNotes,
+  associations,
+  meridianNamesJa,
+  regionNamesJa,
+  uiTermsJa,
+  acupointNamesJa,
+  cunReferenceJa,
+  channelLocatingNotesJa,
+  localizeAcupointJa,
+};
 
 export const channelColors = Object.freeze({
   ...Object.fromEntries(channels.map((c) => [c.name, c.color])),
