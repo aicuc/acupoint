@@ -8,15 +8,15 @@ import { locatingMethods } from '../data/locating.js';
  * Coordinates with `bilateral: true` have their X component mirrored by `side`.
  */
 export const ANATOMICAL_LANDMARKS = {
-  qigu: { label: '歧骨(胸剑结合)', pos: [0, 6.036, 0.518], bilateral: false },
-  pubis: { label: '耻骨联合上缘', pos: [0, 4.442, 0.552], bilateral: false },
-  earTipL: { label: '左耳尖', pos: [-0.404, 7.447, -0.02], bilateral: false },
-  earTipR: { label: '右耳尖', pos: [0.404, 7.447, -0.02], bilateral: false },
-  acromion: { label: '肩峰外端', pos: [1.001, 6.415, -0.033], bilateral: true },
-  fibulaHead: { label: '腓骨小头', pos: [0.673, 2.891, -0.023], bilateral: true },
-  nipple: { label: '乳头中点', pos: [0.389, 6.245, 0.457], bilateral: true },
-  nippleL: { label: '左乳头', pos: [-0.389, 6.245, 0.457], bilateral: false },
-  nippleR: { label: '右乳头', pos: [0.389, 6.245, 0.457], bilateral: false },
+  qigu: { label: '歧骨(胸剑结合)', pos: [0, 6.036, 0.44], bilateral: false },
+  pubis: { label: '耻骨联合上缘', pos: [0, 4.46, 0.47], bilateral: false },
+  earTipL: { label: '左耳尖', pos: [-0.376, 7.46, -0.02], bilateral: false },
+  earTipR: { label: '右耳尖', pos: [0.376, 7.46, -0.02], bilateral: false },
+  acromion: { label: '肩峰外端', pos: [0.955, 6.41, -0.03], bilateral: true },
+  fibulaHead: { label: '腓骨小头', pos: [0.60, 2.89, -0.02], bilateral: true },
+  nipple: { label: '乳头中点', pos: [0.255, 6.14, 0.48], bilateral: true },
+  nippleL: { label: '左乳头', pos: [-0.255, 6.14, 0.48], bilateral: false },
+  nippleR: { label: '右乳头', pos: [0.255, 6.14, 0.48], bilateral: false },
   medialMalleolus: { label: '内踝尖', pos: [0.335, 0.754, 0.06], bilateral: true },
   lateralMalleolus: { label: '外踝尖', pos: [0.621, 0.707, 0.094], bilateral: true },
   thumbWeb: { label: '虎口指蹼缘', pos: [1.649, 4.198, 0.142], bilateral: true },
@@ -29,11 +29,11 @@ export const ANATOMICAL_LANDMARKS = {
   achillesAnkle: { label: '跟腱后缘', pos: [0.46, 0.74, -0.22], bilateral: true },
   midForearm: { label: '腕肘折半(6寸)', pos: [1.43, 5.03, 0.16], bilateral: true },
   thighLateralTop: { label: '直立垂臂(上段)', pos: [0.76, 4.45, 0.01], bilateral: true },
-  noseBottom: { label: '鼻柱底端', pos: [0, 7.29, 0.39], bilateral: false },
-  upperLip: { label: '上唇上缘', pos: [0, 7.16, 0.38], bilateral: false },
-  eyebrowOut: { label: '眉梢', pos: [0.28, 7.53, 0.19], bilateral: true },
-  pupilMid: { label: '瞳孔垂线', pos: [0.16, 7.46, 0.34], bilateral: true },
-  mouthCorner: { label: '口角旁', pos: [0.11, 7.20, 0.35], bilateral: true }
+  noseBottom: { label: '鼻柱底端', pos: [0, 7.27, 0.46], bilateral: false },
+  upperLip: { label: '上唇上缘', pos: [0, 7.18, 0.47], bilateral: false },
+  eyebrowOut: { label: '眉梢', pos: [0.238, 7.53, 0.26], bilateral: true },
+  pupilMid: { label: '瞳孔垂线', pos: [0.138, 7.46, 0.40], bilateral: true },
+  mouthCorner: { label: '口角旁', pos: [0.098, 7.15, 0.43], bilateral: true }
 };
 
 /**
@@ -844,7 +844,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     const useSide = (anchor.bilateral ?? spec.bilateral) ? side : 1;
     const rawVec = new T.Vector3(raw[0] * useSide, raw[1], raw[2]);
     const surf = nearestSurface(humanMesh, rawVec);
-    return surf.point.clone().addScaledVector(surf.normal, 0.032);
+    return surf.point.clone().addScaledVector(surf.normal, 0.014);
   }
 
   function buildSurfaceSegment(aPos, bPos) {
@@ -856,7 +856,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
       if (directDist > 0.14) {
         const hit = nearestSurface(humanMesh, p);
         if (hit.point.distanceTo(p) < 0.35) {
-          pts.push(hit.point.clone().addScaledVector(hit.normal, 0.038));
+          pts.push(hit.point.clone().addScaledVector(hit.normal, 0.016));
           continue;
         }
       }
@@ -891,12 +891,12 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
 
     const worldNodes = rawNodes.map(([x, y, z]) => {
       const hit = nearestSurface(humanMesh, new T.Vector3(x, y, z));
-      return hit.point.clone().addScaledVector(hit.normal, 0.024);
+      return hit.point.clone().addScaledVector(hit.normal, 0.012);
     });
 
     const axisCurve = new T.CatmullRomCurve3(worldNodes);
     const axisTube = new T.Mesh(
-      new T.TubeGeometry(axisCurve, 32, 0.0048, 6, false),
+      new T.TubeGeometry(axisCurve, 32, 0.0035, 6, false),
       new T.MeshBasicMaterial({
         color: 0x8ae8ff,
         transparent: true,
@@ -909,7 +909,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
 
     for (const nodePos of worldNodes) {
       const bead = new T.Mesh(
-        new T.SphereGeometry(0.013, 8, 6),
+        new T.SphereGeometry(0.0085, 8, 6),
         new T.MeshBasicMaterial({
           color: 0xaef2ff,
           transparent: true,
@@ -936,7 +936,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
   }
 
   function addLandmarkDiamond(pos, label, isMidTick = false, code = null) {
-    const size = isMidTick ? 0.022 : 0.036;
+    const size = isMidTick ? 0.010 : 0.018;
     const mesh = new T.Mesh(
       isMidTick ? new T.SphereGeometry(size, 10, 8) : new T.OctahedronGeometry(size, 0),
       new T.MeshBasicMaterial({
@@ -955,13 +955,13 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
           map: dotTex,
           color: cyanColor,
           transparent: true,
-          opacity: 0.72,
+          opacity: 0.52,
           depthWrite: false,
           depthTest: false,
           blending: T.AdditiveBlending
         })
       );
-      halo.scale.set(0.22, 0.22, 1);
+      halo.scale.set(0.08, 0.08, 1);
       mesh.add(halo);
     }
 
@@ -972,18 +972,18 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
 
   function addSweepPath(curve, offsetPhase = 0) {
     const outerTube = new T.Mesh(
-      new T.TubeGeometry(curve, 36, 0.022, 8, false),
+      new T.TubeGeometry(curve, 36, 0.009, 8, false),
       new T.MeshBasicMaterial({
         color: goldColor,
         transparent: true,
-        opacity: 0.2,
+        opacity: 0.16,
         depthWrite: false,
         depthTest: false,
         blending: T.AdditiveBlending
       })
     );
     const innerTube = new T.Mesh(
-      new T.TubeGeometry(curve, 36, 0.0095, 8, false),
+      new T.TubeGeometry(curve, 36, 0.0042, 8, false),
       new T.MeshBasicMaterial({
         color: 0xffe49c,
         transparent: true,
@@ -998,13 +998,13 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
         map: dotTex,
         color: 0xfff8dc,
         transparent: true,
-        opacity: 0.98,
+        opacity: 0.94,
         depthWrite: false,
         depthTest: false,
         blending: T.AdditiveBlending
       })
     );
-    orb.scale.set(0.2, 0.2, 1);
+    orb.scale.set(0.085, 0.085, 1);
     group.add(orb);
     activePaths.push({ curve, orb, offsetPhase });
   }
@@ -1076,7 +1076,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
    */
   function showQuizFeedback(clickPos, targetPos, isHit) {
     const clickRing = new T.Mesh(
-      new T.RingGeometry(0.045, 0.066, 32),
+      new T.RingGeometry(0.022, 0.026, 36),
       new T.MeshBasicMaterial({
         color: isHit ? 0x6ef2de : 0xff7b72,
         side: T.DoubleSide,
@@ -1086,14 +1086,14 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
       })
     );
     const hitSurf = nearestSurface(humanMesh, clickPos);
-    clickRing.position.copy(hitSurf.point).addScaledVector(hitSurf.normal, 0.036);
+    clickRing.position.copy(hitSurf.point).addScaledVector(hitSurf.normal, 0.015);
     clickRing.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), hitSurf.normal);
     group.add(clickRing);
 
     if (clickPos.distanceTo(targetPos) > 0.08) {
       const errCurve = buildSurfaceSegment(clickRing.position, targetPos);
       const errTube = new T.Mesh(
-        new T.TubeGeometry(errCurve, 28, 0.008, 6, false),
+        new T.TubeGeometry(errCurve, 28, 0.0045, 6, false),
         new T.MeshBasicMaterial({
           color: isHit ? 0x6ef2de : 0xff8f70,
           transparent: true,
@@ -1115,7 +1115,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
         ? 2 * progress * progress
         : 1 - Math.pow(-2 * progress + 2, 2) / 2;
       p.orb.position.copy(p.curve.getPoint(eased));
-      const pulse = 0.18 + 0.05 * Math.sin(time * 0.008);
+      const pulse = 0.082 + 0.02 * Math.sin(time * 0.008);
       p.orb.scale.set(pulse, pulse, 1);
     }
   }

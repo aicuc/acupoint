@@ -351,7 +351,7 @@ export function mountAcupointAtlas(container, options = {}) {
             blending: T.AdditiveBlending,
           })
         );
-        sp.scale.set(k === 0 ? 0.088 : 0.065, k === 0 ? 0.088 : 0.065, 1);
+        sp.scale.set(k === 0 ? 0.048 : 0.034, k === 0 ? 0.048 : 0.034, 1);
         scene.add(sp);
         activeQiParticles.push({ sprite: sp, seg, offset: (idx * 0.19 + k * 0.5) % 1 });
       }
@@ -406,8 +406,8 @@ export function mountAcupointAtlas(container, options = {}) {
     if (v === 'side') cam.set(state.side * d, 4.28, 0);
     else if (v === 'back') cam.set(0, 4.28, -d);
     else if (v === 'head') {
-      target.set(0, 7.34, 0);
-      cam.set(0, 7.38, 3.0);
+      target.set(0, 7.38, 0.08);
+      cam.set(0, 7.42, 2.88);
     } else if (v === 'hand') {
       target.set(state.side * 1.68, 4.32, 0.05);
       cam.set(state.side * 1.72, 4.38, 2.85);
@@ -425,17 +425,19 @@ export function mountAcupointAtlas(container, options = {}) {
     options.onMaterialChange?.(valid);
     if (!humanMesh) return;
     const [skin, eye] = humanMesh.material;
+    const eyeU = eye.userData?.eyeUniforms;
+    eye.color.setHex(0xffffff);
     if (valid === 'jade') {
       skin.color.setHex(0x143840);
       skin.emissive.setHex(0x05181e);
       skin.emissiveIntensity = 0.55;
-      skin.roughness = 0.44;
+      skin.roughness = 0.42;
       skin.metalness = 0.08;
-      skin.clearcoat = 0.24;
-      skin.clearcoatRoughness = 0.42;
-      skin.sheen = 0.75;
+      skin.clearcoat = 0.28;
+      skin.clearcoatRoughness = 0.38;
+      skin.sheen = 0.78;
       skin.sheenColor = new T.Color(0x6ef2de);
-      skin.sheenRoughness = 0.45;
+      skin.sheenRoughness = 0.42;
       skin.transparent = true;
       skin.opacity = 0.95;
       skinUniforms.uRimColor.value.setHex(0x6ef2de);
@@ -443,9 +445,21 @@ export function mountAcupointAtlas(container, options = {}) {
       skinUniforms.uRimStrength.value = 0.85;
       skinUniforms.uPatinaStrength.value = 0.0;
       skinUniforms.uScanStrength.value = 0.34;
-      skinUniforms.uContourStrength.value = 0.09;
+      skinUniforms.uContourStrength.value = 0.08;
       skinUniforms.uXrayFade.value = 0.0;
-      eye.color.setHex(0x88e8dc);
+      eye.roughness = 0.12;
+      eye.metalness = 0.04;
+      eye.transparent = false;
+      eye.opacity = 1.0;
+      if (eyeU) {
+        eyeU.uScleraColor.value.setHex(0xbdece4);
+        eyeU.uIrisColor.value.setHex(0x103b3e);
+        eyeU.uIrisAccent.value.setHex(0x3fb5a8);
+        eyeU.uLimbalColor.value.setHex(0x05191c);
+        eyeU.uPupilColor.value.setHex(0x02080a);
+        eyeU.uCatchlightColor.value.setHex(0xeafffb);
+        eyeU.uEyeGlow.value = 0.24;
+      }
       if (wireMesh) {
         wireMesh.material.color.setHex(0x6ef2de);
         wireMesh.material.opacity = 0.032;
@@ -471,7 +485,19 @@ export function mountAcupointAtlas(container, options = {}) {
       skinUniforms.uScanStrength.value = 0.08;
       skinUniforms.uContourStrength.value = 0.02;
       skinUniforms.uXrayFade.value = 0.0;
-      eye.color.setHex(0xd6b078);
+      eye.roughness = 0.18;
+      eye.metalness = 0.45;
+      eye.transparent = false;
+      eye.opacity = 1.0;
+      if (eyeU) {
+        eyeU.uScleraColor.value.setHex(0xd4b27c);
+        eyeU.uIrisColor.value.setHex(0x3b2512);
+        eyeU.uIrisAccent.value.setHex(0x8c5e2c);
+        eyeU.uLimbalColor.value.setHex(0x1c1006);
+        eyeU.uPupilColor.value.setHex(0x0a0502);
+        eyeU.uCatchlightColor.value.setHex(0xfff1cf);
+        eyeU.uEyeGlow.value = 0.15;
+      }
       if (wireMesh) {
         wireMesh.material.color.setHex(0xf5cc7e);
         wireMesh.material.opacity = 0.024;
@@ -496,32 +522,56 @@ export function mountAcupointAtlas(container, options = {}) {
       skinUniforms.uScanStrength.value = 0.45;
       skinUniforms.uContourStrength.value = 0.22;
       skinUniforms.uXrayFade.value = 0.92;
-      eye.color.setHex(0x7be0ff);
+      eye.roughness = 0.2;
+      eye.metalness = 0.1;
+      eye.transparent = true;
+      eye.opacity = 0.88;
+      if (eyeU) {
+        eyeU.uScleraColor.value.setHex(0x1d587a);
+        eyeU.uIrisColor.value.setHex(0x0d3654);
+        eyeU.uIrisAccent.value.setHex(0x64dcff);
+        eyeU.uLimbalColor.value.setHex(0x4ac6ff);
+        eyeU.uPupilColor.value.setHex(0x03111c);
+        eyeU.uCatchlightColor.value.setHex(0xe2f9ff);
+        eyeU.uEyeGlow.value = 0.42;
+      }
       if (wireMesh) {
         wireMesh.material.color.setHex(0x64d6ff);
         wireMesh.material.opacity = 0.065;
       }
     } else {
-      skin.color.setHex(0xd8c8b6);
+      skin.color.setHex(0xe2d4c5);
       skin.emissive.setHex(0x1f140d);
-      skin.emissiveIntensity = 0.18;
-      skin.roughness = 0.56;
+      skin.emissiveIntensity = 0.16;
+      skin.roughness = 0.50;
       skin.metalness = 0.02;
-      skin.clearcoat = 0.08;
-      skin.clearcoatRoughness = 0.6;
-      skin.sheen = 0.45;
-      skin.sheenColor = new T.Color(0xffe6d4);
-      skin.sheenRoughness = 0.65;
+      skin.clearcoat = 0.14;
+      skin.clearcoatRoughness = 0.52;
+      skin.sheen = 0.48;
+      skin.sheenColor = new T.Color(0xffe9d6);
+      skin.sheenRoughness = 0.58;
       skin.transparent = false;
       skin.opacity = 1.0;
-      skinUniforms.uRimColor.value.setHex(0x88b4c4);
+      skinUniforms.uRimColor.value.setHex(0x98c0cc);
       skinUniforms.uRimPower.value = 3.0;
-      skinUniforms.uRimStrength.value = 0.32;
+      skinUniforms.uRimStrength.value = 0.30;
       skinUniforms.uPatinaStrength.value = 0.0;
-      skinUniforms.uScanStrength.value = 0.05;
-      skinUniforms.uContourStrength.value = 0.015;
+      skinUniforms.uScanStrength.value = 0.04;
+      skinUniforms.uContourStrength.value = 0.012;
       skinUniforms.uXrayFade.value = 0.0;
-      eye.color.setHex(0xf2e9de);
+      eye.roughness = 0.10;
+      eye.metalness = 0.02;
+      eye.transparent = false;
+      eye.opacity = 1.0;
+      if (eyeU) {
+        eyeU.uScleraColor.value.setHex(0xf4eee6);
+        eyeU.uIrisColor.value.setHex(0x3b281d);
+        eyeU.uIrisAccent.value.setHex(0x7c573f);
+        eyeU.uLimbalColor.value.setHex(0x19100b);
+        eyeU.uPupilColor.value.setHex(0x080504);
+        eyeU.uCatchlightColor.value.setHex(0xffffff);
+        eyeU.uEyeGlow.value = 0.10;
+      }
       if (wireMesh) {
         wireMesh.material.color.setHex(0xffffff);
         wireMesh.material.opacity = 0.014;
@@ -554,7 +604,7 @@ export function mountAcupointAtlas(container, options = {}) {
       const mark = markers.find((m) => m.p.code === code && (m.side === state.side || !m.p.bilateral));
       if (!mark) continue;
       const ring = new T.Mesh(
-        new T.RingGeometry(0.088, 0.108, 36),
+        new T.RingGeometry(0.028, 0.032, 44),
         new T.MeshBasicMaterial({
           color: 0xf5cc7e,
           side: T.DoubleSide,
@@ -724,7 +774,7 @@ export function mountAcupointAtlas(container, options = {}) {
     ray.setFromCamera(pointer, camera);
     const tip = overlays.hoverTipEl;
     if (isQuizPending()) {
-      const bodyHit = ray.intersectObjects([...markers.filter((m) => m.mesh.visible).map((m) => m.mesh), ...body])[0];
+      const bodyHit = ray.intersectObjects([...markers.filter((m) => m.mesh.visible).map((m) => m.hitMesh), ...body])[0];
       hoveredId = null;
       renderer.domElement.style.cursor = bodyHit ? 'crosshair' : '';
       if (tip) {
@@ -739,7 +789,7 @@ export function mountAcupointAtlas(container, options = {}) {
       }
       return;
     }
-    const hits = ray.intersectObjects(markers.filter((m) => m.mesh.visible).map((m) => m.mesh));
+    const hits = ray.intersectObjects(markers.filter((m) => m.mesh.visible).map((m) => m.hitMesh));
     if (hits.length > 0 && hits[0].object.userData.id !== undefined) {
       const id = hits[0].object.userData.id;
       hoveredId = id;
@@ -768,7 +818,7 @@ export function mountAcupointAtlas(container, options = {}) {
     const r = renderer.domElement.getBoundingClientRect();
     pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pointer, camera);
-    const hit = ray.intersectObjects([...markers.filter((m) => m.mesh.visible).map((m) => m.mesh), ...body])[0];
+    const hit = ray.intersectObjects([...markers.filter((m) => m.mesh.visible).map((m) => m.hitMesh), ...body])[0];
     if (!hit) return;
 
     if (isQuizPending()) {
@@ -962,23 +1012,23 @@ export function mountAcupointAtlas(container, options = {}) {
 
     reticleGroup = new T.Group();
     innerReticle = new T.Mesh(
-      new T.RingGeometry(0.068, 0.088, 48),
+      new T.RingGeometry(0.024, 0.0275, 48),
       new T.MeshBasicMaterial({
         color: 0xf5cc7e,
         side: T.DoubleSide,
         transparent: true,
-        opacity: 0.94,
+        opacity: 0.92,
         depthTest: false,
         blending: T.AdditiveBlending,
       })
     );
     outerReticle = new T.Mesh(
-      new T.RingGeometry(0.118, 0.134, 48),
+      new T.RingGeometry(0.040, 0.0428, 48),
       new T.MeshBasicMaterial({
         color: 0x6ef2de,
         side: T.DoubleSide,
         transparent: true,
-        opacity: 0.68,
+        opacity: 0.62,
         depthTest: false,
         blending: T.AdditiveBlending,
       })
@@ -986,30 +1036,30 @@ export function mountAcupointAtlas(container, options = {}) {
 
     needleGroup = new T.Group();
     const shaft = new T.Mesh(
-      new T.CylinderGeometry(0.0022, 0.009, 0.38, 10),
+      new T.CylinderGeometry(0.0014, 0.0052, 0.28, 10),
       new T.MeshBasicMaterial({
         color: 0xffe6a3,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.88,
         blending: T.AdditiveBlending,
       })
     );
     shaft.rotation.x = Math.PI / 2;
-    shaft.position.z = 0.19;
-    const handle = new T.Mesh(new T.SphereGeometry(0.017, 12, 10), new T.MeshBasicMaterial({ color: 0xfff5d6 }));
-    handle.position.z = 0.39;
+    shaft.position.z = 0.14;
+    const handle = new T.Mesh(new T.SphereGeometry(0.011, 12, 10), new T.MeshBasicMaterial({ color: 0xfff5d6 }));
+    handle.position.z = 0.29;
     const tipGlow = new T.Sprite(
       new T.SpriteMaterial({
         map: dotTex,
         color: 0xf5cc7e,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.78,
         depthWrite: false,
         blending: T.AdditiveBlending,
       })
     );
-    tipGlow.scale.set(0.16, 0.16, 1);
-    tipGlow.position.z = 0.39;
+    tipGlow.scale.set(0.082, 0.082, 1);
+    tipGlow.position.z = 0.29;
     needleGroup.add(shaft, handle, tipGlow);
     reticleGroup.add(innerReticle, outerReticle, needleGroup);
     reticleGroup.renderOrder = 12;
@@ -1021,6 +1071,8 @@ export function mountAcupointAtlas(container, options = {}) {
 
     scene.updateMatrixWorld(true);
     const surfaceRay = new T.Raycaster();
+    const markerHitGeo = new T.SphereGeometry(0.032, 8, 6);
+    const markerHitMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
 
     for (const p of modeledAcupoints) {
       for (const side of p.bilateral ? [-1, 1] : [1]) {
@@ -1043,34 +1095,39 @@ export function mountAcupointAtlas(container, options = {}) {
 
         if (hit) {
           normal.copy(hit.face.normal).transformDirection(hit.object.matrixWorld);
-          pos.copy(hit.point).addScaledVector(normal, 0.03);
+          pos.copy(hit.point).addScaledVector(normal, 0.011);
         } else {
           const closest = nearestSurface(humanMesh, pos);
           normal.copy(closest.normal);
-          pos.copy(closest.point).addScaledVector(normal, 0.03);
+          pos.copy(closest.point).addScaledVector(normal, 0.011);
         }
 
         const baseColor = p.important ? '#f5cc7e' : channelColors[p.meridian];
-        const radius = p.important ? 0.042 : 0.025;
+        const radius = p.important ? 0.0135 : 0.009;
         const m = new T.Mesh(
-          new T.SphereGeometry(radius, 16, 12),
+          new T.SphereGeometry(radius, 14, 10),
           new T.MeshBasicMaterial({ color: baseColor, transparent: true, opacity: 0.95 })
         );
         m.position.copy(pos);
         m.userData.id = p.id;
         scene.add(m);
 
+        const hitMesh = new T.Mesh(markerHitGeo, markerHitMat);
+        hitMesh.position.copy(pos);
+        hitMesh.userData.id = p.id;
+        scene.add(hitMesh);
+
         const glow = new T.Sprite(
           new T.SpriteMaterial({
             map: dotTex,
             color: baseColor,
             transparent: true,
-            opacity: p.important ? 0.78 : 0.5,
+            opacity: p.important ? 0.45 : 0.28,
             depthWrite: false,
             blending: T.AdditiveBlending,
           })
         );
-        const gs = p.important ? 0.23 : 0.13;
+        const gs = p.important ? 0.052 : 0.032;
         glow.scale.set(gs, gs, 1);
         m.add(glow);
 
@@ -1084,7 +1141,7 @@ export function mountAcupointAtlas(container, options = {}) {
           overlays.labelsEl.appendChild(label);
         }
 
-        markers.push({ mesh: m, glow, label, p, side, normal });
+        markers.push({ mesh: m, hitMesh, glow, label, p, side, normal });
       }
     }
 
@@ -1106,7 +1163,7 @@ export function mountAcupointAtlas(container, options = {}) {
           for (let s = 1; s < steps; s++) {
             const lerped = a.mesh.position.clone().lerp(b.mesh.position, s / steps);
             const surf = nearestSurface(humanMesh, lerped);
-            ctrlPts.push(surf.point.addScaledVector(surf.normal, 0.031));
+            ctrlPts.push(surf.point.addScaledVector(surf.normal, 0.012));
           }
           ctrlPts.push(b.mesh.position.clone());
 
@@ -1114,7 +1171,7 @@ export function mountAcupointAtlas(container, options = {}) {
           const baseMeridianCol = new T.Color(channelColors[meridian]);
           const hiMeridianCol = baseMeridianCol.clone().lerp(new T.Color(0xffffff), 0.36);
           const tube = new T.Mesh(
-            new T.TubeGeometry(curve, 18, 0.0095, 6, false),
+            new T.TubeGeometry(curve, 18, 0.0052, 6, false),
             new T.MeshBasicMaterial({ color: baseMeridianCol, transparent: true, opacity: 0.45 })
           );
           scene.add(tube);
@@ -1213,11 +1270,13 @@ export function mountAcupointAtlas(container, options = {}) {
 
       const quizHide = isQuizPending();
       for (const m of markers) {
-        m.mesh.visible = isVisiblePoint(m.p);
+        const vis = isVisiblePoint(m.p);
+        m.mesh.visible = vis;
+        m.hitMesh.visible = vis;
         if (quizHide) {
-          m.mesh.scale.setScalar(m.p.important ? 0.62 : 1.0);
+          m.mesh.scale.setScalar(m.p.important ? 0.72 : 1.0);
           m.mesh.material.color.set('#6dd8ce');
-          m.mesh.material.opacity = 0.55;
+          m.mesh.material.opacity = 0.5;
           m.glow.visible = false;
           continue;
         }
@@ -1229,11 +1288,11 @@ export function mountAcupointAtlas(container, options = {}) {
         if (isSel) selectedMarker = m;
 
         const pulse = isSel
-          ? 1.55 + 0.14 * Math.sin(time * 0.006)
+          ? 1.26 + 0.08 * Math.sin(time * 0.006)
           : isCombo
-            ? 1.42 + 0.12 * Math.sin(time * 0.005)
+            ? 1.20 + 0.06 * Math.sin(time * 0.005)
             : isHov
-              ? 1.35
+              ? 1.24
               : 1;
         m.mesh.scale.setScalar(pulse);
         m.mesh.material.color.set(
@@ -1427,7 +1486,7 @@ export function mountAcupointAtlas(container, options = {}) {
           const cls = item.isCard ? 'guide' : item.isSel ? 'selected' : item.m.p.important ? 'key' : '';
           svgParts.push(
             `<path class="leader-path ${cls}" d="M${item.ax.toFixed(1)},${item.ay.toFixed(1)} L${elbowX.toFixed(1)},${item.ly.toFixed(1)} L${lx.toFixed(1)},${item.ly.toFixed(1)}"/>` +
-              `<circle class="leader-dot ${cls}" cx="${item.ax.toFixed(1)}" cy="${item.ay.toFixed(1)}" r="${item.isSel ? 3.2 : 1.9}"/>`
+              `<circle class="leader-dot ${cls}" cx="${item.ax.toFixed(1)}" cy="${item.ay.toFixed(1)}" r="${item.isSel ? 2.1 : 1.35}"/>`
           );
         }
 
@@ -1495,7 +1554,7 @@ export function mountAcupointAtlas(container, options = {}) {
               : ef.ax - Math.min(20, Math.max(8, (ef.ax - ef.lx) * 0.35));
           svgParts.push(
             `<path class="leader-path effect" d="M${ef.ax.toFixed(1)},${ef.ay.toFixed(1)} L${elbowX.toFixed(1)},${ef.ly.toFixed(1)} L${ef.lx.toFixed(1)},${ef.ly.toFixed(1)}"/>` +
-              `<circle class="leader-dot effect" cx="${ef.ax.toFixed(1)}" cy="${ef.ay.toFixed(1)}" r="2.8"/>`
+              `<circle class="leader-dot effect" cx="${ef.ax.toFixed(1)}" cy="${ef.ay.toFixed(1)}" r="1.9"/>`
           );
         }
 

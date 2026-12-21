@@ -29,7 +29,7 @@ export function createTactileTherapy(scene, dotTex) {
   needleTool.visible = false;
 
   const entryGuideRing = new T.Mesh(
-    new T.RingGeometry(0.036, 0.052, 40),
+    new T.RingGeometry(0.022, 0.0255, 44),
     new T.MeshBasicMaterial({
       color: 0xf5cc7e,
       side: T.DoubleSide,
@@ -101,7 +101,7 @@ export function createTactileTherapy(scene, dotTex) {
   // Expanding skin Deqi shockwave rings
   const deqiRings = [0, 1, 2].map(() => {
     const r = new T.Mesh(
-      new T.RingGeometry(0.055, 0.078, 48),
+      new T.RingGeometry(0.034, 0.0385, 48),
       new T.MeshBasicMaterial({
         color: 0xf5cc7e,
         side: T.DoubleSide,
@@ -187,7 +187,7 @@ export function createTactileTherapy(scene, dotTex) {
   thermalHaloInner.position.z = 0.008;
 
   const thermalRing1 = new T.Mesh(
-    new T.RingGeometry(0.09, 0.135, 48),
+    new T.RingGeometry(0.052, 0.057, 48),
     new T.MeshBasicMaterial({
       color: 0xff8547,
       side: T.DoubleSide,
@@ -200,7 +200,7 @@ export function createTactileTherapy(scene, dotTex) {
   thermalRing1.position.z = 0.005;
 
   const thermalRing2 = new T.Mesh(
-    new T.RingGeometry(0.16, 0.22, 48),
+    new T.RingGeometry(0.092, 0.0965, 48),
     new T.MeshBasicMaterial({
       color: 0xffb86c,
       side: T.DoubleSide,
@@ -244,7 +244,7 @@ export function createTactileTherapy(scene, dotTex) {
   pressTool.visible = false;
 
   const breathOuterRing = new T.Mesh(
-    new T.RingGeometry(0.14, 0.175, 64),
+    new T.RingGeometry(0.086, 0.0915, 64),
     new T.MeshBasicMaterial({
       color: 0x6ef2de,
       side: T.DoubleSide,
@@ -257,7 +257,7 @@ export function createTactileTherapy(scene, dotTex) {
   breathOuterRing.position.z = 0.008;
 
   const breathInnerRing = new T.Mesh(
-    new T.RingGeometry(0.055, 0.088, 56),
+    new T.RingGeometry(0.034, 0.0385, 56),
     new T.MeshBasicMaterial({
       color: 0xf5cc7e,
       side: T.DoubleSide,
@@ -273,7 +273,7 @@ export function createTactileTherapy(scene, dotTex) {
   const kneadGroup = new T.Group();
   for (let k = 0; k < 4; k++) {
     const arc = new T.Mesh(
-      new T.RingGeometry(0.102, 0.118, 16, 1, (k * Math.PI) / 2 + 0.15, Math.PI / 3),
+      new T.RingGeometry(0.058, 0.0625, 16, 1, (k * Math.PI) / 2 + 0.15, Math.PI / 3),
       new T.MeshBasicMaterial({
         color: 0xffe6a3,
         side: T.DoubleSide,

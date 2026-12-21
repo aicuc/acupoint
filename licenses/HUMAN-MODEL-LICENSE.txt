@@ -6,5 +6,5 @@ License: CC0 1.0 Universal. The original asset header explicitly dedicates this 
 License text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
 Original copyright holders listed in the asset:
 2020 Data Collection AB; Joel Palmius; Jonas Hauquier.
-Changes: body and eye helper extraction, stance and arm transformations, coordinate quantization, triangulation and browser packaging.
+Changes: body and eye helper extraction, Oriental facial & body proportion sculpting, stance and arm transformations, coordinate quantization, triangulation and browser packaging.
 The atlas code does not include MakeHuman application code. Acupoint placement on this adapted mesh is illustrative and has not been clinically validated.

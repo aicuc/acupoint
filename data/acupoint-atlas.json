@@ -720,9 +720,9 @@
       "important": true,
       "specialTag": null,
       "pos": [
-        0.15,
-        7.3,
-        0.345
+        0.105,
+        7.28,
+        0.38
       ],
       "location": "面部，鼻翼外缘旁的鼻唇沟区域。",
       "symptoms": "鼻塞 流涕 鼻炎 鼻鼽 嗅觉 面痒",
@@ -2786,9 +2786,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.17,
-        7.39,
-        0.3
+        0.138,
+        7.38,
+        0.36
       ],
       "location": "面部，瞳孔下方的眶下区域。",
       "symptoms": "目赤 目翳 眼睑瞤动 近视 面痛",
@@ -2836,9 +2836,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.17,
-        7.2,
-        0.3
+        0.125,
+        7.15,
+        0.38
       ],
       "location": "面部，口角外侧区域。",
       "symptoms": null,
@@ -2886,9 +2886,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.29,
+        0.245,
         7.17,
-        0.14
+        0.16
       ],
       "location": "面颊下部，下颌角前上方区域。",
       "symptoms": "牙痛 颊肿 口眼歪斜 咬肌痉挛",
@@ -2936,9 +2936,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.32,
+        0.295,
         7.36,
-        0.13
+        0.14
       ],
       "location": "面部，耳前、颧弓下方区域。",
       "symptoms": "耳鸣 耳聋 聤耳 牙关紧闭 面痛",
@@ -4648,9 +4648,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.36,
+        0.318,
         7.33,
-        0.11
+        0.1
       ],
       "location": "面部，耳屏前方区域。",
       "symptoms": "耳鸣 耳聋 聤耳 齿痛",
@@ -6788,8 +6788,8 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.36,
-        7.43,
+        0.318,
+        7.42,
         0.1
       ],
       "location": "面部，耳屏上方的耳前区域。",
@@ -6838,9 +6838,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.28,
+        0.238,
         7.53,
-        0.19
+        0.26
       ],
       "location": "面部，眉梢外侧区域。",
       "symptoms": null,
@@ -6880,9 +6880,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.28,
-        7.44,
-        0.2
+        0.225,
+        7.46,
+        0.28
       ],
       "location": "面部，眼外角外侧区域。",
       "symptoms": null,
@@ -6930,9 +6930,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.35,
+        0.312,
         7.26,
-        0.12
+        0.09
       ],
       "location": "面部，耳屏前下方区域。",
       "symptoms": null,
@@ -7030,9 +7030,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.17,
+        0.138,
         7.63,
-        0.26
+        0.36
       ],
       "location": "额部，眉毛中点上方区域。",
       "symptoms": null,
@@ -7254,9 +7254,9 @@
       "important": false,
       "specialTag": null,
       "pos": [
-        0.49,
+        0.475,
         5.24,
-        0.02
+        0.05
       ],
       "location": "侧腹部，与脐同高区域。",
       "symptoms": null,
@@ -7852,9 +7852,9 @@
       "important": false,
       "specialTag": "脾募穴 · 脏会",
       "pos": [
-        0.51,
+        0.455,
         5.52,
-        0.1
+        0.12
       ],
       "location": "侧腹部，第十一肋游离端附近。",
       "symptoms": null,
@@ -8643,8 +8643,8 @@
       "specialTag": null,
       "pos": [
         0,
-        7.1,
-        0.33
+        7.065,
+        0.38
       ],
       "location": "面部，下唇下方的颏唇沟区域。",
       "symptoms": null,
@@ -8700,9 +8700,9 @@
       "important": true,
       "specialTag": "经外奇穴",
       "pos": [
-        0.32,
+        0.285,
         7.49,
-        0.13
+        0.18
       ],
       "location": "头侧部，眉梢与眼外角外侧的颞部区域。",
       "symptoms": "偏头痛 头痛 目赤 眼疲劳 牙痛 三叉神经",

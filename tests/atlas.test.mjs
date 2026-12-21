@@ -156,6 +156,20 @@ test('human base mesh builds cleanly and surface projection returns valid hit', 
   assert.ok(hit && hit.point && hit.normal, 'nearestSurface() must return point and normal');
   assert.equal(Number.isFinite(hit.point.x) && Number.isFinite(hit.point.y) && Number.isFinite(hit.point.z), true);
   assert.ok(Math.abs(hit.normal.length() - 1) < 0.05, 'Surface normal should be normalized');
+
+  // Verify Oriental orthognathic facial profile (nose tip proud of lips & chin) and dark-iris eye uniforms
+  const [, eyeMat] = human.material;
+  assert.ok(eyeMat?.userData?.eyeUniforms?.uIrisColor, 'Eye material should expose procedural Oriental iris uniforms');
+  let noseMaxZ = -Infinity;
+  let chinMaxZ = -Infinity;
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = Math.abs(posAttr.getX(i));
+    const y = posAttr.getY(i);
+    const z = posAttr.getZ(i);
+    if (x < 0.025 && y >= 7.25 && y <= 7.34) noseMaxZ = Math.max(noseMaxZ, z);
+    if (x < 0.025 && y >= 6.95 && y <= 7.06) chinMaxZ = Math.max(chinMaxZ, z);
+  }
+  assert.ok(noseMaxZ > chinMaxZ + 0.04, `Expected Oriental profile nose tip (${noseMaxZ}) proud of chin (${chinMaxZ})`);
 });
 
 test('all 152 3D acupoints provide complete locating methods and Renji tips', () => {
