@@ -844,19 +844,19 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     const useSide = (anchor.bilateral ?? spec.bilateral) ? side : 1;
     const rawVec = new T.Vector3(raw[0] * useSide, raw[1], raw[2]);
     const surf = nearestSurface(humanMesh, rawVec);
-    return surf.point.clone().addScaledVector(surf.normal, 0.014);
+    return surf.point.clone().addScaledVector(surf.normal, 0.015);
   }
 
   function buildSurfaceSegment(aPos, bPos) {
     const pts = [];
-    const segs = 12;
+    const segs = 24;
     const directDist = aPos.distanceTo(bPos);
     for (let i = 0; i <= segs; i++) {
       const p = new T.Vector3().lerpVectors(aPos, bPos, i / segs);
-      if (directDist > 0.14) {
+      if (directDist > 0.1) {
         const hit = nearestSurface(humanMesh, p);
         if (hit.point.distanceTo(p) < 0.35) {
-          pts.push(hit.point.clone().addScaledVector(hit.normal, 0.016));
+          pts.push(hit.point.clone().addScaledVector(hit.normal, 0.017));
           continue;
         }
       }
@@ -891,18 +891,18 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
 
     const worldNodes = rawNodes.map(([x, y, z]) => {
       const hit = nearestSurface(humanMesh, new T.Vector3(x, y, z));
-      return hit.point.clone().addScaledVector(hit.normal, 0.012);
+      return hit.point.clone().addScaledVector(hit.normal, 0.014);
     });
 
     const axisCurve = new T.CatmullRomCurve3(worldNodes);
     const axisTube = new T.Mesh(
-      new T.TubeGeometry(axisCurve, 32, 0.0035, 6, false),
+      new T.TubeGeometry(axisCurve, 40, 0.0035, 6, false),
       new T.MeshBasicMaterial({
         color: 0x8ae8ff,
         transparent: true,
-        opacity: 0.28,
+        opacity: 0.32,
         depthWrite: false,
-        depthTest: false
+        depthTest: true
       })
     );
     group.add(axisTube);
@@ -913,8 +913,9 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
         new T.MeshBasicMaterial({
           color: 0xaef2ff,
           transparent: true,
-          opacity: 0.42,
-          depthTest: false
+          opacity: 0.48,
+          depthWrite: false,
+          depthTest: true
         })
       );
       bead.position.copy(nodePos);
@@ -943,7 +944,8 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
         color: isMidTick ? goldColor : cyanColor,
         transparent: true,
         opacity: isMidTick ? 0.92 : 0.96,
-        depthTest: false
+        depthWrite: false,
+        depthTest: true
       })
     );
     mesh.position.copy(pos);
@@ -957,7 +959,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
           transparent: true,
           opacity: 0.52,
           depthWrite: false,
-          depthTest: false,
+          depthTest: true,
           blending: T.AdditiveBlending
         })
       );
@@ -972,23 +974,24 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
 
   function addSweepPath(curve, offsetPhase = 0) {
     const outerTube = new T.Mesh(
-      new T.TubeGeometry(curve, 36, 0.009, 8, false),
+      new T.TubeGeometry(curve, 44, 0.009, 8, false),
       new T.MeshBasicMaterial({
         color: goldColor,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.18,
         depthWrite: false,
-        depthTest: false,
+        depthTest: true,
         blending: T.AdditiveBlending
       })
     );
     const innerTube = new T.Mesh(
-      new T.TubeGeometry(curve, 36, 0.0042, 8, false),
+      new T.TubeGeometry(curve, 44, 0.0042, 8, false),
       new T.MeshBasicMaterial({
         color: 0xffe49c,
         transparent: true,
-        opacity: 0.92,
-        depthTest: false
+        opacity: 0.94,
+        depthWrite: false,
+        depthTest: true
       })
     );
     group.add(outerTube, innerTube);
@@ -1000,7 +1003,7 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
         transparent: true,
         opacity: 0.94,
         depthWrite: false,
-        depthTest: false,
+        depthTest: true,
         blending: T.AdditiveBlending
       })
     );
@@ -1082,7 +1085,8 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
         side: T.DoubleSide,
         transparent: true,
         opacity: 0.95,
-        depthTest: false
+        depthWrite: false,
+        depthTest: true
       })
     );
     const hitSurf = nearestSurface(humanMesh, clickPos);
@@ -1093,12 +1097,13 @@ export function createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, poin
     if (clickPos.distanceTo(targetPos) > 0.08) {
       const errCurve = buildSurfaceSegment(clickRing.position, targetPos);
       const errTube = new T.Mesh(
-        new T.TubeGeometry(errCurve, 28, 0.0045, 6, false),
+        new T.TubeGeometry(errCurve, 32, 0.0045, 6, false),
         new T.MeshBasicMaterial({
           color: isHit ? 0x6ef2de : 0xff8f70,
           transparent: true,
           opacity: 0.88,
-          depthTest: false
+          depthWrite: false,
+          depthTest: true
         })
       );
       group.add(errTube);

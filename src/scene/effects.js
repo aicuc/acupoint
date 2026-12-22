@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import { nearestSurface } from './human-model.js';
 // Target positions represent symptom regions, not organs or causal pathways.
 export const associations={
  LI4:{kind:'传统主治关联',source:'https://zh.wikipedia.org/wiki/合谷穴',note:'传统资料涉及头面、口齿与胃肠不适。连线仅将这些描述转换为区域示意，不表示作用机制或疗效保证。',targets:[['头面部',[0,7.46,.5]],['口齿区域',[.12,7.19,.5]],['腹部',[0,5.35,.58]]]},
@@ -1286,8 +1287,9 @@ for(const [code,entry] of Object.entries(regionalAssociations)){
  associations[code]={kind:'传统主治区域示意',source:entry.source,targets,note:'传统资料选录关联：'+targets.map(t=>t[0]).join('、')+'。动态线用于展示区域关联，不代表神经、血管或已证实的生理作用路径；完整描述见资料来源。'};
 }
 
-export function createEffects(scene,container){
+export function createEffects(scene,container,humanMesh=null){
  const group=new T.Group();scene.add(group);let paths=[],labels=[],shaders=[],paused=false,enabled=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let elapsed=0,lastTime=null;
+ const zAxis=new T.Vector3(0,0,1),toCam=new T.Vector3(),ray=new T.Raycaster();
  const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;
  const gctx=glowCanvas.getContext('2d');
  if(gctx){
@@ -1318,6 +1320,12 @@ export function createEffects(scene,container){
   clear();const info=associations[point.code];if(!info||!start)return;
   info.targets.forEach(([name,raw],i)=>{
    const end=new T.Vector3(...raw);end.x*=side;
+   const endNormal=new T.Vector3(0,0,end.z<0?-1:1);
+   if(humanMesh){
+    const surf=nearestSurface(humanMesh,end);
+    endNormal.copy(surf.normal);
+    end.copy(surf.point).addScaledVector(endNormal,.014);
+   }
    const middle=start.clone().lerp(end,.5);
    middle.x+=side*(.62+i*.15);
    middle.z=start.z<0&&end.z<0?Math.min(start.z,end.z)-.72-i*.14:Math.max(start.z,end.z)+.72+i*.14;
@@ -1327,33 +1335,37 @@ export function createEffects(scene,container){
     vertexShader:flowVert,
     fragmentShader:flowFrag,
     transparent:true,
-    depthTest:false,
+    depthTest:true,
+    depthWrite:false,
     blending:T.AdditiveBlending
    });
    shaders.push(flowMat);
    const innerTube=new T.Mesh(new T.TubeGeometry(curve,64,.006,8,false),flowMat);
    const outerTube=new T.Mesh(
     new T.TubeGeometry(curve,48,.013,8,false),
-    new T.MeshBasicMaterial({color:0x52ebd6,transparent:true,opacity:.13,depthTest:false,blending:T.AdditiveBlending})
+    new T.MeshBasicMaterial({color:0x52ebd6,transparent:true,opacity:.13,depthTest:true,depthWrite:false,blending:T.AdditiveBlending})
    );
    innerTube.renderOrder=9;outerTube.renderOrder=8;
    group.add(innerTube,outerTube);
    const beads=[];
    for(let j=0;j<6;j++){
-    const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:j===0?0xfff6d6:j<3?0x88ffea:0x4cdbc4,transparent:true,opacity:Math.max(.16,.88-j*.13),depthTest:false,blending:T.AdditiveBlending}));
+    const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:j===0?0xfff6d6:j<3?0x88ffea:0x4cdbc4,transparent:true,opacity:Math.max(.16,.88-j*.13),depthTest:true,depthWrite:false,blending:T.AdditiveBlending}));
     const s=(j===0?.068:.048)*(1-j*.09);
     sp.scale.set(s,s,1);sp.renderOrder=11;group.add(sp);beads.push(sp);
    }
-   const haloGroup=new T.Group();haloGroup.position.copy(end);haloGroup.renderOrder=10;
-   const innerRing=new T.Mesh(new T.RingGeometry(.030,.034,48),new T.MeshBasicMaterial({color:0x6ef2de,side:T.DoubleSide,transparent:true,opacity:.72,depthTest:false,blending:T.AdditiveBlending}));
-   const outerRing=new T.Mesh(new T.RingGeometry(.048,.051,48),new T.MeshBasicMaterial({color:0xf5cc7e,side:T.DoubleSide,transparent:true,opacity:.38,depthTest:false,blending:T.AdditiveBlending}));
-   const coreGlow=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0x6ef2de,transparent:true,opacity:.24,depthTest:false,blending:T.AdditiveBlending}));
+   const haloGroup=new T.Group();
+   haloGroup.position.copy(end);
+   haloGroup.quaternion.setFromUnitVectors(zAxis,endNormal);
+   haloGroup.renderOrder=10;
+   const innerRing=new T.Mesh(new T.RingGeometry(.030,.034,48),new T.MeshBasicMaterial({color:0x6ef2de,side:T.DoubleSide,transparent:true,opacity:.72,depthTest:true,depthWrite:false,blending:T.AdditiveBlending}));
+   const outerRing=new T.Mesh(new T.RingGeometry(.048,.051,48),new T.MeshBasicMaterial({color:0xf5cc7e,side:T.DoubleSide,transparent:true,opacity:.38,depthTest:true,depthWrite:false,blending:T.AdditiveBlending}));
+   const coreGlow=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0x6ef2de,transparent:true,opacity:.24,depthTest:true,depthWrite:false,blending:T.AdditiveBlending}));
    coreGlow.scale.set(.09,.09,1);
    haloGroup.add(innerRing,outerRing,coreGlow);group.add(haloGroup);
    const label=document.createElement('span');label.className='effect-label';
    label.innerHTML=`<i class="effect-dot"></i><span>${name}</span>`;
    container.appendChild(label);labels.push(label);
-   paths.push({curve,start,end,beads,halo:haloGroup,innerRing,outerRing,label,index:i});
+   paths.push({curve,start,end,endNormal,beads,halo:haloGroup,innerRing,outerRing,label,index:i});
   });
   group.visible=enabled;
  }
@@ -1368,12 +1380,21 @@ export function createEffects(scene,container){
   for(const p of paths){
    const phase=(elapsed/2300+p.index*.21)%1;
    p.beads.forEach((b,j)=>b.position.copy(p.curve.getPoint((phase-j*.028+1)%1)));
-   p.halo.quaternion.copy(camera.quaternion);
-   const pulse=paused||reduced?1:1+.16*Math.sin(elapsed/320+p.index);
+   toCam.copy(camera.position).sub(p.end);
+   let targetVis=toCam.dot(p.endNormal)>-.06;
+   if(targetVis&&humanMesh){
+    const dist=toCam.length();
+    ray.set(camera.position,toCam.clone().negate().normalize());
+    const hit=ray.intersectObject(humanMesh,false)[0];
+    if(hit&&hit.distance<dist-.06)targetVis=false;
+   }
+   p.halo.visible=targetVis;
+   if(!targetVis){p.label.hidden=true;continue;}
+   const pulse=paused||reduced?1:1+.12*Math.sin(elapsed/320+p.index);
    p.innerRing.scale.setScalar(pulse);
-   const wave=paused||reduced?1:1+.32*((elapsed/1400+p.index*.3)%1);
+   const wave=paused||reduced?1:1+.28*((elapsed/1400+p.index*.3)%1);
    p.outerRing.scale.setScalar(wave);
-   p.outerRing.material.opacity=paused||reduced?.4:.55*(1-((elapsed/1400+p.index*.3)%1));
+   p.outerRing.material.opacity=paused||reduced?.36:.48*(1-((elapsed/1400+p.index*.3)%1));
    const s=p.end.clone().project(camera),ax=(s.x*.5+.5)*w,ay=(-s.y*.5+.5)*h;
    if(s.z<-1||s.z>1||ax<10||ax>w-10||ay<60||ay>h-55){p.label.hidden=true;continue;}
    items.push({p,ax,ay});

@@ -35,7 +35,8 @@ export function createTactileTherapy(scene, dotTex) {
       side: T.DoubleSide,
       transparent: true,
       opacity: 0.85,
-      depthTest: false,
+      depthTest: true,
+      depthWrite: false,
       blending: T.AdditiveBlending,
     })
   );
@@ -107,7 +108,8 @@ export function createTactileTherapy(scene, dotTex) {
         side: T.DoubleSide,
         transparent: true,
         opacity: 0,
-        depthTest: false,
+        depthTest: true,
+        depthWrite: false,
         blending: T.AdditiveBlending,
       })
     );
@@ -179,7 +181,7 @@ export function createTactileTherapy(scene, dotTex) {
       color: 0xff6a2b,
       transparent: true,
       opacity: 0.65,
-      depthTest: false,
+      depthTest: true,
       depthWrite: false,
       blending: T.AdditiveBlending,
     })
@@ -193,7 +195,8 @@ export function createTactileTherapy(scene, dotTex) {
       side: T.DoubleSide,
       transparent: true,
       opacity: 0.55,
-      depthTest: false,
+      depthTest: true,
+      depthWrite: false,
       blending: T.AdditiveBlending,
     })
   );
@@ -206,7 +209,8 @@ export function createTactileTherapy(scene, dotTex) {
       side: T.DoubleSide,
       transparent: true,
       opacity: 0.35,
-      depthTest: false,
+      depthTest: true,
+      depthWrite: false,
       blending: T.AdditiveBlending,
     })
   );
@@ -250,7 +254,8 @@ export function createTactileTherapy(scene, dotTex) {
       side: T.DoubleSide,
       transparent: true,
       opacity: 0.85,
-      depthTest: false,
+      depthTest: true,
+      depthWrite: false,
       blending: T.AdditiveBlending,
     })
   );
@@ -263,7 +268,8 @@ export function createTactileTherapy(scene, dotTex) {
       side: T.DoubleSide,
       transparent: true,
       opacity: 0.9,
-      depthTest: false,
+      depthTest: true,
+      depthWrite: false,
       blending: T.AdditiveBlending,
     })
   );
@@ -279,7 +285,8 @@ export function createTactileTherapy(scene, dotTex) {
         side: T.DoubleSide,
         transparent: true,
         opacity: 0.78,
-        depthTest: false,
+        depthTest: true,
+        depthWrite: false,
         blending: T.AdditiveBlending,
       })
     );
@@ -293,7 +300,7 @@ export function createTactileTherapy(scene, dotTex) {
       color: 0x6ef2de,
       transparent: true,
       opacity: 0.5,
-      depthTest: false,
+      depthTest: true,
       depthWrite: false,
       blending: T.AdditiveBlending,
     })

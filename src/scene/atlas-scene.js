@@ -300,6 +300,8 @@ export function mountAcupointAtlas(container, options = {}) {
   let hoveredId = null;
   let lastLabels = 0;
   let down = null;
+  let activeLabelMarkers = [];
+  let prevElectedSet = new Set();
 
   const markers = [];
   const meridianSegments = [];
@@ -610,12 +612,14 @@ export function mountAcupointAtlas(container, options = {}) {
           side: T.DoubleSide,
           transparent: true,
           opacity: 0.88,
-          depthTest: false,
+          depthTest: true,
+          depthWrite: false,
           blending: T.AdditiveBlending,
         })
       );
-      ring.position.copy(mark.mesh.position);
+      ring.position.copy(mark.mesh.position).addScaledVector(mark.normal, 0.004);
       ring.quaternion.setFromUnitVectors(zVec, mark.normal);
+      ring.userData.mark = mark;
       comboGroup.add(ring);
     }
   }
@@ -763,12 +767,21 @@ export function mountAcupointAtlas(container, options = {}) {
   }
 
   const onPointerDown = (e) => {
-    down = [e.clientX, e.clientY];
+    down = { x: e.clientX, y: e.clientY, prevX: e.clientX, prevY: e.clientY, travel: 0 };
   };
 
   let ray, pointer;
   const onPointerMove = (e) => {
     if (!renderer || !ray || !camera) return;
+    if (down) {
+      down.travel += Math.hypot(e.clientX - down.prevX, e.clientY - down.prevY);
+      down.prevX = e.clientX;
+      down.prevY = e.clientY;
+      if (down.travel > 5) {
+        if (overlays.hoverTipEl) overlays.hoverTipEl.hidden = true;
+        return;
+      }
+    }
     const r = renderer.domElement.getBoundingClientRect();
     pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pointer, camera);
@@ -814,7 +827,11 @@ export function mountAcupointAtlas(container, options = {}) {
   };
 
   const onPointerUp = (e) => {
-    if (!renderer || !ray || !camera || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    const dragInfo = down;
+    down = null;
+    if (!renderer || !ray || !camera || !dragInfo) return;
+    const endStep = Math.hypot(e.clientX - dragInfo.prevX, e.clientY - dragInfo.prevY);
+    if (dragInfo.travel + endStep > 6 || Math.hypot(e.clientX - dragInfo.x, e.clientY - dragInfo.y) > 5) return;
     const r = renderer.domElement.getBoundingClientRect();
     pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pointer, camera);
@@ -1018,7 +1035,8 @@ export function mountAcupointAtlas(container, options = {}) {
         side: T.DoubleSide,
         transparent: true,
         opacity: 0.92,
-        depthTest: false,
+        depthTest: true,
+        depthWrite: false,
         blending: T.AdditiveBlending,
       })
     );
@@ -1029,7 +1047,8 @@ export function mountAcupointAtlas(container, options = {}) {
         side: T.DoubleSide,
         transparent: true,
         opacity: 0.62,
-        depthTest: false,
+        depthTest: true,
+        depthWrite: false,
         blending: T.AdditiveBlending,
       })
     );
@@ -1134,6 +1153,7 @@ export function mountAcupointAtlas(container, options = {}) {
         let label = null;
         if (overlays.labelsEl) {
           label = document.createElement('button');
+          label.hidden = true;
           label.className = 'pin-label' + (p.important ? ' key-label' : '');
           label.style.setProperty('--pin-color', baseColor);
           label.innerHTML = `<span>${p.name}</span>${p.important ? `<small>${p.code}</small>` : ''}`;
@@ -1207,10 +1227,10 @@ export function mountAcupointAtlas(container, options = {}) {
     resizeObserver.observe(container);
 
     if (overlays.effectLabelsEl) {
-      effectLayer = createEffects(scene, overlays.effectLabelsEl);
+      effectLayer = createEffects(scene, overlays.effectLabelsEl, humanMesh);
     } else {
       const dummyFx = document.createElement('div');
-      effectLayer = createEffects(scene, dummyFx);
+      effectLayer = createEffects(scene, dummyFx, humanMesh);
     }
     guideLayer = createLocatingGuide(scene, humanMesh, dotTex, getMarkerPos, modeledByCode);
     therapyLayer = createTactileTherapy(scene, dotTex);
@@ -1230,6 +1250,15 @@ export function mountAcupointAtlas(container, options = {}) {
       bodyEdgeProj.set(0, 4.2, 0).addScaledVector(camRight, 0.95).project(camera);
       const edgeX = (bodyEdgeProj.x * 0.5 + 0.5) * w;
       return { centerX, halfWidth: Math.max(40, Math.abs(edgeX - centerX)) };
+    };
+
+    const isSurfaceOccluded = (pos, normal = null) => {
+      world.copy(camera.position).sub(pos);
+      if (normal && world.dot(normal) < -0.05) return true;
+      const dist = world.length();
+      ray.set(camera.position, world.clone().negate().normalize());
+      const occ = ray.intersectObjects(body)[0];
+      return Boolean(occ && occ.distance < dist - 0.065);
     };
 
     const animate = (time = 0) => {
@@ -1303,20 +1332,31 @@ export function mountAcupointAtlas(container, options = {}) {
 
       if (comboGroup && comboGroup.children.length > 0) {
         const cp = 1 + 0.12 * Math.sin(time * 0.0055);
-        comboGroup.children.forEach((ring) => ring.scale.setScalar(cp));
+        comboGroup.children.forEach((ring) => {
+          ring.scale.setScalar(cp);
+          const mk = ring.userData.mark;
+          if (mk) {
+            world.copy(camera.position).sub(mk.mesh.position);
+            ring.visible = world.dot(mk.normal) > -0.05;
+          }
+        });
       }
 
       const activeTherapyMode = therapyLayer ? therapyLayer.getState().mode : 'none';
-      if (!quizHide && selectedMarker && selectedMarker.mesh.visible) {
+      const selOccluded =
+        !selectedMarker || !selectedMarker.mesh.visible
+          ? true
+          : isSurfaceOccluded(selectedMarker.mesh.position, selectedMarker.normal);
+      if (!quizHide && selectedMarker && selectedMarker.mesh.visible && !selOccluded) {
         reticleGroup.visible = true;
-        reticleGroup.position.copy(selectedMarker.mesh.position);
+        reticleGroup.position.copy(selectedMarker.mesh.position).addScaledVector(selectedMarker.normal, 0.004);
         reticleGroup.quaternion.setFromUnitVectors(zAxis, selectedMarker.normal);
         innerReticle.scale.setScalar(1 + 0.12 * Math.sin(time * 0.005));
         const wave = (time * 0.00085) % 1;
         outerReticle.scale.setScalar(0.9 + wave * 0.6);
         outerReticle.material.opacity = activeTherapyMode === 'none' ? 0.72 * (1 - wave) : 0.24 * (1 - wave);
         needleGroup.visible = activeTherapyMode === 'none';
-        needleGroup.position.z = 0.02 + 0.025 * Math.sin(time * 0.004);
+        needleGroup.position.z = 0.016 + 0.02 * Math.sin(time * 0.004);
       } else {
         reticleGroup.visible = false;
       }
@@ -1364,59 +1404,106 @@ export function mountAcupointAtlas(container, options = {}) {
       const effectLeaders = effectLayer ? effectLayer.update(time, camera, w, h, layout) : [];
       if (guideLayer) guideLayer.update(time);
 
-      if (overlays.leaderSvgEl && time - lastLabels > 70) {
-        lastLabels = time;
+      if (overlays.leaderSvgEl) {
         const showLabels = state.showLabels && !quizHide;
         const showGuideCard = Boolean(state.showGuide && showLabels);
         const pinCardEl = overlays.pinLocCardEl;
-        if (pinCardEl) pinCardEl.hidden = true;
 
-        const candidates = [];
-        const ordered = [...markers].sort((a, b) => {
-          const selDiff = (b.p.id === state.selectedId) - (a.p.id === state.selectedId);
-          if (selDiff) return selDiff;
-          const comboDiff = Number(state.comboCodes.has(b.p.code)) - Number(state.comboCodes.has(a.p.code));
-          if (comboDiff) return comboDiff;
-          const merDiff = (b.p.meridian === selectedPoint?.meridian) - (a.p.meridian === selectedPoint?.meridian);
-          if (merDiff) return merDiff;
-          return Number(b.p.important) - Number(a.p.important);
-        });
+        // Stage A: Hysteresis-stabilized candidate election & occlusion check (~85ms or immediate on state change)
+        if (lastLabels === 0 || time - lastLabels > 85) {
+          lastLabels = time || 1;
+          for (const m of markers) {
+            if (m.label && !m.label.hidden) m.label.hidden = true;
+          }
+          activeLabelMarkers = [];
 
-        let selScreen = null;
-        for (const m of ordered) {
-          if (m.label) m.label.hidden = true;
-          if (!m.mesh.visible || !showLabels) continue;
-          if (m.p.bilateral && m.side !== state.side) continue;
+          if (showLabels) {
+            const ordered = [...markers].sort((a, b) => {
+              const selDiff = (b.p.id === state.selectedId) - (a.p.id === state.selectedId);
+              if (selDiff) return selDiff;
+              const comboDiff = Number(state.comboCodes.has(b.p.code)) - Number(state.comboCodes.has(a.p.code));
+              if (comboDiff) return comboDiff;
+              const merDiff = (b.p.meridian === selectedPoint?.meridian) - (a.p.meridian === selectedPoint?.meridian);
+              if (merDiff) return merDiff;
+              const impDiff = Number(b.p.important) - Number(a.p.important);
+              if (impDiff) return impDiff;
+              return Number(prevElectedSet.has(b)) - Number(prevElectedSet.has(a));
+            });
 
-          screen.copy(m.mesh.position).project(camera);
-          const ax = (screen.x * 0.5 + 0.5) * w;
-          const ay = (-screen.y * 0.5 + 0.5) * h;
-          if (screen.z > 1 || screen.z < -1 || ax < 14 || ax > w - 14 || ay < 72 || ay > h - 68) continue;
+            const electedPts = [];
+            for (const m of ordered) {
+              if (!m.mesh.visible) continue;
+              if (m.p.bilateral && m.side !== state.side) continue;
 
-          world.copy(camera.position).sub(m.mesh.position);
-          if (world.dot(m.normal) < 0) continue;
+              screen.copy(m.mesh.position).project(camera);
+              const ax = (screen.x * 0.5 + 0.5) * w;
+              const ay = (-screen.y * 0.5 + 0.5) * h;
+              if (screen.z > 1 || screen.z < -1 || ax < 14 || ax > w - 14 || ay < 72 || ay > h - 68) continue;
 
-          if (m.p.id === state.selectedId) {
-            selScreen = { ax, ay };
+              world.copy(camera.position).sub(m.mesh.position);
+              if (world.dot(m.normal) < 0.02) continue;
+
+              const isSel = m.p.id === state.selectedId;
+              if (!isSel) {
+                if (electedPts.length >= 10) continue;
+                const wasShown = prevElectedSet.has(m);
+                const minDist = wasShown ? 30 : 46;
+                const minEfDist = wasShown ? 28 : 40;
+                if (electedPts.some((c) => Math.hypot(c.ax - ax, c.ay - ay) < minDist)) continue;
+                if (effectLeaders.some((ef) => Math.hypot(ef.ax - ax, ef.ay - ay) < minEfDist)) continue;
+              }
+
+              ray.set(camera.position, world.clone().negate().normalize());
+              const hit = ray.intersectObjects(body)[0];
+              if (hit && hit.distance < world.length() - 0.065) continue;
+
+              electedPts.push({ m, ax, ay });
+              activeLabelMarkers.push(m);
+            }
+            prevElectedSet = new Set(activeLabelMarkers);
           } else {
-            if (candidates.length >= 10) continue;
-            if (candidates.some((c) => Math.hypot(c.ax - ax, c.ay - ay) < 42)) continue;
-            if (effectLeaders.some((ef) => Math.hypot(ef.ax - ax, ef.ay - ay) < 38 || Math.abs(ef.ly - ay) < 20)) continue;
+            prevElectedSet.clear();
           }
 
-          ray.set(camera.position, world.clone().negate().normalize());
-          const hit = ray.intersectObjects(body)[0];
-          if (hit && hit.distance < world.length() - 0.04) continue;
+          if (showGuideCard && selectedPoint?.modeled) {
+            for (const lp of landmarkPills) {
+              lp.occluded = isSurfaceOccluded(lp.pos);
+            }
+            if (rulerBadgeItem) {
+              rulerBadgeItem.occluded = isSurfaceOccluded(rulerBadgeItem.pos);
+            }
+          }
+        }
 
-          const isSel = m.p.id === state.selectedId;
-          candidates.push({
-            m,
-            ax,
-            ay,
-            isSel,
-            isCard: Boolean(isSel && showGuideCard && pinCardEl),
-            halfH: isSel && showGuideCard && pinCardEl ? 54 : 13,
-          });
+        // Stage B: Every-frame (60/120fps) zero-lag 3D->2D projection & SVG leader rendering
+        if (pinCardEl) pinCardEl.hidden = true;
+        const candidates = [];
+        let selScreen = null;
+
+        if (showLabels) {
+          for (const m of activeLabelMarkers) {
+            if (m.label) m.label.hidden = true;
+            if (!m.mesh.visible) continue;
+
+            world.copy(camera.position).sub(m.mesh.position);
+            if (world.dot(m.normal) < -0.02) continue;
+
+            screen.copy(m.mesh.position).project(camera);
+            const ax = (screen.x * 0.5 + 0.5) * w;
+            const ay = (-screen.y * 0.5 + 0.5) * h;
+            if (screen.z > 1 || screen.z < -1 || ax < 10 || ax > w - 10 || ay < 66 || ay > h - 62) continue;
+
+            const isSel = m.p.id === state.selectedId;
+            if (isSel) selScreen = { ax, ay };
+            candidates.push({
+              m,
+              ax,
+              ay,
+              isSel,
+              isCard: Boolean(isSel && showGuideCard && pinCardEl),
+              halfH: isSel && showGuideCard && pinCardEl ? 54 : 13,
+            });
+          }
         }
 
         const leftItems = [], rightItems = [];
@@ -1471,7 +1558,7 @@ export function mountAcupointAtlas(container, options = {}) {
             item.m.label.classList.toggle('selected', item.isSel);
             item.m.label.style.left = lx + 'px';
             item.m.label.style.top = item.ly + 'px';
-            const lblW = item.m.label.offsetWidth || 88;
+            const lblW = item.m.cachedWidth || (item.m.cachedWidth = item.m.label.offsetWidth || 88);
             placedLabelRects.push(
               align === 'right'
                 ? { left: lx - 4, right: lx + lblW + 4, top: item.ly - 13, bottom: item.ly + 13 }
@@ -1493,7 +1580,7 @@ export function mountAcupointAtlas(container, options = {}) {
         const placedPills = [];
         for (const lp of landmarkPills) {
           lp.el.hidden = true;
-          if (!showGuideCard || !selectedPoint?.modeled) continue;
+          if (!showGuideCard || !selectedPoint?.modeled || lp.occluded) continue;
           screen.copy(lp.pos).project(camera);
           const lx = (screen.x * 0.5 + 0.5) * w;
           const ly = (-screen.y * 0.5 + 0.5) * h;
@@ -1501,7 +1588,7 @@ export function mountAcupointAtlas(container, options = {}) {
           if (selScreen && Math.hypot(lx - selScreen.ax, ly - selScreen.ay) < 18) continue;
           if (placedPills.some((p) => Math.hypot(p.lx - lx, p.ly - ly) < 22)) continue;
           const pillY = ly - 14;
-          const pillHalfW = Math.min(48, (lp.el.offsetWidth || 92) * 0.5);
+          const pillHalfW = Math.min(48, (lp.cachedW || (lp.cachedW = lp.el.offsetWidth || 92)) * 0.5);
           const overlapsBox = (box) =>
             box &&
             lx + pillHalfW > box.left &&
@@ -1519,7 +1606,7 @@ export function mountAcupointAtlas(container, options = {}) {
 
         if (rulerBadgeItem) {
           rulerBadgeItem.el.hidden = true;
-          if (showGuideCard && selectedPoint?.modeled) {
+          if (showGuideCard && selectedPoint?.modeled && !rulerBadgeItem.occluded) {
             screen.copy(rulerBadgeItem.pos).project(camera);
             const rx = (screen.x * 0.5 + 0.5) * w;
             const ry = (-screen.y * 0.5 + 0.5) * h;
